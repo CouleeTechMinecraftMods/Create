@@ -1,0 +1,150 @@
+# GitLab CI/CD Pipeline for Create Mod
+# This pipeline builds Create mod using Flywheel and Registrate dependencies
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  MC_VERSION: "1.21.1"
+  NEOFORGE_VERSION: "21.1.200"
+
+stages:
+  - dependencies
+  - build
+  - test
+  - package
+
+# Cache Gradle dependencies between jobs
+cache:
+  key: "${CI_COMMIT_REF_SLUG}-gradle"
+  paths:
+    - .gradle/caches
+    - .gradle/wrapper
+
+# Fetch dependencies from upstream projects
+# In a multi-project setup, these would be downloaded from artifact repos
+# For now, we assume they're in Maven local or will be built first
+fetch:dependencies:
+  stage: dependencies
+  image: create-mod/minecraft-dev:1.21.1
+  script:
+    - echo "Checking for required dependencies..."
+    - echo "Required: Flywheel 1.0.4-beta-21, Registrate MC1.21-1.3.0+67"
+    - |
+      if [ -f ~/.m2/repository/dev/engine-room/flywheel/flywheel-neoforge-1.21.1/1.0.4-beta-21/flywheel-neoforge-1.21.1-1.0.4-beta-21.jar ]; then
+        echo "✓ Found Flywheel 1.0.4-beta-21"
+      else
+        echo "⚠ Flywheel 1.0.4-beta-21 not found in Maven local. Dependency build may be required."
+      fi
+    - |
+      if [ -f ~/.m2/repository/com/tterrag/registrate/Registrate/MC1.21-1.3.0+67/Registrate-MC1.21-1.3.0+67.jar ]; then
+        echo "✓ Found Registrate MC1.21-1.3.0+67"
+      else
+        echo "⚠ Registrate MC1.21-1.3.0+67 not found in Maven local. Dependency build may be required."
+      fi
+    - echo "Note: In production, these dependencies should be fetched from an artifact repository."
+  only:
+    - branches
+    - tags
+  tags:
+    - docker
+
+build:create:
+  stage: build
+  image: create-mod/minecraft-dev:1.21.1
+  dependencies:
+    - fetch:dependencies
+  before_script:
+    - chmod +x ./gradlew
+    - java -version
+    - gradle --version
+  script:
+    - echo "Building Create Mod ${MC_VERSION}..."
+    - ./gradlew clean build --no-daemon --stacktrace
+    - echo "Build complete!"
+    - echo ""
+    - echo "=== Build Artifacts ==="
+    - ls -lh build/libs/
+  artifacts:
+    name: "create-${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - build/libs/*.jar
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+    expire_in: 2 weeks
+  only:
+    - branches
+    - tags
+  tags:
+    - docker
+
+# Optional: Run tests (if Create has any configured)
+test:create:
+  stage: test
+  image: create-mod/minecraft-dev:1.21.1
+  dependencies:
+    - build:create
+  before_script:
+    - chmod +x ./gradlew
+  script:
+    - echo "Running Create mod tests..."
+    - ./gradlew test --no-daemon --stacktrace || true
+    - echo "Tests complete (errors ignored for now)"
+  artifacts:
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+    when: always
+    expire_in: 1 week
+  only:
+    - branches
+    - tags
+  when: manual
+  tags:
+    - docker
+
+# Package final artifacts
+package:release:
+  stage: package
+  image: create-mod/minecraft-dev:1.21.1
+  dependencies:
+    - build:create
+  script:
+    - echo "Packaging Create mod release artifacts..."
+    - mkdir -p release
+    - cp build/libs/create-*-all.jar release/
+    - cp build/libs/create-*-sources.jar release/
+    - echo ""
+    - echo "=== Release Artifacts ==="
+    - ls -lh release/
+    - echo ""
+    - echo "Creating checksums..."
+    - cd release
+    - sha256sum *.jar > SHA256SUMS.txt
+    - cat SHA256SUMS.txt
+  artifacts:
+    name: "create-release-${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - release/*.jar
+      - release/SHA256SUMS.txt
+    expire_in: 1 month
+  only:
+    - main
+    - mc-1.21.1-migration
+    - tags
+  tags:
+    - docker
+
+# Optional: Deploy to CurseForge/Modrinth
+# Uncomment and configure when ready for public releases
+# deploy:curseforge:
+#   stage: deploy
+#   image: create-mod/minecraft-dev:1.21.1
+#   dependencies:
+#     - package:release
+#   script:
+#     - echo "Deploying to CurseForge..."
+#     # Add CurseForge upload logic here
+#   only:
+#     - tags
+#   when: manual
+#   tags:
+#     - docker
