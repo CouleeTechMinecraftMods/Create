@@ -155,6 +155,8 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 		return false;
 	}
 
+	@Override
+	public boolean isPickable() {
 		return false;
 	}
 
