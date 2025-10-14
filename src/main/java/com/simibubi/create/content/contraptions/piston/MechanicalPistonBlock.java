@@ -97,8 +97,6 @@ public class MechanicalPistonBlock extends DirectionalAxisKineticBlock implement
 		return InteractionResult.SUCCESS;
 	}
 
-	@Override
-	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos,
 		boolean isMoving) {
 		Direction direction = state.getValue(FACING);
 		if (!fromPos.equals(pos.relative(direction.getOpposite())))

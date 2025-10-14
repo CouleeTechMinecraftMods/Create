@@ -566,13 +566,13 @@ public class TrackGraph {
 		graph.edgePoints.read(tag.getCompound("Points"), registries, dimensions);
 
 		Map<Integer, TrackNode> indexTracker = new HashMap<>();
-		ListTag nodesList = tag.getList("Nodes", Tag.TAG_COMPOUND);
+		ListTag nodesList = tag.getList("Nodes").orElse(new net.minecraft.nbt.ListTag());
 
 		int i = 0;
 		for (Tag t : nodesList) {
 			CompoundTag nodeTag = (CompoundTag) t;
 			TrackNodeLocation location = TrackNodeLocation.read(nodeTag.getCompound("Location"), dimensions);
-			Vec3 normal = VecHelper.readNBT(nodeTag.getList("Normal", Tag.TAG_DOUBLE));
+			Vec3 normal = VecHelper.readNBT(nodeTag.getList("Normal").orElse(new net.minecraft.nbt.ListTag()));
 			graph.loadNode(location, nextNodeId(), normal);
 			indexTracker.put(i, graph.locateNode(location));
 			i++;
@@ -586,7 +586,7 @@ public class TrackGraph {
 
 			if (!nodeTag.contains("Connections"))
 				continue;
-			NBTHelper.iterateCompoundList(nodeTag.getList("Connections", Tag.TAG_COMPOUND), c -> {
+			NBTHelper.iterateCompoundList(nodeTag.getList("Connections").orElse(new net.minecraft.nbt.ListTag()), c -> {
 				TrackNode node2 = indexTracker.get(c.getInt("To"));
 				TrackEdge edge = TrackEdge.read(node1, node2, c.getCompound("EdgeData"), graph, dimensions);
 				graph.putConnection(node1, node2, edge);

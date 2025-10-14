@@ -406,7 +406,7 @@ public class ScheduleRuntime {
 		state = NBTHelper.readEnum(tag, "State", State.class);
 		for (int i : tag.getIntArray("ConditionProgress"))
 			conditionProgress.add(i);
-		NBTHelper.iterateCompoundList(tag.getList("ConditionContext", Tag.TAG_COMPOUND), conditionContext::add);
+		NBTHelper.iterateCompoundList(tag.getList("ConditionContext").orElse(new net.minecraft.nbt.ListTag()), conditionContext::add);
 
 		int[] readTransits = tag.getIntArray("TransitTimes");
 		if (schedule != null) {

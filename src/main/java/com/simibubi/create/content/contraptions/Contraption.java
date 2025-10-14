@@ -770,29 +770,29 @@ public abstract class Contraption {
 				getActors().add(MutablePair.of(info, context));
 			});
 
-		disabledActors = NBTHelper.readItemList(nbt.getList("DisabledActors").orElse(new ListTag()), world.registryAccess());
+		disabledActors = NBTHelper.readItemList(nbt.getList("DisabledActors").orElse(new net.minecraft.nbt.ListTag()), world.registryAccess());
 		for (ItemStack stack : disabledActors)
 			setActorsActive(stack, false);
 
 		superglue.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("Superglue").orElse(new ListTag()),
+		NBTHelper.iterateCompoundList(nbt.getList("Superglue").orElse(new net.minecraft.nbt.ListTag()),
 			c -> superglue.add(SuperGlueEntity.readBoundingBox(c)));
 
 		seats.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("Seats").orElse(new ListTag()),
+		NBTHelper.iterateCompoundList(nbt.getList("Seats").orElse(new net.minecraft.nbt.ListTag()),
 			c -> seats.add(c.contains("Pos") ? NBTHelper.readBlockPos(c, "Pos")
 				: new BlockPos(c.getInt("X"), c.getInt("Y"), c.getInt("Z"))));
 
 		seatMapping.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("Passengers").orElse(new ListTag()),
+		NBTHelper.iterateCompoundList(nbt.getList("Passengers").orElse(new net.minecraft.nbt.ListTag()),
 			c -> seatMapping.put(c.getUUID("Id").orElse(null), c.getInt("Seat").orElse(0)));
 
 		stabilizedSubContraptions.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("SubContraptions").orElse(new ListTag()),
+		NBTHelper.iterateCompoundList(nbt.getList("SubContraptions").orElse(new net.minecraft.nbt.ListTag()),
 			c -> stabilizedSubContraptions.put(c.getUUID("Id").orElse(null), BlockFace.fromNBT(c.getCompound("Location").orElse(new CompoundTag()))));
 
 		interactors.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("Interactors").orElse(new ListTag()), c -> {
+		NBTHelper.iterateCompoundList(nbt.getList("Interactors").orElse(new net.minecraft.nbt.ListTag()), c -> {
 			BlockPos pos = NBTHelper.readBlockPos(c, "Pos");
 			StructureBlockInfo structureBlockInfo = getBlocks().get(pos);
 			if (structureBlockInfo == null)
@@ -966,12 +966,12 @@ public abstract class Contraption {
 				throw new IllegalStateException("Palette Map index exceeded maximum");
 			});
 
-			ListTag list = c.getList("Palette").orElse(new ListTag());
+			ListTag list = c.getList("Palette").orElse(new net.minecraft.nbt.ListTag());
 			palette.values.clear();
 			for (int i = 0; i < list.size(); ++i)
 				palette.values.add(NbtUtils.readBlockState(holderGetter, list.getCompound(i).orElse(new CompoundTag())));
 
-			blockList = c.getList("BlockList").orElse(new ListTag());
+			blockList = c.getList("BlockList").orElse(new net.minecraft.nbt.ListTag());
 		} else {
 			blockList = (ListTag) compound;
 		}

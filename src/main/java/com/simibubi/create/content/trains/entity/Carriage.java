@@ -527,7 +527,7 @@ public class Carriage {
 		carriage.serialisedEntity = tag.getCompound("Entity")
 			.copy();
 
-		NBTHelper.iterateCompoundList(tag.getList("EntityPositioning", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("EntityPositioning").orElse(new net.minecraft.nbt.ListTag()),
 			c -> carriage.getDimensional(dimensions.decode(c.getInt("Dim")))
 				.read(c, registries));
 
@@ -669,9 +669,9 @@ public class Carriage {
 			if (positionAnchor != null)
 				return;
 			if (tag.contains("PositionAnchor"))
-				positionAnchor = VecHelper.readNBT(tag.getList("PositionAnchor", Tag.TAG_DOUBLE));
+				positionAnchor = VecHelper.readNBT(tag.getList("PositionAnchor").orElse(new net.minecraft.nbt.ListTag()));
 			if (tag.contains("RotationAnchors"))
-				rotationAnchors = Couple.deserializeEach(tag.getList("RotationAnchors", Tag.TAG_COMPOUND),
+				rotationAnchors = Couple.deserializeEach(tag.getList("RotationAnchors").orElse(new net.minecraft.nbt.ListTag()),
 					VecHelper::readNBTCompound);
 		}
 

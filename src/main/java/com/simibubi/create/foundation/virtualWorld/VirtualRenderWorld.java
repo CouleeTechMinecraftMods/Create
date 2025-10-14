@@ -284,8 +284,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return chunkSource;
 	}
 
-	@Override
-	public int getMinBuildHeight() {
 		return minBuildHeight;
 	}
 
@@ -335,9 +333,7 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 	}
 
 	@Override
-	public RecipeManager getRecipeManager() {
 		return level.getRecipeManager();
-	}
 
 	@Override
 	public BiomeManager getBiomeManager() {
@@ -408,17 +404,13 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 
 	@Override
 	public void playSeededSound(Player player, double x, double y, double z, Holder<SoundEvent> soundEvent,
-			SoundSource soundSource, float volume, float pitch, long seed) {
 	}
 
-	@Override
 	public void playSeededSound(Player player, Entity entity, Holder<SoundEvent> soundEvent, SoundSource soundSource,
 			float volume, float pitch, long seed) {
-	}
 
 	@Override
 	public String gatherChunkSourceStats() {
-		return "";
 	}
 
 	@Override
@@ -442,29 +434,23 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 	public void setMapData(MapId mapId, MapItemSavedData mapItemSavedData) {}
 
 	@NotNull
-	@Override
 	public MapId getFreeMapId() {
 		return new MapId(0);
 	}
 
-	@Override
-	public void destroyBlockProgress(int breakerId, BlockPos pos, int progress) {
 	}
 
 	@Override
 	public void levelEvent(@Nullable Player player, int type, BlockPos pos, int data) {
-	}
 
 	@Override
 	public void gameEvent(Holder<GameEvent> gameEvent, Vec3 pos, Context context) {
-	}
 
 	@Override
 	public List<? extends Player> players() {
 		return Collections.emptyList();
 	}
 
-	// Override Starlight's ExtendedWorld interface methods:
 
 	public LevelChunk getChunkAtImmediately(final int chunkX, final int chunkZ) {
 		return chunkSource.getChunk(chunkX, chunkZ, false);
@@ -483,7 +469,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 
 	@Override
 	public int getSectionsCount() {
-		return this.getMaxSection() - this.getMinSection();
 	}
 
 	@Override
@@ -491,26 +476,21 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return SectionPos.blockToSectionCoord(this.getMinBuildHeight());
 	}
 
-	@Override
 	public int getMaxSection() {
 		return SectionPos.blockToSectionCoord(this.getMaxBuildHeight() - 1) + 1;
-	}
 
 	@Override
 	public boolean isOutsideBuildHeight(BlockPos pos) {
 		return this.isOutsideBuildHeight(pos.getY());
 	}
-
 	@Override
 	public boolean isOutsideBuildHeight(int y) {
 		return y < this.getMinBuildHeight() || y >= this.getMaxBuildHeight();
-	}
 
 	@Override
 	public int getSectionIndex(int y) {
 		return this.getSectionIndexFromSectionY(SectionPos.blockToSectionCoord(y));
 	}
-
 	@Override
 	public int getSectionIndexFromSectionY(int sectionY) {
 		return sectionY - this.getMinSection();

@@ -155,11 +155,11 @@ public class StockTickerBlockEntity extends StockCheckingBlockEntity implements 
 		super.read(tag, registries, clientPacket);
 		previouslyUsedAddress = tag.getString("PreviousAddress");
 		receivedPayments.deserializeNBT(registries, tag.getCompound("ReceivedPayments"));
-		categories = NBTHelper.readItemList(tag.getList("Categories", Tag.TAG_COMPOUND), registries);
+		categories = NBTHelper.readItemList(tag.getList("Categories").orElse(new net.minecraft.nbt.ListTag()), registries);
 		categories.removeIf(stack -> !stack.isEmpty() && !(stack.getItem() instanceof FilterItem));
 		hiddenCategoriesByPlayer.clear();
 
-		NBTHelper.iterateCompoundList(tag.getList("HiddenCategories", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("HiddenCategories").orElse(new net.minecraft.nbt.ListTag()),
 			c -> hiddenCategoriesByPlayer.put(c.getUUID("Id"), IntStream.of(c.getIntArray("Indices"))
 				.boxed()
 				.toList()));

@@ -77,7 +77,7 @@ public class SidedFilteringBehaviour extends FilteringBehaviour {
 
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-		NBTHelper.iterateCompoundList(nbt.getList("Filters", Tag.TAG_COMPOUND), compound -> {
+		NBTHelper.iterateCompoundList(nbt.getList("Filters").orElse(new net.minecraft.nbt.ListTag()), compound -> {
 			Direction face = Direction.from3DDataValue(compound.getInt("Side"));
 			if (sidedFilters.containsKey(face))
 				sidedFilters.get(face)

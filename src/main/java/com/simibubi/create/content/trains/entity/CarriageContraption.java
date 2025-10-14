@@ -223,7 +223,7 @@ public class CarriageContraption extends Contraption {
 		blockConductors =
 			Couple.create(nbt.getBoolean("FrontBlazeConductor"), nbt.getBoolean("BackBlazeConductor"));
 		conductorSeats.clear();
-		NBTHelper.iterateCompoundList(nbt.getList("ConductorSeats", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(nbt.getList("ConductorSeats").orElse(new net.minecraft.nbt.ListTag()),
 			c -> conductorSeats.put(NBTHelper.readBlockPos(c, "Pos"),
 				Couple.create(c.getBoolean("Forward"), c.getBoolean("Backward"))));
 		soundQueue.deserialize(nbt);

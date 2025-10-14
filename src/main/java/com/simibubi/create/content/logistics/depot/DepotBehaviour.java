@@ -231,7 +231,7 @@ public class DepotBehaviour extends BlockEntityBehaviour {
 			heldItem = TransportedItemStack.read(compound.getCompound("HeldItem"), registries);
 		processingOutputBuffer.deserializeNBT(registries, compound.getCompound("OutputBuffer"));
 		if (canMergeItems()) {
-			ListTag list = compound.getList("Incoming", Tag.TAG_COMPOUND);
+			ListTag list = compound.getList("Incoming").orElse(new net.minecraft.nbt.ListTag());
 			incoming = NBTHelper.readCompoundList(list, c -> TransportedItemStack.read(c, registries));
 		}
 	}

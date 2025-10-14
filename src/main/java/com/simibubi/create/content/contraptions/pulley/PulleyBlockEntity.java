@@ -299,7 +299,7 @@ public class PulleyBlockEntity extends LinearActuatorBlockEntity implements Thre
 			mirrorParent = NBTHelper.readBlockPos(compound, "MirrorParent");
 		mirrorChildren = null;
 		if (compound.contains("MirrorChildren"))
-			mirrorChildren = NBTHelper.readCompoundList(compound.getList("MirrorChildren").orElse(new ListTag()), t -> NBTHelper.readBlockPos(t, "Pos"));
+			mirrorChildren = NBTHelper.readCompoundList(compound.getList("MirrorChildren").orElse(new net.minecraft.nbt.ListTag()), t -> NBTHelper.readBlockPos(t, "Pos"));
 
 		if (mirrorParent != null) {
 			offset = 0;

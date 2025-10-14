@@ -29,7 +29,7 @@ public class CreateNBTProcessors {
 
 			if (!tag.contains("pages", Tag.TAG_LIST))
 				return data;
-			ListTag pages = tag.getList("pages", Tag.TAG_STRING);
+			ListTag pages = tag.getList("pages").orElse(new net.minecraft.nbt.ListTag());
 
 			for (Tag inbt : pages) {
 				if (NBTProcessors.textComponentHasClickEvent(inbt.getAsString()))
@@ -54,7 +54,7 @@ public class CreateNBTProcessors {
 
 		if (!itemComponent.contains("create:clipboard_pages", Tag.TAG_LIST))
 			return data;
-		ListTag pages = itemComponent.getList("create:clipboard_pages", Tag.TAG_LIST);
+		ListTag pages = itemComponent.getList("create:clipboard_pages").orElse(new net.minecraft.nbt.ListTag());
 
 		for (Tag page : pages) {
 			if (!(page instanceof ListTag entries))

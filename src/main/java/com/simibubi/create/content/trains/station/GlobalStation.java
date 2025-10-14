@@ -66,7 +66,7 @@ public class GlobalStation extends SingleBlockEntityEdgePoint {
 		nearestTrain = new WeakReference<>(null);
 
 		connectedPorts.clear();
-		ListTag portList = nbt.getList("Ports", Tag.TAG_COMPOUND);
+		ListTag portList = nbt.getList("Ports").orElse(new net.minecraft.nbt.ListTag());
 		NBTHelper.iterateCompoundList(portList, c -> {
 			GlobalPackagePort port = new GlobalPackagePort();
 			port.address = c.getString("Address");

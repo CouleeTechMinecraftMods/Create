@@ -63,7 +63,7 @@ public class ItemThroughputDisplaySource extends AccumulatedItemCountDisplaySour
 		}
 
 		long previousTime = conf.getLong("LastReceived");
-		ListTag rates = conf.getList("PrevRates", Tag.TAG_FLOAT);
+		ListTag rates = conf.getList("PrevRates").orElse(new net.minecraft.nbt.ListTag());
 
 		if (rates.size() != POOL_SIZE) {
 			rates = new ListTag();

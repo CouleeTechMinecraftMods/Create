@@ -45,7 +45,7 @@ public class TrackEdgeIntersection {
 			intersection.groupId = nbt.getUUID("GroupId");
 		intersection.location = nbt.getDouble("Location");
 		intersection.targetLocation = nbt.getDouble("TargetLocation");
-		intersection.target = Couple.deserializeEach(nbt.getList("TargetEdge", Tag.TAG_COMPOUND),
+		intersection.target = Couple.deserializeEach(nbt.getList("TargetEdge").orElse(new net.minecraft.nbt.ListTag()),
 			tag -> TrackNodeLocation.read(tag, dimensions));
 		return intersection;
 	}

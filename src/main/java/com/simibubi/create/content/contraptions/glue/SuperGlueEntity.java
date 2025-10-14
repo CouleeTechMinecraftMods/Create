@@ -155,8 +155,6 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 		return false;
 	}
 
-	@Override
-	public boolean hurt(DamageSource source, float amount) {
 		return false;
 	}
 
@@ -231,8 +229,8 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	public static AABB readBoundingBox(CompoundTag compound) {
-		Vec3 from = VecHelper.readNBT(compound.getList("From", Tag.TAG_DOUBLE));
-		Vec3 to = VecHelper.readNBT(compound.getList("To", Tag.TAG_DOUBLE));
+		Vec3 from = VecHelper.readNBT(compound.getList("From").orElse(new net.minecraft.nbt.ListTag()));
+		Vec3 to = VecHelper.readNBT(compound.getList("To").orElse(new net.minecraft.nbt.ListTag()));
 		return new AABB(from, to);
 	}
 

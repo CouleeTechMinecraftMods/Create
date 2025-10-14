@@ -379,8 +379,8 @@ public class DeployerBlockEntity extends KineticBlockEntity {
 		if (compound.contains("Owner"))
 			owner = compound.getUUID("Owner");
 
-		deferredInventoryList = compound.getList("Inventory", Tag.TAG_COMPOUND);
-		overflowItems = NBTHelper.readItemList(compound.getList("Overflow", Tag.TAG_COMPOUND), registries);
+		deferredInventoryList = compound.getList("Inventory");
+		overflowItems = NBTHelper.readItemList(compound.getList("Overflow").orElse(new net.minecraft.nbt.ListTag()), registries);
 		if (compound.contains("HeldItem")) {
 			heldItem = ItemStack.parseOptional(registries, compound.getCompound("HeldItem"));
 		}

@@ -706,8 +706,6 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 
 	protected abstract StructureTransform makeStructureTransform();
 
-	@Override
-	public void kill() {
 		ejectPassengers();
 		super.kill();
 	}
@@ -810,9 +808,7 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 	}
 
 	@Override
-	public boolean hurt(DamageSource source, float amount) {
 		return false;
-	}
 
 	public Vec3 getPrevPositionVec() {
 		return prevPosInvalid ? position() : new Vec3(xo, yo, zo);

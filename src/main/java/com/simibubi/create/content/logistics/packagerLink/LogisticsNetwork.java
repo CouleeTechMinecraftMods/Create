@@ -60,7 +60,7 @@ public class LogisticsNetwork {
 		LogisticsNetwork network = new LogisticsNetwork(tag.getUUID("Id"));
 		network.panelPromises = RequestPromiseQueue.read(tag.getCompound("Promises"), registries, Create.LOGISTICS::markDirty);
 
-		NBTHelper.iterateCompoundList(tag.getList("Links", Tag.TAG_COMPOUND), nbt -> {
+		NBTHelper.iterateCompoundList(tag.getList("Links").orElse(new net.minecraft.nbt.ListTag()), nbt -> {
 			network.totalLinks.add(GlobalPos.of(nbt.contains("Dim")
 				? ResourceKey.create(Registries.DIMENSION, NBTHelper.readResourceLocation(nbt, "Dim"))
 				: Level.OVERWORLD, NBTHelper.readBlockPos(nbt, "Pos")));

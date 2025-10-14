@@ -100,7 +100,7 @@ public class ArrivalSoundQueue {
 	public void deserialize(CompoundTag tagIn) {
 		CompoundTag tag = tagIn.getCompound("SoundQueue");
 		offset = tag.getInt("Offset");
-		NBTHelper.iterateCompoundList(tag.getList("Sources", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("Sources").orElse(new net.minecraft.nbt.ListTag()),
 			c -> add(c.getInt("Tick"), NBTHelper.readBlockPos(c, "Pos")));
 	}
 

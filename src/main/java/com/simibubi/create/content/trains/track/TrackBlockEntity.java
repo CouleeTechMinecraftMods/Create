@@ -215,7 +215,7 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		connections.clear();
-		for (Tag t : tag.getList("Connections", Tag.TAG_COMPOUND)) {
+		for (Tag t : tag.getList("Connections").orElse(new net.minecraft.nbt.ListTag())) {
 			if (!(t instanceof CompoundTag))
 				return;
 			BezierConnection connection = new BezierConnection((CompoundTag) t, worldPosition);

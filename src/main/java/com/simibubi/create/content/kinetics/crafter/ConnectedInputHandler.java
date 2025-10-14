@@ -228,7 +228,7 @@ public class ConnectedInputHandler {
 
 		public void read(CompoundTag nbt) {
 			isController = nbt.getBoolean("Controller");
-			data = NBTHelper.readCompoundList(nbt.getList("Data", Tag.TAG_COMPOUND),
+			data = NBTHelper.readCompoundList(nbt.getList("Data").orElse(new net.minecraft.nbt.ListTag()),
 				c -> new BlockPos(c.getInt("X"), c.getInt("Y"), c.getInt("Z")));
 
 			// nbt got wiped -> reset

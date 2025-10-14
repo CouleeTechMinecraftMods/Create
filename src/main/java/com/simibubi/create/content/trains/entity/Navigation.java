@@ -883,9 +883,9 @@ public class Navigation {
 		destinationBehindTrain = tag.getBoolean("BehindTrain");
 		announceArrival = tag.getBoolean("AnnounceArrival");
 		currentPath.clear();
-		NBTHelper.iterateCompoundList(tag.getList("Path", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("Path").orElse(new net.minecraft.nbt.ListTag()),
 			c -> currentPath.add(Couple
-				.deserializeEach(c.getList("Nodes", Tag.TAG_COMPOUND), c2 -> TrackNodeLocation.read(c2, dimensions))
+				.deserializeEach(c.getList("Nodes"), c2 -> TrackNodeLocation.read(c2, dimensions))
 				.map(graph::locateNode)));
 
 		removeBrokenPathEntries();

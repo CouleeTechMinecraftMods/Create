@@ -546,7 +546,7 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 		phase = NBTHelper.readEnum(tag, "Phase", Phase.class);
 		chasedPointIndex = tag.getInt("TargetPointIndex");
 		chasedPointProgress = tag.getFloat("MovementProgress");
-		interactionPointTag = tag.getList("InteractionPoints", Tag.TAG_COMPOUND);
+		interactionPointTag = tag.getList("InteractionPoints");
 		redstoneLocked = tag.getBoolean("Powered");
 
 		boolean hadGoggles = goggles;

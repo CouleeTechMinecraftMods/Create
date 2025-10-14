@@ -1,12 +1,19 @@
 package com.simibubi.create.foundation.utility;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Helper class for handling CompoundTag Optional API changes in MC 1.21.5
@@ -124,6 +131,63 @@ public class NBTHelper {
 			return NbtUtils.readBlockPos(tag.getCompound(key).orElse(new CompoundTag())).orElse(null);
 		}
 		return null;
+	}
+
+	/**
+	 * Writes a list of compound tags
+	 */
+	public static <T> ListTag writeCompoundList(Iterable<T> list, Function<T, CompoundTag> serializer) {
+		ListTag listNBT = new ListTag();
+		list.forEach(t -> {
+			CompoundTag apply = serializer.apply(t);
+			if (apply == null)
+				return;
+			listNBT.add(apply);
+		});
+		return listNBT;
+	}
+
+	/**
+	 * Reads a list of compound tags
+	 */
+	public static <T> List<T> readCompoundList(ListTag listNBT, Function<CompoundTag, T> deserializer) {
+		List<T> list = new ArrayList<>(listNBT.size());
+		listNBT.forEach(inbt -> list.add(deserializer.apply((CompoundTag) inbt)));
+		return list;
+	}
+
+	/**
+	 * Iterates over a list of compound tags
+	 */
+	public static void iterateCompoundList(ListTag listNBT, Consumer<CompoundTag> consumer) {
+		listNBT.forEach(inbt -> consumer.accept((CompoundTag) inbt));
+	}
+
+	/**
+	 * Writes a list of ItemStacks
+	 */
+	public static ListTag writeItemList(Iterable<ItemStack> stacks, HolderLookup.Provider registries) {
+		ListTag listNBT = new ListTag();
+		for (ItemStack stack : stacks)
+			listNBT.add(stack.save(registries));
+		return listNBT;
+	}
+
+	/**
+	 * Reads a list of ItemStacks
+	 */
+	public static List<ItemStack> readItemList(ListTag stacks, HolderLookup.Provider registries) {
+		List<ItemStack> list = new ArrayList<>();
+		for (int i = 0; i < stacks.size(); i++)
+			list.add(i, ItemStack.parse(registries, stacks.getCompound(i).orElse(new CompoundTag())).orElse(ItemStack.EMPTY));
+		return list;
+	}
+
+	/**
+	 * Helper for reading int from a compound tag
+	 */
+	public static int intFromCompound(CompoundTag compoundTag) {
+		return compoundTag.getInt("V").orElse(0);
 	}
 
 }

@@ -43,7 +43,7 @@ public class FlapDisplayLayout {
 	public void read(CompoundTag tag) {
 		String prevKey = layoutKey;
 		layoutKey = tag.getString("Key");
-		ListTag sectionsTag = tag.getList("Sections", Tag.TAG_COMPOUND);
+		ListTag sectionsTag = tag.getList("Sections").orElse(new net.minecraft.nbt.ListTag());
 
 		if (!prevKey.equals(layoutKey)) {
 			sections = NBTHelper.readCompoundList(sectionsTag, FlapDisplaySection::load);

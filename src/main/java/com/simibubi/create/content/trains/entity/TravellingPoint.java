@@ -431,7 +431,7 @@ public class TravellingPoint {
 			return new TravellingPoint(null, null, null, 0, false);
 
 		Couple<TrackNode> locs = tag.contains("Nodes")
-			? Couple.deserializeEach(tag.getList("Nodes", Tag.TAG_COMPOUND), c -> TrackNodeLocation.read(c, dimensions))
+			? Couple.deserializeEach(tag.getList("Nodes").orElse(new net.minecraft.nbt.ListTag()), c -> TrackNodeLocation.read(c, dimensions))
 				.map(graph::locateNode)
 			: Couple.create(null, null);
 

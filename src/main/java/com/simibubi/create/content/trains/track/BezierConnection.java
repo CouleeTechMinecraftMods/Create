@@ -100,18 +100,18 @@ public class BezierConnection implements Iterable<BezierConnection.Segment> {
 	}
 
 	public BezierConnection(CompoundTag compound, BlockPos localTo) {
-		this(Couple.deserializeEach(compound.getList("Positions", Tag.TAG_COMPOUND), t -> NBTHelper.readBlockPos(t, "Pos"))
+		this(Couple.deserializeEach(compound.getList("Positions").orElse(new net.minecraft.nbt.ListTag()), t -> NBTHelper.readBlockPos(t, "Pos"))
 			.map(b -> b.offset(localTo)),
-			Couple.deserializeEach(compound.getList("Starts", Tag.TAG_COMPOUND), VecHelper::readNBTCompound)
+			Couple.deserializeEach(compound.getList("Starts").orElse(new net.minecraft.nbt.ListTag()), VecHelper::readNBTCompound)
 				.map(v -> v.add(Vec3.atLowerCornerOf(localTo))),
-			Couple.deserializeEach(compound.getList("Axes", Tag.TAG_COMPOUND), VecHelper::readNBTCompound),
-			Couple.deserializeEach(compound.getList("Normals", Tag.TAG_COMPOUND), VecHelper::readNBTCompound),
+			Couple.deserializeEach(compound.getList("Axes").orElse(new net.minecraft.nbt.ListTag()), VecHelper::readNBTCompound),
+			Couple.deserializeEach(compound.getList("Normals").orElse(new net.minecraft.nbt.ListTag()), VecHelper::readNBTCompound),
 			compound.getBoolean("Primary"), compound.getBoolean("Girder"),
 			TrackMaterial.deserialize(compound.getString("Material")));
 
 		if (compound.contains("Smoothing"))
 			smoothing =
-				Couple.deserializeEach(compound.getList("Smoothing", Tag.TAG_COMPOUND), NBTHelper::intFromCompound);
+				Couple.deserializeEach(compound.getList("Smoothing").orElse(new net.minecraft.nbt.ListTag()), NBTHelper::intFromCompound);
 	}
 
 	public CompoundTag write(BlockPos localTo) {

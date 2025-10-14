@@ -253,7 +253,7 @@ public class MountedStorageManager {
 		this.reset();
 
 		try {
-			NBTHelper.iterateCompoundList(nbt.getList("items", Tag.TAG_COMPOUND), tag -> {
+			NBTHelper.iterateCompoundList(nbt.getList("items").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 				BlockPos pos = NBTHelper.readBlockPos(tag, "pos");
 				CompoundTag data = tag.getCompound("storage");
 				// TODO - Use CatnipCodecUtils
@@ -263,7 +263,7 @@ public class MountedStorageManager {
 					.ifPresent(storage -> this.addStorage(storage, pos));
 			});
 
-			NBTHelper.iterateCompoundList(nbt.getList("fluids", Tag.TAG_COMPOUND), tag -> {
+			NBTHelper.iterateCompoundList(nbt.getList("fluids").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 				BlockPos pos = NBTHelper.readBlockPos(tag, "pos");
 				CompoundTag data = tag.getCompound("storage");
 				// TODO - Use CatnipCodecUtils
@@ -277,7 +277,7 @@ public class MountedStorageManager {
 
 			if (nbt.contains("interactable_positions")) {
 				this.interactablePositions = new HashSet<>();
-				NBTHelper.iterateCompoundList(nbt.getList("interactable_positions", Tag.TAG_COMPOUND), tag -> {
+				NBTHelper.iterateCompoundList(nbt.getList("interactable_positions").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 					BlockPos pos = new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
 					this.interactablePositions.add(pos);
 				});
@@ -436,7 +436,7 @@ public class MountedStorageManager {
 	}
 
 	private void readLegacy(HolderLookup.Provider registries, CompoundTag nbt) {
-		NBTHelper.iterateCompoundList(nbt.getList("Storage", Tag.TAG_COMPOUND), tag -> {
+		NBTHelper.iterateCompoundList(nbt.getList("Storage").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 			BlockPos pos = NBTHelper.readBlockPos(tag, "Pos");
 			CompoundTag data = tag.getCompound("Data");
 
@@ -457,7 +457,7 @@ public class MountedStorageManager {
 			}
 		});
 
-		NBTHelper.iterateCompoundList(nbt.getList("FluidStorage", Tag.TAG_COMPOUND), tag -> {
+		NBTHelper.iterateCompoundList(nbt.getList("FluidStorage").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 			BlockPos pos = NBTHelper.readBlockPos(tag, "Pos");
 			CompoundTag data = tag.getCompound("Data");
 

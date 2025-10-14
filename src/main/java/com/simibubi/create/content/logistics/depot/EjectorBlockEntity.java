@@ -557,13 +557,13 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 		powered = compound.getBoolean("Powered");
 		state = NBTHelper.readEnum(compound, "State", State.class);
 		lidProgress.readNBT(compound.getCompound("Lid"), false);
-		launchedItems = NBTHelper.readCompoundList(compound.getList("LaunchedItems", Tag.TAG_COMPOUND),
+		launchedItems = NBTHelper.readCompoundList(compound.getList("LaunchedItems").orElse(new net.minecraft.nbt.ListTag()),
 			nbt -> IntAttached.read(nbt, t -> ItemStack.parseOptional(registries, t)));
 
 		earlyTarget = null;
 		earlyTargetTime = 0;
 		if (compound.contains("EarlyTarget")) {
-			earlyTarget = Pair.of(VecHelper.readNBT(compound.getList("EarlyTarget", Tag.TAG_DOUBLE)),
+			earlyTarget = Pair.of(VecHelper.readNBT(compound.getList("EarlyTarget")),
 					NBTHelper.readBlockPos(compound, "EarlyTargetPos"));
 			earlyTargetTime = compound.getFloat("EarlyTargetTime");
 		}

@@ -279,7 +279,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 			DeployerFakePlayer deployerFakePlayer = new DeployerFakePlayer((ServerLevel) context.world, owner);
 			deployerFakePlayer.onMinecartContraption = context.contraption instanceof MountedContraption;
 			deployerFakePlayer.getInventory()
-				.load(context.blockEntityData.getList("Inventory", Tag.TAG_COMPOUND));
+				.load(context.blockEntityData.getList("Inventory"));
 			if (context.data.contains("HeldItem"))
 				deployerFakePlayer.setItemInHand(InteractionHand.MAIN_HAND,
 					ItemStack.parseOptional(context.world.registryAccess(), context.data.getCompound("HeldItem")));

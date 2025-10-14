@@ -449,8 +449,8 @@ public class MinecartController implements INBTSerializable<CompoundTag> {
 
 		static StallData read(CompoundTag nbt) {
 			StallData stallData = new StallData();
-			stallData.position = VecHelper.readNBT(nbt.getList("Pos", Tag.TAG_DOUBLE));
-			stallData.motion = VecHelper.readNBT(nbt.getList("Motion", Tag.TAG_DOUBLE));
+			stallData.position = VecHelper.readNBT(nbt.getList("Pos").orElse(new net.minecraft.nbt.ListTag()));
+			stallData.motion = VecHelper.readNBT(nbt.getList("Motion").orElse(new net.minecraft.nbt.ListTag()));
 			stallData.yaw = nbt.getFloat("Yaw");
 			stallData.pitch = nbt.getFloat("Pitch");
 			return stallData;

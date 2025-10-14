@@ -78,7 +78,7 @@ public class PressingBehaviour extends BeltProcessingBehaviour {
 		super.read(compound, registries, clientPacket);
 
 		if (clientPacket) {
-			NBTHelper.iterateCompoundList(compound.getList("ParticleItems", Tag.TAG_COMPOUND),
+			NBTHelper.iterateCompoundList(compound.getList("ParticleItems").orElse(new net.minecraft.nbt.ListTag()),
 				c -> particleItems.add(ItemStack.parseOptional(registries, c)));
 			spawnParticles();
 		}

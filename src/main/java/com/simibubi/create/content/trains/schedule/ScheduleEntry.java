@@ -55,7 +55,7 @@ public class ScheduleEntry {
 		entry.instruction = ScheduleInstruction.fromTag(registries, tag.getCompound("Instruction"));
 		entry.conditions = new ArrayList<>();
 		if (entry.instruction.supportsConditions())
-			for (Tag t : tag.getList("Conditions", Tag.TAG_LIST))
+			for (Tag t : tag.getList("Conditions").orElse(new net.minecraft.nbt.ListTag()))
 				if (t instanceof ListTag list)
 					entry.conditions.add(NBTHelper.readCompoundList(list, conditionTag -> ScheduleWaitCondition.fromTag(registries, conditionTag)));
 		return entry;

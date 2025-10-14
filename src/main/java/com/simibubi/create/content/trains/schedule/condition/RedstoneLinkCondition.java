@@ -107,7 +107,7 @@ public class RedstoneLinkCondition extends ScheduleWaitCondition {
 	@Override
 	protected void readAdditional(HolderLookup.Provider registries, CompoundTag tag) {
 		if (tag.contains("Frequency"))
-			freq = Couple.deserializeEach(tag.getList("Frequency", Tag.TAG_COMPOUND), c -> Frequency.of(ItemStack.parseOptional(registries, c)));
+			freq = Couple.deserializeEach(tag.getList("Frequency").orElse(new net.minecraft.nbt.ListTag()), c -> Frequency.of(ItemStack.parseOptional(registries, c)));
 	}
 
 	@Override

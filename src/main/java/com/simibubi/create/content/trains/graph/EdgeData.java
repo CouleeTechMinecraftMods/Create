@@ -204,7 +204,7 @@ public class EdgeData {
 			data.singleSignalGroup = null;
 
 		if (nbt.contains("Points"))
-			NBTHelper.iterateCompoundList(nbt.getList("Points", Tag.TAG_COMPOUND), tag -> {
+			NBTHelper.iterateCompoundList(nbt.getList("Points").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 				ResourceLocation location = ResourceLocation.parse(tag.getString("Type"));
 				EdgePointType<?> type = EdgePointType.TYPES.get(location);
 				if (type == null || !tag.contains("Id"))
@@ -214,7 +214,7 @@ public class EdgeData {
 					data.points.add(point);
 			});
 		if (nbt.contains("Intersections"))
-			data.intersections = NBTHelper.readCompoundList(nbt.getList("Intersections", Tag.TAG_COMPOUND),
+			data.intersections = NBTHelper.readCompoundList(nbt.getList("Intersections").orElse(new net.minecraft.nbt.ListTag()),
 				c -> TrackEdgeIntersection.read(c, dimensions));
 		return data;
 	}

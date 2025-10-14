@@ -205,7 +205,7 @@ public class CarriageBogey {
 		ResourceLocation location = ResourceLocation.parse(tag.getString("Type"));
 		AbstractBogeyBlock<?> type = (AbstractBogeyBlock<?>) BuiltInRegistries.BLOCK.get(location);
 		boolean upsideDown = tag.getBoolean("UpsideDown");
-		Couple<TravellingPoint> points = Couple.deserializeEach(tag.getList("Points", Tag.TAG_COMPOUND),
+		Couple<TravellingPoint> points = Couple.deserializeEach(tag.getList("Points").orElse(new net.minecraft.nbt.ListTag()),
 			c -> TravellingPoint.read(c, graph, dimensions));
 		CompoundTag data = tag.getCompound(AbstractBogeyBlockEntity.BOGEY_DATA_KEY);
 		return new CarriageBogey(type, upsideDown, data, points.getFirst(), points.getSecond());

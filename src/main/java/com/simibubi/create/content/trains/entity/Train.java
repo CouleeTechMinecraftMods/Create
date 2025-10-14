@@ -1211,7 +1211,7 @@ public class Train {
 		UUID graphId = tag.contains("Graph") ? tag.getUUID("Graph") : null;
 		TrackGraph graph = graphId == null ? null : trackNetworks.get(graphId);
 		List<Carriage> carriages = new ArrayList<>();
-		NBTHelper.iterateCompoundList(tag.getList("Carriages", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("Carriages").orElse(new net.minecraft.nbt.ListTag()),
 			c -> carriages.add(Carriage.read(c, registries, graph, dimensions)));
 		List<Integer> carriageSpacing = new ArrayList<>();
 		for (int i : tag.getIntArray("CarriageSpacing"))
@@ -1234,13 +1234,13 @@ public class Train {
 		train.updateSignalBlocks = tag.getBoolean("UpdateSignals");
 		train.fuelTicks = tag.getInt("Fuel");
 
-		NBTHelper.iterateCompoundList(tag.getList("SignalBlocks", Tag.TAG_COMPOUND), c -> train.occupiedSignalBlocks
+		NBTHelper.iterateCompoundList(tag.getList("SignalBlocks").orElse(new net.minecraft.nbt.ListTag()), c -> train.occupiedSignalBlocks
 			.put(c.getUUID("Id"), c.contains("Boundary") ? c.getUUID("Boundary") : null));
-		NBTHelper.iterateCompoundList(tag.getList("ReservedSignalBlocks", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("ReservedSignalBlocks").orElse(new net.minecraft.nbt.ListTag()),
 			c -> train.reservedSignalBlocks.add(c.getUUID("Id")));
-		NBTHelper.iterateCompoundList(tag.getList("OccupiedObservers", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("OccupiedObservers").orElse(new net.minecraft.nbt.ListTag()),
 			c -> train.occupiedObservers.add(c.getUUID("Id")));
-		NBTHelper.iterateCompoundList(tag.getList("MigratingPoints", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(tag.getList("MigratingPoints").orElse(new net.minecraft.nbt.ListTag()),
 			c -> train.migratingPoints.add(TrainMigration.read(c, dimensions)));
 
 		train.runtime.read(registries, tag.getCompound("Runtime"));

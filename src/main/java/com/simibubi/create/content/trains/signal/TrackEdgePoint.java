@@ -93,7 +93,7 @@ public abstract class TrackEdgePoint {
 
 		id = nbt.getUUID("Id");
 		position = nbt.getDouble("Position");
-		edgeLocation = Couple.deserializeEach(nbt.getList("Edge", Tag.TAG_COMPOUND),
+		edgeLocation = Couple.deserializeEach(nbt.getList("Edge").orElse(new net.minecraft.nbt.ListTag()),
 			tag -> TrackNodeLocation.read(tag, dimensions));
 	}
 

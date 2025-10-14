@@ -100,16 +100,12 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 			return PushReaction.BLOCK;
 		}
 
-		@Override
-		public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
 										   Player player) {
 			return AllBlocks.ROPE_PULLEY.asStack();
 		}
 
 		@Override
-		public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
 			if (!isMoving && (!state.hasProperty(BlockStateProperties.WATERLOGGED) || !newState.hasProperty(BlockStateProperties.WATERLOGGED) || state.getValue(BlockStateProperties.WATERLOGGED) == newState.getValue(BlockStateProperties.WATERLOGGED))) {
-				onRopeBroken(worldIn, pos.above());
 				if (!worldIn.isClientSide) {
 					BlockState above = worldIn.getBlockState(pos.above());
 					BlockState below = worldIn.getBlockState(pos.below());
@@ -138,10 +134,8 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 
 		@Override
 		public BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState,
-									  LevelAccessor world, BlockPos pos, BlockPos neighbourPos) {
 			if (state.getValue(BlockStateProperties.WATERLOGGED))
 				world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
-			return state;
 		}
 
 		@Override

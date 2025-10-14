@@ -111,10 +111,10 @@ public class TrainMigration {
 	public static TrainMigration read(CompoundTag tag, DimensionPalette dimensions) {
 		TrainMigration trainMigration = new TrainMigration();
 		trainMigration.curve = tag.getBoolean("Curve");
-		trainMigration.fallback = VecHelper.readNBT(tag.getList("Fallback", Tag.TAG_DOUBLE));
+		trainMigration.fallback = VecHelper.readNBT(tag.getList("Fallback").orElse(new net.minecraft.nbt.ListTag()));
 		trainMigration.positionOnOldEdge = tag.getDouble("Position");
 		trainMigration.locations =
-			Couple.deserializeEach(tag.getList("Nodes", Tag.TAG_COMPOUND), c -> TrackNodeLocation.read(c, dimensions));
+			Couple.deserializeEach(tag.getList("Nodes").orElse(new net.minecraft.nbt.ListTag()), c -> TrackNodeLocation.read(c, dimensions));
 		return trainMigration;
 	}
 

@@ -171,17 +171,17 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		if (compound.contains("PreferredSpoutput"))
 			preferredSpoutput = NBTHelper.readEnum(compound, "PreferredSpoutput", Direction.class);
 		disabledSpoutputs.clear();
-		ListTag disabledList = compound.getList("DisabledSpoutput", Tag.TAG_STRING);
+		ListTag disabledList = compound.getList("DisabledSpoutput").orElse(new net.minecraft.nbt.ListTag());
 		disabledList.forEach(d -> disabledSpoutputs.add(Direction.valueOf(((StringTag) d).getAsString())));
-		spoutputBuffer = NBTHelper.readItemList(compound.getList("Overflow", Tag.TAG_COMPOUND), registries);
-		spoutputFluidBuffer = NBTHelper.readCompoundList(compound.getList("FluidOverflow", Tag.TAG_COMPOUND), tag -> FluidStack.parseOptional(registries, tag));
+		spoutputBuffer = NBTHelper.readItemList(compound.getList("Overflow").orElse(new net.minecraft.nbt.ListTag()), registries);
+		spoutputFluidBuffer = NBTHelper.readCompoundList(compound.getList("FluidOverflow").orElse(new net.minecraft.nbt.ListTag()), tag -> FluidStack.parseOptional(registries, tag));
 
 		if (!clientPacket)
 			return;
 
-		NBTHelper.iterateCompoundList(compound.getList("VisualizedItems", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(compound.getList("VisualizedItems").orElse(new net.minecraft.nbt.ListTag()),
 			c -> visualizedOutputItems.add(IntAttached.with(OUTPUT_ANIMATION_TIME, ItemStack.parseOptional(registries, c))));
-		NBTHelper.iterateCompoundList(compound.getList("VisualizedFluids", Tag.TAG_COMPOUND),
+		NBTHelper.iterateCompoundList(compound.getList("VisualizedFluids").orElse(new net.minecraft.nbt.ListTag()),
 			c -> visualizedOutputFluids
 				.add(IntAttached.with(OUTPUT_ANIMATION_TIME, FluidStack.parseOptional(registries, c))));
 	}
