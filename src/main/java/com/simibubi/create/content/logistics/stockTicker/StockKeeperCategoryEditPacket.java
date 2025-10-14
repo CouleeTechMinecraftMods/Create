@@ -12,9 +12,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 public class StockKeeperCategoryEditPacket extends BlockEntityConfigurationPacket<StockTickerBlockEntity> {
-	public static final StreamCodec<RegistryFriendlyByteBuf, StockKeeperCategoryEditPacket> STREAM_CODEC = StreamCodec.composite(
+	public static StreamCodec<RegistryFriendlyByteBuf, StockKeeperCategoryEditPacket> STREAM_CODEC = StreamCodec.composite(
 	    BlockPos.STREAM_CODEC, p -> p.pos,
-		ItemStack.OPTIONAL_LIST_STREAM_CODEC, p -> p.schedule,
+		ItemStack.LIST_STREAM_CODEC, p -> p.schedule,
 	    StockKeeperCategoryEditPacket::new
 	);
 

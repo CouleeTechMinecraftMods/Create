@@ -59,18 +59,8 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 	}
 
 	@Override
-	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource r) {
-		updateTransmittedSignal(state, level, pos);
-
-		if (state.getValue(RECEIVER))
-			return;
-		Direction attachedFace = state.getValue(RedstoneLinkBlock.FACING)
-			.getOpposite();
-		BlockPos attachedPos = pos.relative(attachedFace);
-		level.blockUpdated(pos, level.getBlockState(pos)
-			.getBlock());
-		level.blockUpdated(attachedPos, level.getBlockState(attachedPos)
-			.getBlock());
+	public void tick(BlockState state, ServerLevel worldIn, BlockPos pos, RandomSource r) {
+		updateTransmittedSignal(state, worldIn, pos);
 	}
 
 	@Override
@@ -110,7 +100,7 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 
 		boolean previouslyPowered = state.getValue(POWERED);
 		if (previouslyPowered != power > 0)
-			worldIn.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
+			worldIn.setBlock(pos, state.cycle(POWERED), 2);
 
 		int transmit = power;
 		withBlockEntityDo(worldIn, pos, be -> be.transmit(transmit));
@@ -168,7 +158,7 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 			Boolean wasReceiver = state.getValue(RECEIVER);
 			boolean blockPowered = worldIn.hasNeighborSignal(pos);
 			worldIn.setBlock(pos, state.cycle(RECEIVER)
-				.setValue(POWERED, blockPowered), Block.UPDATE_ALL);
+				.setValue(POWERED, blockPowered), 3);
 			be.transmit(wasReceiver ? 0 : getPower(worldIn, pos));
 			return InteractionResult.SUCCESS;
 		});

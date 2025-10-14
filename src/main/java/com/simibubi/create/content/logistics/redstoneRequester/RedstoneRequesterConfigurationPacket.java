@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.simibubi.create.AllPackets;
 import com.simibubi.create.content.logistics.BigItemStack;
-import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import com.simibubi.create.foundation.networking.BlockEntityConfigurationPacket;
 
 import io.netty.buffer.ByteBuf;
@@ -16,7 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 public class RedstoneRequesterConfigurationPacket extends BlockEntityConfigurationPacket<RedstoneRequesterBlockEntity> {
-	public static final StreamCodec<ByteBuf, RedstoneRequesterConfigurationPacket> STREAM_CODEC = StreamCodec.composite(
+	public static StreamCodec<ByteBuf, RedstoneRequesterConfigurationPacket> STREAM_CODEC = StreamCodec.composite(
 	    BlockPos.STREAM_CODEC, packet -> packet.pos,
 		ByteBufCodecs.STRING_UTF8, packet -> packet.address,
 	    ByteBufCodecs.BOOL, packet -> packet.allowPartial,
@@ -50,8 +49,6 @@ public class RedstoneRequesterConfigurationPacket extends BlockEntityConfigurati
 			if (!stack.isEmpty())
 				stacks.set(i, new BigItemStack(stack, amounts.get(i)));
 		}
-		if (!be.encodedRequest.orderedStacksMatchOrderedRecipes())
-			be.encodedRequest = PackageOrderWithCrafts.simple(be.encodedRequest.stacks());
 		be.allowPartialRequests = allowPartial;
 	}
 

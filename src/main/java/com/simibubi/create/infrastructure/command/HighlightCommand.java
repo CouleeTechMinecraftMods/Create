@@ -8,12 +8,13 @@ import com.simibubi.create.content.contraptions.AssemblyException;
 import com.simibubi.create.content.contraptions.IDisplayAssemblyExceptions;
 
 import net.createmod.catnip.platform.CatnipServices;
+
+import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
@@ -56,9 +57,7 @@ public class HighlightCommand {
 
 	private static void sendMissMessage(CommandSourceStack source) {
 		source.sendSuccess(() ->
-			{
-				return Component.literal("Try looking at a Block that has failed to assemble a Contraption and try again.");
-			},
+			Components.literal("Try looking at a Block that has failed to assemble a Contraption and try again."),
 			true);
 	}
 
@@ -78,11 +77,12 @@ public class HighlightCommand {
 
 		BlockPos pos = ray.getBlockPos();
 		BlockEntity be = world.getBlockEntity(pos);
-		if (!(be instanceof IDisplayAssemblyExceptions display)) {
+		if (!(be instanceof IDisplayAssemblyExceptions)) {
 			sendMissMessage(source);
 			return 0;
 		}
 
+		IDisplayAssemblyExceptions display = (IDisplayAssemblyExceptions) be;
 		AssemblyException exception = display.getLastAssemblyException();
 		if (exception == null) {
 			sendMissMessage(source);
@@ -90,9 +90,7 @@ public class HighlightCommand {
 		}
 
 		if (!exception.hasPosition()) {
-			source.sendSuccess(() -> {
-				return Component.literal("Can't highlight a specific position for this issue");
-			}, true);
+			source.sendSuccess(() -> Components.literal("Can't highlight a specific position for this issue"), true);
 			return Command.SINGLE_SUCCESS;
 		}
 

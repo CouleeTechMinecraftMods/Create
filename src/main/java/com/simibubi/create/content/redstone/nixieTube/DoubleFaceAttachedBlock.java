@@ -1,6 +1,6 @@
 package com.simibubi.create.content.redstone.nixieTube;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.mojang.serialization.MapCodec;
 

@@ -15,6 +15,7 @@ import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.station.GlobalStation;
 
+import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -47,9 +48,7 @@ public class DumpRailwaysCommand {
 			.executes(ctx -> {
 				CommandSourceStack source = ctx.getSource();
 				fillReport(source.getLevel(), source.getPosition(),
-					(s, f) -> source.sendSuccess(() -> {
-						return Component.literal(s).withStyle(st -> st.withColor(f));
-					}, false),
+					(s, f) -> source.sendSuccess(() -> Components.literal(s).withStyle(st -> st.withColor(f)), false),
 					(c) -> source.sendSuccess(() -> c, false));
 				return 1;
 			});
@@ -57,7 +56,7 @@ public class DumpRailwaysCommand {
 
 	// https://www.compart.com/en/unicode/search?q=box+drawings+light#characters ┬ ├ └ ─
 	static void fillReport(ServerLevel level, Vec3 location, BiConsumer<String, Integer> chat,
-						   Consumer<Component> chatRaw) {
+		Consumer<Component> chatRaw) {
 		GlobalRailwayManager railways = Create.RAILWAYS;
 
 
@@ -84,7 +83,7 @@ public class DumpRailwaysCommand {
 				chat.accept(graph.id.toString()
 					.substring(0, 5) + " with "
 					+ graph.getNodes()
-					.size()
+						.size()
 					+ " Nodes", white);
 				Collection<SignalBoundary> signals = graph.getPoints(EdgePointType.SIGNAL);
 				if (!signals.isEmpty())
@@ -112,9 +111,9 @@ public class DumpRailwaysCommand {
 			chat.accept("", white);
 			for (Train train : nearestTrains) {
 				chat.accept(String.format("┬%1$s: %2$s, %3$d Wagons",
-					train.id.toString().substring(0, 5),
-					train.name.getString(),
-					train.carriages.size()
+						train.id.toString().substring(0, 5),
+						train.name.getString(),
+						train.carriages.size()
 				), bright);
 				if (train.derailed)
 					chat.accept("├─Derailed", orange);
@@ -134,9 +133,9 @@ public class DumpRailwaysCommand {
 				ScheduleRuntime runtime = train.runtime;
 				if (runtime.getSchedule() != null) {
 					chat.accept("├─Schedule, Entry " + runtime.currentEntry + ", "
-							+ (runtime.paused ? "Paused"
+						+ (runtime.paused ? "Paused"
 							: runtime.state.name()
-							.replaceAll("_", " ")),
+								.replaceAll("_", " ")),
 						runtime.paused ? darkBlue : blue);
 				} else
 					chat.accept("├─Idle, No Schedule", darkBlue);
@@ -162,29 +161,25 @@ public class DumpRailwaysCommand {
 	}
 
 	private static Component createDeleteButton(Train train) {
-		return Component.literal("└─").withStyle(style -> style.withColor(blue)).append(
+		return Components.literal("└─").withStyle(style -> style.withColor(blue)).append(
 			ComponentUtils.wrapInSquareBrackets(
-				Component.literal("Remove").withStyle(style -> style.withColor(orange))
-			).withStyle(style -> {
-					return style
-						.withColor(blue)
-						.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/c train remove " + train.id.toString()))
-						.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to remove ").append(train.name)));
-				}
+					Components.literal("Remove").withStyle(style -> style.withColor(orange))
+			).withStyle(style -> style
+				.withColor(blue)
+				.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/c train remove " + train.id.toString()))
+				.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Components.literal("Click to remove ").append(train.name)))
 			)
 		);
 	}
 
 	private static Component createTeleportButton(Train train) {
-		return Component.literal("├─").withStyle(style -> style.withColor(darkBlue)).append(
+		return Components.literal("├─").withStyle(style -> style.withColor(darkBlue)).append(
 			ComponentUtils.wrapInSquareBrackets(
-				Component.literal("Teleport").withStyle(style -> style.withColor(orange))
-			).withStyle(style -> {
-					return style
-						.withColor(darkBlue)
-						.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/c train tp " + train.id.toString()))
-						.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to teleport to ").append(train.name)));
-				}
+				Components.literal("Teleport").withStyle(style -> style.withColor(orange))
+			).withStyle(style -> style
+				.withColor(darkBlue)
+				.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/c train tp " + train.id.toString()))
+				.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Components.literal("Click to teleport to ").append(train.name)))
 			)
 		);
 	}

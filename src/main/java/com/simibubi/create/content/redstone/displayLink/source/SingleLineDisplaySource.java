@@ -3,7 +3,6 @@ package com.simibubi.create.content.redstone.displayLink.source;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
-import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
@@ -12,10 +11,9 @@ import com.simibubi.create.content.trains.display.FlapDisplaySection;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
+import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -52,9 +50,8 @@ public abstract class SingleLineDisplaySource extends DisplaySource {
 		if (allowsLabeling(context)) {
 			String label = context.sourceConfig()
 				.getString("Label");
-			if (!label.isEmpty()) {
-                line = Component.literal(label + " ").append(line);
-            }
+			if (!label.isEmpty())
+				line = Components.literal(label + " ").append(line);
 		}
 
 		return ImmutableList.of(line);
@@ -66,9 +63,8 @@ public abstract class SingleLineDisplaySource extends DisplaySource {
 		if (allowsLabeling(context)) {
 			String label = context.sourceConfig()
 				.getString("Label");
-			if (!label.isEmpty()) {
-                return ImmutableList.of(ImmutableList.of(Component.literal(label + " "), provideLine(context, stats)));
-            }
+			if (!label.isEmpty())
+				return ImmutableList.of(ImmutableList.of(Components.literal(label + " "), provideLine(context, stats)));
 		}
 
 		return super.provideFlapDisplayText(context, stats);

@@ -1,17 +1,16 @@
 package com.simibubi.create.content.logistics.packagePort;
 
 import java.util.Map;
-import java.util.Optional;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
+
+import org.jetbrains.annotations.NotNull;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.api.registry.CreateBuiltInRegistries;
-import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity.ConnectedPort;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity.ConnectionStats;
@@ -20,10 +19,11 @@ import com.simibubi.create.content.trains.station.StationBlockEntity;
 
 import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
+import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -31,8 +31,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 public abstract class PackagePortTarget {
-	public static final Codec<PackagePortTarget> CODEC = CreateBuiltInRegistries.PACKAGE_PORT_TARGET_TYPE.byNameCodec().dispatch(PackagePortTarget::getType, PackagePortTargetType::codec);
-	public static final StreamCodec<? super RegistryFriendlyByteBuf, PackagePortTarget> STREAM_CODEC = ByteBufCodecs.registry(CreateRegistries.PACKAGE_PORT_TARGET_TYPE).dispatch(PackagePortTarget::getType, PackagePortTargetType::streamCodec);
+	public static final Codec<PackagePortTarget> CODEC = PackagePortTarget.Type.CODEC.dispatch(PackagePortTarget::getType, type -> type.codec);
+	public static StreamCodec<ByteBuf, PackagePortTarget> STREAM_CODEC = Type.STREAM_CODEC.dispatch(PackagePortTarget::getType, type -> type.streamCodec);
 
 	public BlockPos relativePos;
 
@@ -58,7 +58,7 @@ public abstract class PackagePortTarget {
 		return false;
 	}
 
-	protected abstract PackagePortTargetType getType();
+	protected abstract Type getType();
 
 	public BlockEntity be(LevelAccessor level, BlockPos portPos) {
 		if (level instanceof Level l && !l.isLoaded(portPos.offset(relativePos)))
@@ -67,35 +67,27 @@ public abstract class PackagePortTarget {
 	}
 
 	public static class ChainConveyorFrogportTarget extends PackagePortTarget {
-		public static final MapCodec<ChainConveyorFrogportTarget> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockPos.CODEC.fieldOf("relative_pos").forGetter(i -> i.relativePos),
-			Codec.FLOAT.fieldOf("chain_pos").forGetter(i -> i.chainPos),
-			BlockPos.CODEC.optionalFieldOf("connection").forGetter(i -> Optional.ofNullable(i.connection)),
-			Codec.BOOL.fieldOf("flipped").forGetter(i -> i.flipped)
+		public static MapCodec<ChainConveyorFrogportTarget> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+			BlockPos.CODEC.fieldOf("relativePos").forGetter(i -> i.relativePos),
+			Codec.FLOAT.fieldOf("chainPos").forGetter(i -> i.chainPos),
+			BlockPos.CODEC.fieldOf("connection").forGetter(i -> i.connection)
 		).apply(instance, ChainConveyorFrogportTarget::new));
 
-		public static final StreamCodec<ByteBuf, ChainConveyorFrogportTarget> STREAM_CODEC = StreamCodec.composite(
+		public static StreamCodec<ByteBuf, ChainConveyorFrogportTarget> STREAM_CODEC = StreamCodec.composite(
 		    BlockPos.STREAM_CODEC, i -> i.relativePos,
 			ByteBufCodecs.FLOAT, i -> i.chainPos,
-			CatnipStreamCodecBuilders.nullable(BlockPos.STREAM_CODEC), i -> i.connection,
-			ByteBufCodecs.BOOL, i -> i.flipped,
+		    BlockPos.STREAM_CODEC, i -> i.connection,
 		    ChainConveyorFrogportTarget::new
 		);
 
 		public float chainPos;
-		@Nullable
 		public BlockPos connection;
 		public boolean flipped;
 
-		public ChainConveyorFrogportTarget(BlockPos relativePos, float chainPos, Optional<BlockPos> connection, boolean flipped) {
-			this(relativePos, chainPos, connection.orElse(null), flipped);
-		}
-
-		public ChainConveyorFrogportTarget(BlockPos relativePos, float chainPos, @Nullable BlockPos connection, boolean flipped) {
+		public ChainConveyorFrogportTarget(BlockPos relativePos, float chainPos, @Nullable BlockPos connection) {
 			super(relativePos);
 			this.chainPos = chainPos;
 			this.connection = connection;
-			this.flipped = flipped;
 		}
 
 		@Override
@@ -185,30 +177,20 @@ public abstract class PackagePortTarget {
 		}
 
 		@Override
-		protected PackagePortTargetType getType() {
-			return AllPackagePortTargetTypes.CHAIN_CONVEYOR.value();
-		}
-
-		public static class Type implements PackagePortTargetType {
-			@Override
-			public MapCodec<ChainConveyorFrogportTarget> codec() {
-				return CODEC;
-			}
-
-			@Override
-			public StreamCodec<ByteBuf, ChainConveyorFrogportTarget> streamCodec() {
-				return STREAM_CODEC;
-			}
+		protected Type getType() {
+			return Type.CHAIN_CONVEYOR;
 		}
 	}
 
 	public static class TrainStationFrogportTarget extends PackagePortTarget {
 		public static MapCodec<TrainStationFrogportTarget> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockPos.CODEC.fieldOf("relative_pos").forGetter(i -> i.relativePos)
+			BlockPos.CODEC.fieldOf("relativePos").forGetter(i -> i.relativePos)
 		).apply(instance, TrainStationFrogportTarget::new));
 
-		public static final StreamCodec<ByteBuf, TrainStationFrogportTarget> STREAM_CODEC = BlockPos.STREAM_CODEC
-			.map(TrainStationFrogportTarget::new, i -> i.relativePos);
+		public static StreamCodec<ByteBuf, TrainStationFrogportTarget> STREAM_CODEC = StreamCodec.composite(
+		    BlockPos.STREAM_CODEC, i -> i.relativePos,
+		    TrainStationFrogportTarget::new
+		);
 
 		public TrainStationFrogportTarget(BlockPos relativePos) {
 			super(relativePos);
@@ -252,20 +234,30 @@ public abstract class PackagePortTarget {
 		}
 
 		@Override
-		protected PackagePortTargetType getType() {
-			return AllPackagePortTargetTypes.TRAIN_STATION.value();
+		protected Type getType() {
+			return Type.TRAIN_STATION;
+		}
+	}
+
+	// TODO - Turn this into a registry so addons and other mods can extend it
+	public enum Type implements StringRepresentable {
+		CHAIN_CONVEYOR(ChainConveyorFrogportTarget.CODEC, ChainConveyorFrogportTarget.STREAM_CODEC),
+		TRAIN_STATION(TrainStationFrogportTarget.CODEC, TrainStationFrogportTarget.STREAM_CODEC);
+
+		public static Codec<Type> CODEC = StringRepresentable.fromValues(Type::values);
+		public static StreamCodec<ByteBuf, Type> STREAM_CODEC = CatnipStreamCodecBuilders.ofEnum(Type.class);
+
+		private final MapCodec<? extends PackagePortTarget> codec;
+		private final StreamCodec<ByteBuf, ? extends PackagePortTarget> streamCodec;
+
+		Type(MapCodec<? extends PackagePortTarget> codec, StreamCodec<ByteBuf, ? extends PackagePortTarget> streamCodec) {
+			this.codec = codec;
+			this.streamCodec = streamCodec;
 		}
 
-		public static class Type implements PackagePortTargetType {
-			@Override
-			public MapCodec<TrainStationFrogportTarget> codec() {
-				return CODEC;
-			}
-
-			@Override
-			public StreamCodec<ByteBuf, TrainStationFrogportTarget> streamCodec() {
-				return STREAM_CODEC;
-			}
+		@Override
+		public @NotNull String getSerializedName() {
+			return Lang.asId(name());
 		}
 	}
 }

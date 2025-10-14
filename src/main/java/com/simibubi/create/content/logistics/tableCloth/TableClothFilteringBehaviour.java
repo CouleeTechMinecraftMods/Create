@@ -6,8 +6,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsFormatt
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.utility.CreateLang;
 
+import net.createmod.catnip.lang.Components;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +18,7 @@ public class TableClothFilteringBehaviour extends FilteringBehaviour {
 
 	public TableClothFilteringBehaviour(TableClothBlockEntity be) {
 		super(be, new TableClothFilterSlot(be));
-		withPredicate(is -> !(is.getItem() instanceof FilterItem) && !(is.getItem() instanceof ShoppingListItem));
+		withPredicate(is -> !(is.getItem() instanceof FilterItem));
 		count = 1;
 	}
 
@@ -68,7 +68,7 @@ public class TableClothFilteringBehaviour extends FilteringBehaviour {
 	public void setValueSettings(Player player, ValueSettings settings, boolean ctrlDown) {
 		if (getValueSettings().equals(settings))
 			return;
-		count = Math.max(1, settings.value());
+		count = settings.value();
 		blockEntity.setChanged();
 		blockEntity.sendData();
 		playFeedbackSound(this);
@@ -81,12 +81,12 @@ public class TableClothFilteringBehaviour extends FilteringBehaviour {
 	}
 
 	public MutableComponent formatValue(ValueSettings value) {
-		return Component.literal(String.valueOf(Math.max(1, value.value())));
+		return Components.literal(String.valueOf(Math.max(1, value.value())));
 	}
 
 	@Override
 	public MutableComponent getCountLabelForValueBox() {
-		return Component.literal(isCountVisible() ? String.valueOf(count) : "");
+		return Components.literal(isCountVisible() ? String.valueOf(count) : "");
 	}
 
 	@Override

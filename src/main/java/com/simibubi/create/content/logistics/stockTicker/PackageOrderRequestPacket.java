@@ -15,19 +15,19 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 
 public class PackageOrderRequestPacket extends BlockEntityConfigurationPacket<StockTickerBlockEntity> {
-	public static final StreamCodec<RegistryFriendlyByteBuf, PackageOrderRequestPacket> STREAM_CODEC = StreamCodec.composite(
+	public static StreamCodec<RegistryFriendlyByteBuf, PackageOrderRequestPacket> STREAM_CODEC = StreamCodec.composite(
 	    BlockPos.STREAM_CODEC, packet -> packet.pos,
-		PackageOrderWithCrafts.STREAM_CODEC, packet -> packet.order,
+		PackageOrder.STREAM_CODEC, packet -> packet.order,
 		ByteBufCodecs.STRING_UTF8, packet -> packet.address,
 		ByteBufCodecs.BOOL, packet -> packet.encodeRequester,
 	    PackageOrderRequestPacket::new
 	);
 
-	private final PackageOrderWithCrafts order;
+	private final PackageOrder order;
 	private final String address;
 	private final boolean encodeRequester;
 
-	public PackageOrderRequestPacket(BlockPos pos, PackageOrderWithCrafts order, String address, boolean encodeRequester) {
+	public PackageOrderRequestPacket(BlockPos pos, PackageOrder order, String address, boolean encodeRequester) {
 		super(pos);
 		this.order = order;
 		this.address = address;
@@ -56,6 +56,5 @@ public class PackageOrderRequestPacket extends BlockEntityConfigurationPacket<St
 		}
 
 		be.broadcastPackageRequest(RequestType.PLAYER, order, null, address);
-		return;
 	}
 }

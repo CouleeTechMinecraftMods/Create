@@ -8,9 +8,9 @@ import java.util.function.BiConsumer;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
-import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.api.schematic.requirement.ISpecialBlockItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.simibubi.create.foundation.block.IBE;
@@ -48,7 +48,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class NixieTubeBlock extends DoubleFaceAttachedBlock
-	implements IBE<NixieTubeBlockEntity>, IWrenchable, SimpleWaterloggedBlock, SpecialBlockItemRequirement {
+	implements IBE<NixieTubeBlockEntity>, IWrenchable, SimpleWaterloggedBlock, ISpecialBlockItemRequirement {
 
 	protected final DyeColor color;
 
@@ -83,18 +83,20 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 		if (!display && dye == null)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-		Component component = stack.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty());
+		String tagElement = stack.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty()).getString();
 
 		if (AllBlocks.CLIPBOARD.isIn(stack)) {
 			List<ClipboardEntry> entries = ClipboardEntry.getLastViewedEntries(stack);
-			if (!entries.isEmpty())
-				component = entries.getFirst().text;
+			for (int i = 0; i < entries.size();) {
+				tagElement = Component.Serializer.toJson(entries.get(i).text, level.registryAccess());
+				break;
+			}
 		}
 
 		if (level.isClientSide)
 			return ItemInteractionResult.SUCCESS;
 
-		String tagUsed = Component.Serializer.toJson(component, level.registryAccess());
+		String tagUsed = tagElement;
 		walkNixies(level, pos, (currentPos, rowPosition) -> {
 			if (display)
 				withBlockEntityDo(level, currentPos, be -> be.displayCustomText(tagUsed, rowPosition));

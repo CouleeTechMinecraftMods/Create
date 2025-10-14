@@ -4,15 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
-import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.AllTags.AllBlockTags;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.computercraft.AbstractComputerBehaviour;
-import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.redstoneRequester.AutoRequestData;
@@ -24,11 +20,10 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.createmod.catnip.codecs.CatnipCodecUtils;
+import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.data.IntAttached;
 import net.createmod.catnip.nbt.NBTHelper;
-import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,11 +47,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-
 public class TableClothBlockEntity extends SmartBlockEntity {
-
-	public AbstractComputerBehaviour computerBehaviour;
 
 	public AutoRequestData requestData;
 	public List<ItemStack> manuallyAddedItems;
@@ -76,26 +67,15 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		facing = Direction.SOUTH;
 	}
 
-	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-		if (Mods.COMPUTERCRAFT.isLoaded()) {
-			event.registerBlockEntity(
-				PeripheralCapability.get(),
-				AllBlockEntityTypes.TABLE_CLOTH.get(),
-				(be, context) -> be.computerBehaviour.getPeripheralCapability()
-			);
-		}
-	}
-
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		behaviours.add(priceTag = new TableClothFilteringBehaviour(this));
-		behaviours.add(computerBehaviour = ComputerCraftProxy.behaviour(this));
 	}
 
 	public List<ItemStack> getItemsForRender() {
 		if (isShop()) {
 			if (renderedItemsForShop == null)
-				renderedItemsForShop = requestData.encodedRequest().stacks()
+				renderedItemsForShop = requestData.encodedRequest.stacks()
 					.stream()
 					.map(b -> b.stack)
 					.limit(4)
@@ -106,22 +86,14 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		return manuallyAddedItems;
 	}
 
-	public void invalidateItemsForRender() {
-		renderedItemsForShop = null;
-	}
-
-	public void notifyShopUpdate() {
-		if (level instanceof ServerLevel serverLevel)
-			CatnipServices.NETWORK.sendToClientsTrackingChunk(serverLevel, new ChunkPos(worldPosition), new ShopUpdatePacket(worldPosition));
-	}
-
 	@Override
 	public void lazyTick() {
 		super.lazyTick();
 		BlockPos relativePos = worldPosition.relative(facing);
-		sideOccluded = AllBlockTags.TABLE_CLOTHS.matches(level.getBlockState(relativePos))
+		sideOccluded = level.getBlockState(relativePos)
+			.is(AllBlockTags.TABLE_CLOTHS.tag)
 			|| Block.isFaceFull(level.getBlockState(relativePos.below())
-			.getOcclusionShape(level, relativePos.below()), facing.getOpposite());
+				.getOcclusionShape(level, relativePos.below()), facing.getOpposite());
 	}
 
 	@Override
@@ -130,12 +102,14 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 	}
 
 	public boolean isShop() {
-		return !requestData.encodedRequest().isEmpty();
+		return !requestData.encodedRequest.isEmpty();
 	}
 
 	public ItemInteractionResult use(Player player, BlockHitResult ray) {
 		if (isShop())
 			return useShop(player);
+		if (level.isClientSide())
+			return ItemInteractionResult.SUCCESS;
 
 		ItemStack heldItem = player.getItemInHand(InteractionHand.MAIN_HAND);
 
@@ -145,8 +119,8 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 			player.setItemInHand(InteractionHand.MAIN_HAND, manuallyAddedItems.remove(manuallyAddedItems.size() - 1));
 			level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.5f, 1f);
 
-			if (manuallyAddedItems.isEmpty() && !computerBehaviour.hasAttachedComputer()) {
-				level.setBlock(worldPosition, getBlockState().setValue(TableClothBlock.HAS_BE, false), Block.UPDATE_ALL);
+			if (manuallyAddedItems.isEmpty()) {
+				level.setBlock(worldPosition, getBlockState().setValue(TableClothBlock.HAS_BE, false), 3);
 				if (level instanceof ServerLevel serverLevel)
 					CatnipServices.NETWORK.sendToClientsTrackingChunk(serverLevel, new ChunkPos(worldPosition), new RemoveBlockEntityPacket(worldPosition));
 			} else
@@ -179,6 +153,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		ItemStack itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND);
 		ItemStack prevListItem = ItemStack.EMPTY;
 		boolean addOntoList = false;
+		boolean clientSide = level.isClientSide();
 
 		// Remove other lists from inventory
 		for (int i = 0; i < 9; i++) {
@@ -188,8 +163,9 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 				continue;
 			prevListItem = item;
 			addOntoList = true;
-			player.getInventory()
-				.setItem(i, ItemStack.EMPTY);
+			if (!clientSide)
+				player.getInventory()
+					.setItem(i, ItemStack.EMPTY);
 		}
 
 		// add onto existing list if in hand
@@ -199,46 +175,55 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		}
 
 		if (!itemInHand.isEmpty() && !addOntoList) {
-			CreateLang.translate("stock_keeper.shopping_list_empty_hand")
-				.sendStatus(player);
-			AllSoundEvents.DENY.playOnServer(level, worldPosition, 0.5f, 1);
+			if (clientSide) {
+				CreateLang.translate("stock_keeper.shopping_list_empty_hand")
+					.sendStatus(player);
+				AllSoundEvents.DENY.playAt(level, worldPosition, 1, 1, false);
+			}
 			return ItemInteractionResult.SUCCESS;
 		}
 
 		if (getPaymentItem().isEmpty()) {
-			CreateLang.translate("stock_keeper.no_price_set")
-				.sendStatus(player);
-			AllSoundEvents.DENY.playOnServer(level, worldPosition, 0.5f, 1);
+			if (clientSide) {
+				CreateLang.translate("stock_keeper.no_price_set")
+					.sendStatus(player);
+				AllSoundEvents.DENY.playAt(level, worldPosition, 1, 1, false);
+			}
 			return ItemInteractionResult.SUCCESS;
 		}
 
 		UUID tickerID = null;
-		BlockPos tickerPos = requestData.targetOffset().offset(worldPosition);
+		BlockPos tickerPos = requestData.targetOffset.offset(worldPosition);
 		if (level.getBlockEntity(tickerPos) instanceof StockTickerBlockEntity stbe && stbe.isKeeperPresent())
 			tickerID = stbe.behaviour.freqId;
 
 		int stockLevel = getStockLevelForTrade(ShoppingListItem.getList(prevListItem));
 
 		if (tickerID == null) {
-			CreateLang.translate("stock_keeper.keeper_missing")
-				.style(ChatFormatting.RED)
-				.sendStatus(player);
-			AllSoundEvents.DENY.playOnServer(level, worldPosition, 0.5f, 1);
+			if (clientSide) {
+				CreateLang.translate("stock_keeper.keeper_missing")
+					.style(ChatFormatting.RED)
+					.sendStatus(player);
+				AllSoundEvents.DENY.playAt(level, worldPosition, 1, 1, false);
+			}
 			return ItemInteractionResult.SUCCESS;
 		}
 
 		if (stockLevel == 0) {
-			CreateLang.translate("stock_keeper.out_of_stock")
-				.style(ChatFormatting.RED)
-				.sendStatus(player);
-			AllSoundEvents.DENY.playOnServer(level, worldPosition, 0.5f, 1);
-			if (!prevListItem.isEmpty()) {
-				if (player.getItemInHand(InteractionHand.MAIN_HAND)
-					.isEmpty())
-					player.setItemInHand(InteractionHand.MAIN_HAND, prevListItem);
-				else
-					player.getInventory()
-						.placeItemBackInInventory(prevListItem);
+			if (clientSide) {
+				CreateLang.translate("stock_keeper.out_of_stock")
+					.style(ChatFormatting.RED)
+					.sendStatus(player);
+				AllSoundEvents.DENY.playAt(level, worldPosition, 1, 1, false);
+			} else {
+				if (!prevListItem.isEmpty()) {
+					if (player.getItemInHand(InteractionHand.MAIN_HAND)
+						.isEmpty())
+						player.setItemInHand(InteractionHand.MAIN_HAND, prevListItem);
+					else
+						player.getInventory()
+							.placeItemBackInInventory(prevListItem);
+				}
 			}
 
 			return ItemInteractionResult.SUCCESS;
@@ -247,7 +232,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		ShoppingList list = new ShoppingList(new ArrayList<>(), owner, tickerID);
 
 		if (addOntoList) {
-			ShoppingList prevList = ShoppingListItem.getList(prevListItem).duplicate();
+			ShoppingList prevList = ShoppingListItem.getList(prevListItem);
 			if (owner.equals(prevList.shopOwner()) && tickerID.equals(prevList.shopNetwork()))
 				list = prevList;
 			else
@@ -259,16 +244,18 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 				if (worldPosition.equals(entry.getValue()))
 					entry.setFirst(Math.min(stockLevel, entry.getFirst()));
 
-			CreateLang.translate("stock_keeper.limited_stock")
-				.style(ChatFormatting.RED)
-				.sendStatus(player);
+			if (clientSide)
+				CreateLang.translate("stock_keeper.limited_stock")
+					.style(ChatFormatting.RED)
+					.sendStatus(player);
+
 		} else {
-			AllSoundEvents.CONFIRM_2.playOnServer(level, worldPosition, 0.5f, 1.0f);
+			if (clientSide) {
+				AllSoundEvents.CONFIRM_2.playAt(level, worldPosition, 0.5f, 1, false);
+				return ItemInteractionResult.SUCCESS;
+			}
 
-			ShoppingList.Mutable mutable = new ShoppingList.Mutable(list);
-			mutable.addPurchases(worldPosition, 1);
-			list = mutable.toImmutable();
-
+			list.addPurchases(worldPosition, 1);
 			if (!addOntoList)
 				CreateLang.translate("stock_keeper.use_list_to_add_purchases")
 					.color(0xeeeeee)
@@ -277,8 +264,11 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 				level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1, 1.5f);
 		}
 
+		if (clientSide)
+			return ItemInteractionResult.SUCCESS;
+
 		ItemStack newListItem =
-			ShoppingListItem.saveList(AllItems.SHOPPING_LIST.asStack(), list, requestData.encodedTargetAddress());
+			ShoppingListItem.saveList(AllItems.SHOPPING_LIST.asStack(), list, requestData.encodedTargetAddress);
 
 		if (player.getItemInHand(InteractionHand.MAIN_HAND)
 			.isEmpty())
@@ -291,7 +281,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 	}
 
 	public int getStockLevelForTrade(@Nullable ShoppingList otherPurchases) {
-		BlockPos tickerPos = requestData.targetOffset().offset(worldPosition);
+		BlockPos tickerPos = requestData.targetOffset.offset(worldPosition);
 		if (!(level.getBlockEntity(tickerPos) instanceof StockTickerBlockEntity stbe))
 			return 0;
 
@@ -313,7 +303,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 				.getFirst();
 
 		int smallestQuotient = Integer.MAX_VALUE;
-		for (BigItemStack entry : requestData.encodedRequest().stacks())
+		for (BigItemStack entry : requestData.encodedRequest.stacks())
 			if (entry.count > 0)
 				smallestQuotient = Math.min(smallestQuotient,
 					(recentSummary.getCountOf(entry.stack) - modifierSummary.getCountOf(entry.stack)) / entry.count);
@@ -326,7 +316,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 		super.write(tag, registries, clientPacket);
 		tag.put("Items", NBTHelper.writeItemList(manuallyAddedItems, registries));
 		tag.putInt("Facing", facing.get2DDataValue());
-		tag.put("RequestData", CatnipCodecUtils.encode(AutoRequestData.CODEC, registries, requestData).orElseThrow());
+		tag.put("RequestData", CatnipCodecUtils.encode(AutoRequestData.CODEC, requestData).orElseThrow());
 		if (owner != null)
 			tag.putUUID("OwnerUUID", owner);
 	}
@@ -335,8 +325,7 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		manuallyAddedItems = NBTHelper.readItemList(tag.getList("Items", Tag.TAG_COMPOUND), registries);
-		requestData = CatnipCodecUtils.decode(AutoRequestData.CODEC, registries, tag.get("RequestData"))
-			.orElse(new AutoRequestData());
+		requestData = CatnipCodecUtils.decode(AutoRequestData.CODEC, tag.get("RequestData")).orElseThrow();
 		owner = tag.contains("OwnerUUID") ? tag.getUUID("OwnerUUID") : null;
 		facing = Direction.from2DDataValue(Mth.positiveModulo(tag.getInt("Facing"), 4));
 	}
@@ -358,9 +347,4 @@ public class TableClothBlockEntity extends SmartBlockEntity {
 			.isEmpty() ? 1 : priceTag.count;
 	}
 
-	@Override
-	public void invalidate() {
-		super.invalidate();
-		computerBehaviour.removePeripheral();
-	}
 }

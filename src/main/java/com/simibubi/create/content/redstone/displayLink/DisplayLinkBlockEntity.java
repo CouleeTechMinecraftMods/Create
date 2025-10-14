@@ -3,21 +3,17 @@ package com.simibubi.create.content.redstone.displayLink;
 import java.util.List;
 
 import com.simibubi.create.AllBlockEntityTypes;
-import com.simibubi.create.api.behaviour.display.DisplaySource;
-import com.simibubi.create.api.behaviour.display.DisplayTarget;
-import com.simibubi.create.api.contraption.transformable.TransformableBlockEntity;
-import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.computercraft.AbstractComputerBehaviour;
 import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
-import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelSupportBehaviour;
+import com.simibubi.create.content.redstone.displayLink.source.DisplaySource;
+import com.simibubi.create.content.redstone.displayLink.target.DisplayTarget;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.createmod.catnip.math.VecHelper;
-import net.createmod.catnip.nbt.NBTHelper;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,14 +21,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements TransformableBlockEntity {
+public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity {
 
 	protected BlockPos targetOffset;
 
@@ -113,8 +107,8 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 		if (!level.isLoaded(targetPosition) || !level.isLoaded(sourcePosition))
 			return;
 
-		DisplayTarget target = DisplayTarget.get(level, targetPosition);
-		List<DisplaySource> sources = DisplaySource.getAll(level, sourcePosition);
+		DisplayTarget target = AllDisplayBehaviours.targetOf(level, targetPosition);
+		List<DisplaySource> sources = AllDisplayBehaviours.sourcesOf(level, sourcePosition);
 		boolean notify = false;
 
 		if (activeTarget != target) {
@@ -151,12 +145,8 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		writeGatheredData(tag);
-		if (clientPacket && activeTarget != null) {
-			ResourceLocation id = CreateBuiltInRegistries.DISPLAY_TARGET.getKey(this.activeTarget);
-			if (id != null) {
-				tag.putString("TargetType", id.toString());
-			}
-		}
+		if (clientPacket && activeTarget != null)
+			tag.putString("TargetType", activeTarget.id.toString());
 	}
 
 	private void writeGatheredData(CompoundTag tag) {
@@ -165,10 +155,7 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 
 		if (activeSource != null) {
 			CompoundTag data = sourceConfig.copy();
-			ResourceLocation id = CreateBuiltInRegistries.DISPLAY_SOURCE.getKey(this.activeSource);
-			if (id != null) {
-				data.putString("Id", id.toString());
-			}
+			data.putString("Id", activeSource.id.toString());
 			tag.put("Source", data);
 		}
 	}
@@ -176,16 +163,16 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
-		targetOffset = NBTHelper.readBlockPos(tag, "TargetOffset");
+		targetOffset = NbtUtils.readBlockPos(tag, "TargetOffset").orElse(BlockPos.ZERO);
 		targetLine = tag.getInt("TargetLine");
 
 		if (clientPacket && tag.contains("TargetType"))
-			activeTarget = DisplayTarget.get(ResourceLocation.tryParse(tag.getString("TargetType")));
+			activeTarget = AllDisplayBehaviours.getTarget(ResourceLocation.parse(tag.getString("TargetType")));
 		if (!tag.contains("Source"))
 			return;
 
 		CompoundTag data = tag.getCompound("Source");
-		activeSource = DisplaySource.get(ResourceLocation.tryParse(data.getString("Id")));
+		activeSource = AllDisplayBehaviours.getSource(ResourceLocation.parse(data.getString("Id")));
 		sourceConfig = new CompoundTag();
 		if (activeSource != null)
 			sourceConfig = data.copy();
@@ -226,18 +213,10 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 	}
 
 	private static final Vec3 bulbOffset = VecHelper.voxelSpace(11, 7, 5);
-private static final Vec3 bulbOffsetVertical = VecHelper.voxelSpace(5, 7, 11);
-	@Override
-	public Vec3 getBulbOffset(BlockState state) {
-		if (state.getOptionalValue(DisplayLinkBlock.FACING).orElse(Direction.UP).getAxis().isVertical())
-			return bulbOffsetVertical;
-		return bulbOffset;
-	}
 
 	@Override
-	public void transform(BlockEntity be, StructureTransform transform) {
-		targetOffset = transform.applyWithoutOffset(targetOffset);
-		notifyUpdate();
+	public Vec3 getBulbOffset(BlockState state) {
+		return bulbOffset;
 	}
 
 }

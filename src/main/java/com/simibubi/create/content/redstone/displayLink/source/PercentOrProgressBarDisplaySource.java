@@ -2,14 +2,14 @@ package com.simibubi.create.content.redstone.displayLink.source;
 
 import static com.simibubi.create.content.trains.display.FlapDisplaySection.WIDE_MONOSPACE;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
 import com.simibubi.create.content.trains.display.FlapDisplaySection;
 
-import net.minecraft.network.chat.Component;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -18,12 +18,11 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
 
 	@Override
 	protected MutableComponent provideLine(DisplayLinkContext context, DisplayTargetStats stats) {
-		Float rawProgress = this.getProgress(context);
-		if (rawProgress == null)
+		Float currentLevel = getProgress(context);
+		if (currentLevel == null)
 			return EMPTY_LINE;
-
 		if (!progressBarActive(context))
-			return formatNumeric(context, rawProgress);
+			return formatNumeric(context, currentLevel);
 
 		String label = context.sourceConfig()
 			.getString("Label");
@@ -36,21 +35,23 @@ public abstract class PercentOrProgressBarDisplaySource extends NumericSingleLin
 		if (context.getTargetBlockEntity() instanceof FlapDisplayBlockEntity)
 			length = sizeForWideChars(length);
 
-		// clamp just in case - #7371
-		float currentLevel = Mth.clamp(rawProgress, 0, 1);
 		int filledLength = (int) (currentLevel * length);
 
 		if (length < 1)
 			return EMPTY_LINE;
 
+		StringBuilder s = new StringBuilder();
 		int emptySpaces = length - filledLength;
-		String s = "\u2588".repeat(Math.max(0, filledLength)) +
-			"\u2592".repeat(Math.max(0, emptySpaces));
-		return Component.literal(s);
+		for (int i = 0; i < filledLength; i++)
+			s.append("\u2588");
+		for (int i = 0; i < emptySpaces; i++)
+			s.append("\u2592");
+
+		return Components.literal(s.toString());
 	}
 
 	protected MutableComponent formatNumeric(DisplayLinkContext context, Float currentLevel) {
-		return Component.literal(Mth.clamp((int) (currentLevel * 100), 0, 100) + "%");
+		return Components.literal(Mth.clamp((int) (currentLevel * 100), 0, 100) + "%");
 	}
 
 	@Nullable

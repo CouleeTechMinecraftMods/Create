@@ -7,7 +7,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 import com.simibubi.create.content.equipment.clipboard.ClipboardOverrides.ClipboardType;
-import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.animatedContainer.AnimatedContainerBehaviour;
@@ -15,6 +14,7 @@ import com.simibubi.create.foundation.item.SmartInventory;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.codecs.CatnipCodecUtils;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -48,7 +48,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 		super(type, pos, state);
 		addressFilter = "";
 		acceptsPackages = true;
-		inventory = new SmartInventory(18, this, (slot, stack) -> PackageItem.isPackage(stack));
+		inventory = new SmartInventory(18, this);
 		itemHandler = new PackagePortAutomationInventoryWrapper(inventory, this);
 	}
 
@@ -82,7 +82,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		if (target != null)
-			tag.put("Target", CatnipCodecUtils.encode(PackagePortTarget.CODEC, registries, target).orElseThrow());
+			tag.put("Target", CatnipCodecUtils.encode(PackagePortTarget.CODEC, target).orElseThrow());
 		tag.putString("AddressFilter", addressFilter);
 		tag.putBoolean("AcceptsPackages", acceptsPackages);
 		tag.put("Inventory", inventory.serializeNBT(registries));
@@ -93,7 +93,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 		super.read(tag, registries, clientPacket);
 		inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
 		PackagePortTarget prevTarget = target;
-		target = CatnipCodecUtils.decode(PackagePortTarget.CODEC, registries, tag.getCompound("Target")).orElse(null);
+		target = CatnipCodecUtils.decode(PackagePortTarget.CODEC, tag.getCompound("Target")).orElse(null);
 		addressFilter = tag.getString("AddressFilter");
 		acceptsPackages = tag.getBoolean("AcceptsPackages");
 		if (clientPacket && prevTarget != target)
@@ -102,13 +102,13 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 
 	@Override
 	public void invalidate() {
+		if (target != null)
+			target.deregister(this, level, worldPosition);
 		super.invalidate();
 	}
 
 	@Override
 	public void destroy() {
-		if (target != null)
-			target.deregister(this, level, worldPosition);
 		super.destroy();
 		for (int i = 0; i < inventory.getSlots(); i++)
 			drop(inventory.getStackInSlot(i));
@@ -151,10 +151,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	protected void onOpenedManually() {
-	}
-
-	;
+	protected void onOpenedManually() {};
 
 	private void addAddressToClipboard(Player player, ItemStack mainHandItem) {
 		if (addressFilter == null || addressFilter.isBlank())
@@ -183,7 +180,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 			list.add(page);
 		}
 
-		page.add(new ClipboardEntry(false, Component.literal("#" + addressFilter)));
+		page.add(new ClipboardEntry(false, Components.literal("#" + addressFilter)));
 		player.displayClientMessage(CreateLang.translate("clipboard.address_added", addressFilter)
 			.component(), true);
 
@@ -193,7 +190,7 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 
 	@Override
 	public Component getDisplayName() {
-		return Component.empty();
+		return Components.empty();
 	}
 
 	@Override

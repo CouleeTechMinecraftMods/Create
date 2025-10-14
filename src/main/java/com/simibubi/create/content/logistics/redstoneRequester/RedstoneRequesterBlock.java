@@ -8,7 +8,7 @@ import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllTags.AllItemTags;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.logistics.BigItemStack;
-import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
+import com.simibubi.create.content.logistics.stockTicker.PackageOrder;
 import com.simibubi.create.content.logistics.stockTicker.StockTickerBlockEntity;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.utility.CreateLang;
@@ -90,18 +90,22 @@ public class RedstoneRequesterBlock extends Block implements IBE<RedstoneRequest
 		return onBlockEntityUse(level, pos, be -> be.use(player));
 	}
 
-	public static void programRequester(ServerPlayer player, StockTickerBlockEntity be, PackageOrderWithCrafts order, String address) {
+	public static void programRequester(ServerPlayer player, StockTickerBlockEntity be, PackageOrder order,
+		String address) {
 		ItemStack stack = player.getMainHandItem();
 		boolean isRequester = AllBlocks.REDSTONE_REQUESTER.isIn(stack);
 		boolean isShopCloth = AllItemTags.TABLE_CLOTHS.matches(stack);
 		if (!isRequester && !isShopCloth)
 			return;
 
-		String targetDim = player.level()
+		AutoRequestData autoRequestData = new AutoRequestData();
+		autoRequestData.encodedRequest = order;
+		autoRequestData.encodedTargetAddress = address;
+		autoRequestData.targetOffset = be.getBlockPos();
+		autoRequestData.targetDim = player.level()
 			.dimension()
 			.location()
 			.toString();
-		AutoRequestData autoRequestData = new AutoRequestData(order, address, be.getBlockPos(), targetDim, false);
 
 		autoRequestData.writeToItem(BlockPos.ZERO, stack);
 
@@ -122,7 +126,7 @@ public class RedstoneRequesterBlock extends Block implements IBE<RedstoneRequest
 		AutoRequestData data = pStack.get(AllDataComponents.AUTO_REQUEST_DATA);
 
 		//noinspection DataFlowIssue
-		for (BigItemStack entry : data.encodedRequest().stacks()) {
+		for (BigItemStack entry : data.encodedRequest.stacks()) {
 			pTooltip.add(entry.stack.getHoverName()
 				.copy()
 				.append(" x")
@@ -136,14 +140,15 @@ public class RedstoneRequesterBlock extends Block implements IBE<RedstoneRequest
 	}
 
 	@Override
-	public void setPlacedBy(Level pLevel, BlockPos requesterPos, BlockState pState, LivingEntity pPlacer, ItemStack pStack) {
+	public void setPlacedBy(Level pLevel, BlockPos requesterPos, BlockState pState, LivingEntity pPlacer,
+		ItemStack pStack) {
 		Player player = pPlacer instanceof Player ? (Player) pPlacer : null;
 		withBlockEntityDo(pLevel, requesterPos, rrbe -> {
 			AutoRequestData data = AutoRequestData.readFromItem(pLevel, player, requesterPos, pStack);
 			if (data == null)
 				return;
-			rrbe.encodedRequest = data.encodedRequest();
-			rrbe.encodedTargetAdress = data.encodedTargetAddress();
+			rrbe.encodedRequest = data.encodedRequest;
+			rrbe.encodedTargetAdress = data.encodedTargetAddress;
 		});
 	}
 

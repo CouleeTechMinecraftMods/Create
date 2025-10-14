@@ -1,11 +1,10 @@
 package com.simibubi.create.content.redstone.contact;
 
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.content.contraptions.behaviour.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.elevator.ElevatorContraption;
 
-import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.NbtUtils;
@@ -70,7 +69,7 @@ public class ContactMovementBehaviour implements MovementBehaviour {
 		if (!context.data.contains("lastContact"))
 			return;
 
-		BlockPos last = NBTHelper.readBlockPos(context.data, "lastContact");
+		BlockPos last = NbtUtils.readBlockPos(context.data, "lastContact").orElseThrow();
 		context.data.remove("lastContact");
 		BlockState blockState = context.world.getBlockState(last);
 

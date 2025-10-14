@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.logistics.AddressEditBox;
@@ -24,8 +26,8 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<RedstoneRequesterMenu> {
@@ -175,9 +177,6 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 		int x = getGuiLeft();
 		int y = getGuiTop();
 
-		if (addressBox.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
-			return true;
-
 		for (int i = 0; i < amounts.size(); i++) {
 			int inputX = x + 27 + i * 20;
 			int inputY = y + 28;
@@ -192,6 +191,15 @@ public class RedstoneRequesterScreen extends AbstractSimiContainerScreen<Redston
 		}
 
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+	}
+
+	/*
+	 * Fixes InventorySorter nabbing the scroll event. This screen needs it for
+	 * amount control
+	 */
+	@Override
+	public @Nullable Slot getSlotUnderMouse() {
+		return null;
 	}
 
 	@Override

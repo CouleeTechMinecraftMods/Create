@@ -6,7 +6,6 @@ import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
@@ -25,7 +24,7 @@ public class EntityNameDisplaySource extends SingleLineDisplaySource {
 		if (passengers.isEmpty())
 			return EMPTY_LINE;
 
-		return Component.literal(passengers.get(0).getDisplayName().getString());
+		return passengers.get(0).getDisplayName().copy();
 	}
 
 	@Override

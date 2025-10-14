@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Objects;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.Create;
@@ -13,12 +12,7 @@ import com.simibubi.create.content.logistics.item.filter.attribute.AllItemAttrib
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 
-import io.netty.buffer.ByteBuf;
-import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
@@ -29,14 +23,9 @@ public class InItemGroupAttribute implements ItemAttribute {
 			.xmap(InItemGroupAttribute::new, i -> i.group)
 			.fieldOf("value");
 
-	public static final StreamCodec<ByteBuf, InItemGroupAttribute> STREAM_CODEC = CatnipStreamCodecBuilders.nullable(ResourceLocation.STREAM_CODEC)
-		.map(i -> new InItemGroupAttribute(BuiltInRegistries.CREATIVE_MODE_TAB.get(i)),
-			i -> i.group == null ? null : BuiltInRegistries.CREATIVE_MODE_TAB.getKey(i.group));
-
-	@Nullable
 	private CreativeModeTab group;
 
-	public InItemGroupAttribute(@Nullable CreativeModeTab group) {
+	public InItemGroupAttribute(CreativeModeTab group) {
 		this.group = group;
 	}
 
@@ -80,11 +69,6 @@ public class InItemGroupAttribute implements ItemAttribute {
 	}
 
 	@Override
-	public ItemAttributeType getType() {
-		return AllItemAttributeTypes.IN_ITEM_GROUP;
-	}
-
-	@Override
 	public final boolean equals(Object o) {
 		if (this == o) return true;
 		if (!(o instanceof InItemGroupAttribute that)) return false;
@@ -95,6 +79,11 @@ public class InItemGroupAttribute implements ItemAttribute {
 	@Override
 	public int hashCode() {
 		return Objects.hashCode(group);
+	}
+
+	@Override
+	public ItemAttributeType getType() {
+		return AllItemAttributeTypes.IN_ITEM_GROUP.value();
 	}
 
 	public static class Type implements ItemAttributeType {
@@ -119,11 +108,6 @@ public class InItemGroupAttribute implements ItemAttribute {
 		@Override
 		public MapCodec<? extends ItemAttribute> codec() {
 			return CODEC;
-		}
-
-		@Override
-		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {
-			return STREAM_CODEC;
 		}
 	}
 }

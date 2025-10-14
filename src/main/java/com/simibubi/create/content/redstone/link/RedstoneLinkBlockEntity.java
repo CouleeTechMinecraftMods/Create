@@ -116,27 +116,16 @@ public class RedstoneLinkBlockEntity extends SmartBlockEntity {
 		}
 
 		if (receivedSignalChanged) {
-			updateSelfAndAttached(blockState);
+			Direction attachedFace = blockState.getValue(RedstoneLinkBlock.FACING)
+				.getOpposite();
+			BlockPos attachedPos = worldPosition.relative(attachedFace);
+			level.blockUpdated(worldPosition, level.getBlockState(worldPosition)
+				.getBlock());
+			level.blockUpdated(attachedPos, level.getBlockState(attachedPos)
+				.getBlock());
+			receivedSignalChanged = false;
+			panelSupport.notifyPanels();
 		}
-	}
-
-	@Override
-	public void remove() {
-		super.remove();
-
-		updateSelfAndAttached(getBlockState());
-	}
-
-	public void updateSelfAndAttached(BlockState blockState) {
-		Direction attachedFace = blockState.getValue(RedstoneLinkBlock.FACING)
-			.getOpposite();
-		BlockPos attachedPos = worldPosition.relative(attachedFace);
-		level.blockUpdated(worldPosition, level.getBlockState(worldPosition)
-			.getBlock());
-		level.blockUpdated(attachedPos, level.getBlockState(attachedPos)
-			.getBlock());
-		receivedSignalChanged = false;
-		panelSupport.notifyPanels();
 	}
 
 	protected Boolean isTransmitterBlock() {

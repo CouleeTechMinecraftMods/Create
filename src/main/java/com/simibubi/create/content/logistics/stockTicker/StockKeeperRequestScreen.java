@@ -7,11 +7,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import org.lwjgl.glfw.GLFW;
 
@@ -19,21 +18,16 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.AllTags.AllItemTags;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.jei.CreateJEI;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 import com.simibubi.create.content.logistics.AddressEditBox;
 import com.simibubi.create.content.logistics.BigItemStack;
-import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelScreen;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
-import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts.CraftingEntry;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerRenderer;
@@ -41,31 +35,27 @@ import com.simibubi.create.content.trains.station.NoShadowFontWrapper;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.gui.ScreenWithStencils;
 import com.simibubi.create.foundation.gui.menu.AbstractSimiContainerScreen;
-import com.simibubi.create.foundation.gui.widget.ScrollInput;
 import com.simibubi.create.foundation.utility.CreateLang;
-import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createmod.catnip.gui.UIRenderHelper;
+import net.createmod.catnip.gui.element.GuiGameElement;
+import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.catnip.animation.AnimationTickHolder;
-import net.createmod.catnip.animation.LerpedFloat;
-import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.Pair;
-import net.createmod.catnip.gui.UIRenderHelper;
-import net.createmod.catnip.gui.element.GuiGameElement;
+import net.createmod.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat.Chaser;
+import net.createmod.catnip.lang.Components;
 import net.createmod.catnip.math.AngleHelper;
-import net.createmod.catnip.platform.CatnipServices;
-import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -79,7 +69,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.phys.AABB;
 
@@ -87,18 +76,18 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	implements ScreenWithStencils {
 
 	public static class CategoryEntry {
+		ItemStack filterStack;
 		boolean hidden;
 		String name;
 		int y;
-		int targetBECategory;
 
-		public CategoryEntry(int targetBECategory, String name, int y) {
-			this.targetBECategory = targetBECategory;
+		public CategoryEntry(ItemStack filterStack, String name, int y) {
+			this.filterStack = filterStack;
 			this.name = name;
 			hidden = false;
 			this.y = y;
 		}
-	}
+	};
 
 	private static final AllGuiTextures NUMBERS = AllGuiTextures.NUMBERS;
 	private static final AllGuiTextures HEADER = AllGuiTextures.STOCK_KEEPER_REQUEST_HEADER;
@@ -122,7 +111,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	int windowHeight;
 
 	public EditBox searchBox;
-	public AddressEditBox addressBox;
+	AddressEditBox addressBox;
 
 	int emptyTicks = 0;
 	int successTicks = 0;
@@ -151,7 +140,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	private Set<Integer> hiddenCategories;
 	private InventorySummary forcedEntries;
-	private boolean canRequestCraftingPackage;
 
 	public StockKeeperRequestScreen(StockKeeperRequestMenu container, Inventory inv, Component title) {
 		super(container, inv, title);
@@ -173,7 +161,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		refreshSearchNextTick = false;
 		moveToTopNextTick = false;
 		menu.screenReference = this;
-		canRequestCraftingPackage = false;
 		hiddenCategories =
 			new HashSet<>(blockEntity.hiddenCategoriesByPlayer.getOrDefault(menu.player.getUUID(), List.of()));
 
@@ -205,7 +192,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 					if (!seatEntity.getPassengers()
 						.isEmpty()
 						&& seatEntity.getPassengers()
-						.get(0) instanceof LivingEntity keeper)
+							.get(0) instanceof LivingEntity keeper)
 						stockKeeper = new WeakReference<>(keeper);
 				if (yOffset == 0 && blockEntity.getLevel()
 					.getBlockEntity(seatPos) instanceof BlazeBurnerBlockEntity bbbe) {
@@ -247,11 +234,11 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		addWidget(searchBox);
 
 		boolean initial = addressBox == null;
-		String previouslyUsedAddress = initial ? blockEntity.previouslyUsedAddress : addressBox.getValue();
 		addressBox =
-			new AddressEditBox(this, new NoShadowFontWrapper(font), x + 27, y + windowHeight - 36, 92, 10, true);
+			new AddressEditBox(this, new NoShadowFontWrapper(font), x + 27, y + windowHeight - 36, 90, 10, true);
 		addressBox.setTextColor(0x714A40);
-		addressBox.setValue(previouslyUsedAddress);
+		if (initial)
+			addressBox.setValue(blockEntity.previouslyUsedAddress);
 		addRenderableWidget(addressBox);
 
 		extraAreas = new ArrayList<>();
@@ -265,12 +252,11 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 		extraAreas.add(new Rect2i(0, y + windowHeight - 15 - leftHeight, x, height));
 		if (encodeRequester)
-			extraAreas.add(new Rect2i(x + windowWidth, y + windowHeight - 15 - rightHeight, rightHeight + 10, rightHeight));
+			extraAreas.add(new Rect2i(x + windowWidth, y + windowHeight - 15 - rightHeight, rightHeight, rightHeight));
 
 		if (initial) {
 			playUiSound(SoundEvents.WOOD_HIT, 0.5f, 1.5f);
 			playUiSound(SoundEvents.BOOK_PAGE_TURN, 1, 1);
-			syncJEI();
 		}
 	}
 
@@ -293,15 +279,15 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		categories = new ArrayList<>();
 		for (int i = 0; i < blockEntity.categories.size(); i++) {
 			ItemStack stack = blockEntity.categories.get(i);
-			CategoryEntry entry = new CategoryEntry(i, stack.isEmpty() ? ""
+			CategoryEntry entry = new CategoryEntry(stack, stack.isEmpty() ? ""
 				: stack.getHoverName()
-				.getString(),
+					.getString(),
 				0);
 			entry.hidden = hiddenCategories.contains(i);
 			categories.add(entry);
 		}
 
-		CategoryEntry unsorted = new CategoryEntry(-1, CreateLang.translate("gui.stock_keeper.unsorted_category")
+		CategoryEntry unsorted = new CategoryEntry(null, CreateLang.translate("gui.stock_keeper.unsorted_category")
 			.string(), 0);
 		unsorted.hidden = hiddenCategories.contains(-1);
 		categories.add(unsorted);
@@ -416,7 +402,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 				int limitedAmount = -stack.count - 1;
 				int actualAmount = summary.getCountOf(stack.stack);
 				if (actualAmount <= limitedAmount)
-					forcedEntries.erase(stack.stack);
+					summary.erase(stack.stack);
 			}
 		}
 
@@ -492,26 +478,21 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 		// Render text input hints
 		if (addressBox.getValue()
-			.isBlank() && !addressBox.isFocused()) {
-			graphics.drawString(Minecraft.getInstance().font, CreateLang.translate("gui.stock_keeper.package_adress")
-				.style(ChatFormatting.ITALIC)
-				.component(), addressBox.getX(), addressBox.getY(), 0xff_CDBCA8, false);
-		}
+			.isBlank())
+			graphics.drawString(font, addressBox.getMessage(), addressBox.getX(), addressBox.getY(), 0x88dddddd);
 
 		// Render keeper
 		int entitySizeOffset = 0;
 		LivingEntity keeper = stockKeeper.get();
 		if (keeper != null && keeper.isAlive()) {
 			ms.pushPose();
-			ms.translate(0, 0, 50);
+			ms.translate(0, 0, -300);
 			entitySizeOffset = (int) (Math.max(0, keeper.getBoundingBox()
 				.getXsize() - 1) * 50);
-			int entitySizeOffsetY = (int) (Math.max(0, keeper.getBoundingBox()
-				.getYsize() - 1) * 25);
 			int entityX = x - 35 - entitySizeOffset;
-			int entityY = y + windowHeight - 47 - entitySizeOffsetY;
-			InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, entityX - 100, entityY - 100, entityX + 100,
-				entityY + 100, 50, 0, mouseX, Mth.clamp(mouseY, entityY - 50, entityY + 10), keeper);
+			int entityY = y + windowHeight - 17;
+			InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, entityX, entityY, 50, entityX - mouseX,
+				Mth.clamp(entityY - mouseY, -50, 10), 0, mouseX, mouseY, keeper);
 			ms.popPose();
 		}
 
@@ -519,8 +500,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		if (keeperBE != null && !keeperBE.isRemoved()) {
 			ms.pushPose();
 			int entityX = x - 35;
-			int entityY = y + windowHeight - 43;
-			ms.translate(entityX, entityY, -0);
+			int entityY = y + windowHeight - 23;
+			ms.translate(entityX, entityY, -100);
 			ms.mulPose(Axis.XP.rotationDegrees(-22.5f));
 			ms.mulPose(Axis.YP.rotationDegrees(-45));
 			ms.scale(48, -48, 48);
@@ -532,13 +513,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			PartialModel drawHat = AllPartialModels.LOGISTICS_HAT;
 			int hashCode = keeperBE.hashCode();
 			Lighting.setupForEntityInInventory();
-
-			VertexConsumer cutout = graphics.bufferSource().getBuffer(RenderType.cutoutMipped());
-			CachedBuffers.partial(AllPartialModels.BLAZE_CAGE, keeperBE.getBlockState())
-				.rotateCentered(horizontalAngle + Mth.PI, Direction.UP)
-				.light(LightTexture.FULL_BRIGHT)
-				.renderInto(ms, cutout);
-
 			BlazeBurnerRenderer.renderShared(ms, null, graphics.bufferSource(), minecraft.level,
 				keeperBE.getBlockState(), heatLevel, animation, horizontalAngle, canDrawFlame, drawGoggles, drawHat,
 				hashCode);
@@ -570,10 +544,9 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			ms.popPose();
 		}
 
-		if (itemsToOrder.size() > 9) {
-			graphics.drawString(font, Component.literal("[+" + (itemsToOrder.size() - 9) + "]"), x + windowWidth - 40,
+		if (itemsToOrder.size() > 8)
+			graphics.drawString(font, Components.literal("[+" + (itemsToOrder.size() - 8) + "]"), x + windowWidth - 40,
 				orderY + 21, 0xF8F8EC);
-		}
 
 		boolean justSent = itemsToOrder.isEmpty() && successTicks > 0;
 		if (isConfirmHovered(mouseX, mouseY) && !justSent)
@@ -782,8 +755,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			boolean orderHovered = hoveredSlot.getFirst() == -1;
 			BigItemStack entry = recipeHovered ? recipesToOrder.get(slot)
 				: orderHovered ? itemsToOrder.get(slot)
-				: displayedItems.get(hoveredSlot.getFirst())
-				.get(slot);
+					: displayedItems.get(hoveredSlot.getFirst())
+						.get(slot);
 
 			if (recipeHovered) {
 				ArrayList<Component> lines =
@@ -815,23 +788,10 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 						.component()),
 				mouseX, mouseY);
 		}
-
-		// Render tooltip of address input
-		if (addressBox.getValue()
-			.isBlank() && !addressBox.isFocused() && addressBox.isHovered()) {
-			graphics.renderComponentTooltip(font, List.of(CreateLang.translate("gui.factory_panel.restocker_address")
-						.color(ScrollInput.HEADER_RGB)
-						.component(),
-					CreateLang.translate("gui.schedule.lmb_edit")
-						.style(ChatFormatting.DARK_GRAY)
-						.style(ChatFormatting.ITALIC)
-						.component()),
-				mouseX, mouseY);
-		}
 	}
 
 	private void renderItemEntry(GuiGraphics graphics, float scale, BigItemStack entry, boolean isStackHovered,
-								 boolean isRenderingOrders) {
+		boolean isRenderingOrders) {
 
 		int customCount = entry.count;
 		if (!isRenderingOrders) {
@@ -879,7 +839,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		count = customCount;
 		String text = count >= 1000000 ? (count / 1000000) + "m"
 			: count >= 10000 ? (count / 1000) + "k"
-			: count >= 1000 ? ((count * 10) / 1000) / 10f + "k" : count >= 100 ? count + "" : " " + count;
+				: count >= 1000 ? ((count * 10) / 1000) / 10f + "k" : count >= 100 ? count + "" : " " + count;
 
 		if (count >= BigItemStack.INF)
 			text = "+";
@@ -894,24 +854,24 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			int spriteWidth = NUMBERS.getWidth();
 
 			switch (c) {
-				case ' ':
-					x += 4;
-					continue;
-				case '.':
-					spriteWidth = 3;
-					xOffset = 60;
-					break;
-				case 'k':
-					xOffset = 64;
-					break;
-				case 'm':
-					spriteWidth = 7;
-					xOffset = 70;
-					break;
-				case '+':
-					spriteWidth = 9;
-					xOffset = 84;
-					break;
+			case ' ':
+				x += 4;
+				continue;
+			case '.':
+				spriteWidth = 3;
+				xOffset = 60;
+				break;
+			case 'k':
+				xOffset = 64;
+				break;
+			case 'm':
+				spriteWidth = 7;
+				xOffset = 70;
+				break;
+			case '+':
+				spriteWidth = 9;
+				xOffset = 84;
+				break;
 			}
 
 			RenderSystem.enableBlend();
@@ -975,7 +935,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		int localY = y - itemsY;
 
 		for (int categoryIndex = 0; categoryIndex < displayedItems.size(); categoryIndex++) {
-			CategoryEntry entry = categories.isEmpty() ? new CategoryEntry(0, "", 0) : categories.get(categoryIndex);
+			CategoryEntry entry = categories.isEmpty() ? new CategoryEntry(null, "", 0) : categories.get(categoryIndex);
 			if (entry.hidden)
 				continue;
 
@@ -995,48 +955,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		}
 
 		return noneHovered;
-	}
-
-	public Optional<Pair<ItemStack, Rect2i>> getHoveredIngredient(int mouseX, int mouseY) {
-		Couple<Integer> hoveredSlot = getHoveredSlot(mouseX, mouseY);
-
-		if (hoveredSlot != noneHovered) {
-			int index = hoveredSlot.getSecond();
-			boolean recipeHovered = hoveredSlot.getFirst() == -2;
-			boolean orderHovered = hoveredSlot.getFirst() == -1;
-
-			int x, y;
-			BigItemStack entry;
-			if (recipeHovered) {
-				int jeiX = getGuiLeft() + (windowWidth - colWidth * recipesToOrder.size()) / 2 + 1;
-				int jeiY = orderY - 31;
-
-				x = jeiX + (index * colWidth);
-				y = jeiY;
-
-				entry = recipesToOrder.get(index);
-			} else {
-				if (orderHovered) {
-					x = itemsX + index * colWidth;
-					y = orderY;
-
-					entry = itemsToOrder.get(index);
-				} else {
-					int categoryIndex = hoveredSlot.getFirst();
-					int categoryY = categories.isEmpty() ? 0 : categories.get(categoryIndex).y;
-
-					x = itemsX + (index % cols) * colWidth;
-					y = itemsY + categoryY + (categories.isEmpty() ? 4 : rowHeight) + (index / cols) * rowHeight;
-
-					entry = displayedItems.get(categoryIndex).get(index);
-				}
-			}
-
-			Rect2i bounds = new Rect2i(x, y, x + 18, y + 18);
-			return Optional.of(Pair.of(entry.stack.copy(), bounds));
-		}
-
-		return Optional.empty();
 	}
 
 	private boolean isConfirmHovered(int mouseX, int mouseY) {
@@ -1073,23 +991,9 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	@Override
 	public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
-		boolean lmb = pButton == GLFW.GLFW_MOUSE_BUTTON_LEFT;
-		boolean rmb = pButton == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
-
-		// Search
-		if (rmb && searchBox.isMouseOver(pMouseX, pMouseY)) {
-			searchBox.setValue("");
-			refreshSearchNextTick = true;
-			moveToTopNextTick = true;
-			searchBox.setFocused(true);
-			syncJEI();
-			return true;
-		}
-
 		if (addressBox.isFocused()) {
-			boolean result = addressBox.mouseClicked(pMouseX, pMouseY, pButton);
-			if (addressBox.isHovered() || result)
-				return result;
+			if (addressBox.isHovered())
+				return addressBox.mouseClicked(pMouseX, pMouseY, pButton);
 			addressBox.setFocused(false);
 		}
 		if (searchBox.isFocused()) {
@@ -1097,6 +1001,9 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 				return searchBox.mouseClicked(pMouseX, pMouseY, pButton);
 			searchBox.setFocused(false);
 		}
+
+		boolean lmb = pButton == GLFW.GLFW_MOUSE_BUTTON_LEFT;
+		boolean rmb = pButton == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
 
 		// Scroll bar
 		int barX = itemsX + cols * colWidth - 1;
@@ -1120,6 +1027,15 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			return true;
 		}
 
+		// Search
+		if (rmb && searchBox.isMouseOver(pMouseX, pMouseY)) {
+			searchBox.setValue("");
+			refreshSearchNextTick = true;
+			moveToTopNextTick = true;
+			searchBox.setFocused(true);
+			return true;
+		}
+
 		// Confirm
 		if (lmb && isConfirmHovered((int) pMouseX, (int) pMouseY)) {
 			sendIt();
@@ -1139,18 +1055,10 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 				if (displayedItems.get(categoryIndex)
 					.isEmpty())
 					continue;
-				int indexOf = entry.targetBECategory;
-				if (indexOf >= blockEntity.categories.size())
-					continue;
-
-				if (!entry.hidden) {
+				int indexOf = entry.filterStack == null ? -1 : blockEntity.categories.indexOf(entry.filterStack);
+				hiddenCategories.remove(indexOf);
+				if (!entry.hidden)
 					hiddenCategories.add(indexOf);
-					playUiSound(SoundEvents.ITEM_FRAME_ROTATE_ITEM, 1f, 1.5f);
-				} else {
-					hiddenCategories.remove(indexOf);
-					playUiSound(SoundEvents.ITEM_FRAME_ROTATE_ITEM, 1f, 0.675f);
-				}
-
 				refreshSearchNextTick = true;
 				moveToTopNextTick = false;
 				return true;
@@ -1165,8 +1073,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		boolean recipeClicked = hoveredSlot.getFirst() == -2;
 		BigItemStack entry = recipeClicked ? recipesToOrder.get(hoveredSlot.getSecond())
 			: orderClicked ? itemsToOrder.get(hoveredSlot.getSecond())
-			: displayedItems.get(hoveredSlot.getFirst())
-			.get(hoveredSlot.getSecond());
+				: displayedItems.get(hoveredSlot.getFirst())
+					.get(hoveredSlot.getSecond());
 
 		ItemStack itemStack = entry.stack;
 		int transfer = hasShiftDown() ? itemStack.getMaxStackSize() : hasControlDown() ? 10 : 1;
@@ -1185,8 +1093,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			if (itemsToOrder.size() >= cols || rmb)
 				return true;
 			itemsToOrder.add(existingOrder = new BigItemStack(itemStack.copyWithCount(1), 0));
-			playUiSound(SoundEvents.WOOL_STEP, 0.75f, 1.2f);
-			playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.75f, 0.8f);
+			playUiSound(SoundEvents.WOOL_STEP, 0.5f, 1.2f);
+			playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.5f, 0.8f);
 		}
 
 		int current = existingOrder.count;
@@ -1195,8 +1103,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			existingOrder.count = current - transfer;
 			if (existingOrder.count <= 0) {
 				itemsToOrder.remove(existingOrder);
-				playUiSound(SoundEvents.WOOL_STEP, 0.75f, 1.8f);
-				playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.75f, 1.8f);
+				playUiSound(SoundEvents.WOOL_STEP, 0.5f, 1.8f);
+				playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.5f, 1.8f);
 			}
 			return true;
 		}
@@ -1218,9 +1126,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (addressBox.mouseScrolled(mouseX, mouseY, scrollX, scrollY))
-			return true;
-
 		Couple<Integer> hoveredSlot = getHoveredSlot((int) mouseX, (int) mouseY);
 		boolean noHover = hoveredSlot == noneHovered;
 
@@ -1236,8 +1141,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		boolean recipeClicked = hoveredSlot.getFirst() == -2;
 		BigItemStack entry = recipeClicked ? recipesToOrder.get(hoveredSlot.getSecond())
 			: orderClicked ? itemsToOrder.get(hoveredSlot.getSecond())
-			: displayedItems.get(hoveredSlot.getFirst())
-			.get(hoveredSlot.getSecond());
+				: displayedItems.get(hoveredSlot.getFirst())
+					.get(hoveredSlot.getSecond());
 
 		boolean remove = scrollY < 0;
 		int transfer = Mth.ceil(Math.abs(scrollY)) * (hasControlDown() ? 10 : 1);
@@ -1252,8 +1157,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			if (itemsToOrder.size() >= cols || remove)
 				return true;
 			itemsToOrder.add(existingOrder = new BigItemStack(entry.stack.copyWithCount(1), 0));
-			playUiSound(SoundEvents.WOOL_STEP, 0.75f, 1.2f);
-			playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.75f, 0.8f);
+			playUiSound(SoundEvents.WOOL_STEP, 0.5f, 1.2f);
+			playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.5f, 0.8f);
 		}
 
 		int current = existingOrder.count;
@@ -1262,8 +1167,8 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			existingOrder.count = current - transfer;
 			if (existingOrder.count <= 0) {
 				itemsToOrder.remove(existingOrder);
-				playUiSound(SoundEvents.WOOL_STEP, 0.75f, 1.8f);
-				playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.75f, 1.8f);
+				playUiSound(SoundEvents.WOOL_STEP, 0.5f, 1.8f);
+				playUiSound(SoundEvents.BAMBOO_WOOD_STEP, 0.5f, 1.8f);
 			} else if (existingOrder.count != current)
 				playUiSound(AllSoundEvents.SCROLL_VALUE.getMainEvent(), 0.25f, 1.2f);
 			return true;
@@ -1344,7 +1249,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		if (!Objects.equals(s, searchBox.getValue())) {
 			refreshSearchNextTick = true;
 			moveToTopNextTick = true;
-			syncJEI();
 		}
 		return true;
 	}
@@ -1371,7 +1275,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		if (!Objects.equals(s, searchBox.getValue())) {
 			refreshSearchNextTick = true;
 			moveToTopNextTick = true;
-			syncJEI();
 		}
 		return true;
 	}
@@ -1379,10 +1282,9 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 	@Override
 	public void removed() {
 		BlockPos pos = blockEntity.getBlockPos();
-		CatnipServices.NETWORK.sendToServer(
-			new PackageOrderRequestPacket(pos, PackageOrderWithCrafts.empty(), addressBox.getValue(), false));
-		CatnipServices.NETWORK
-			.sendToServer(new StockKeeperCategoryHidingPacket(pos, new ArrayList<>(hiddenCategories)));
+		CatnipServices.NETWORK.sendToServer(new PackageOrderRequestPacket(pos, new PackageOrder(Collections.emptyList()),
+			addressBox.getValue(), false));
+		CatnipServices.NETWORK.sendToServer(new StockKeeperCategoryHidingPacket(pos, new ArrayList<>(hiddenCategories)));
 		super.removed();
 	}
 
@@ -1398,63 +1300,11 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			int countOf = summary.getCountOf(toOrder.stack);
 			if (countOf == BigItemStack.INF)
 				continue;
-			forcedEntries.add(toOrder.stack.copy(), -1 - Math.max(0, countOf - toOrder.count));
+			forcedEntries.add(toOrder.stack, -1 - Math.max(0, countOf - toOrder.count));
 		}
 
-		PackageOrderWithCrafts order = PackageOrderWithCrafts.simple(itemsToOrder);
-
-		if (canRequestCraftingPackage && !itemsToOrder.isEmpty() && !recipesToOrder.isEmpty()) {
-			List<CraftingEntry> craftList = new ArrayList<>();
-			for (CraftableBigItemStack cbis : recipesToOrder) {
-				if (!(cbis.recipe instanceof CraftingRecipe cr))
-					continue;
-				int craftedCount = 0;
-				int targetCount = cbis.count / cbis.getOutputCount(blockEntity.getLevel());
-				List<BigItemStack> mutableOrder = BigItemStack.duplicateWrappers(itemsToOrder);
-
-				while (craftedCount < targetCount) {
-					// Carefully split the ordered recipes based on what exactly will be used to craft them
-					PackageOrder pattern = new PackageOrder(FactoryPanelScreen.convertRecipeToPackageOrderContext(cr, mutableOrder, true));
-					int maxCrafts = targetCount - craftedCount;
-					int availableCrafts = 0;
-
-					boolean itemsExhausted = false;
-					Outer:
-					while (availableCrafts < maxCrafts && !itemsExhausted) {
-						List<BigItemStack> previousSnapshot = BigItemStack.duplicateWrappers(mutableOrder);
-						itemsExhausted = true;
-						Pattern:
-						for (BigItemStack patternStack : pattern.stacks()) {
-							if (patternStack.stack.isEmpty())
-								continue;
-							for (BigItemStack ordered : mutableOrder) {
-								if (!ItemStack.isSameItemSameComponents(ordered.stack, patternStack.stack))
-									continue;
-								if (ordered.count == 0)
-									continue;
-								ordered.count -= 1;
-								itemsExhausted = false;
-								continue Pattern;
-							}
-							mutableOrder = previousSnapshot;
-							break Outer;
-						}
-						availableCrafts++;
-					}
-
-					if (availableCrafts == 0)
-						break;
-
-					craftList.add(new CraftingEntry(pattern, availableCrafts));
-					craftedCount += availableCrafts;
-				}
-
-			}
-			order = new PackageOrderWithCrafts(order.orderedStacks(), craftList);
-		}
-
-		CatnipServices.NETWORK.sendToServer(
-			new PackageOrderRequestPacket(blockEntity.getBlockPos(), order, addressBox.getValue(), encodeRequester));
+		CatnipServices.NETWORK.sendToServer(new PackageOrderRequestPacket(blockEntity.getBlockPos(), new PackageOrder(itemsToOrder),
+				addressBox.getValue(), encodeRequester));
 
 		itemsToOrder = new ArrayList<>();
 		recipesToOrder = new ArrayList<>();
@@ -1581,19 +1431,13 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 				}
 			}
 		}
-
-		canRequestCraftingPackage = false;
-		for (BigItemStack ordered : itemsToOrder)
-			if (usedItems.getCountOf(ordered.stack) != ordered.count)
-				return;
-		canRequestCraftingPackage = true;
 	}
 
 	private Pair<Integer, List<List<BigItemStack>>> maxCraftable(CraftableBigItemStack cbis, InventorySummary summary,
-																 Function<ItemStack, Integer> countModifier, int newTypeLimit) {
+		Function<ItemStack, Integer> countModifier, int newTypeLimit) {
 		List<Ingredient> ingredients = cbis.getIngredients();
 		List<List<BigItemStack>> validEntriesByIngredient = new ArrayList<>();
-		List<BigItemStack> alreadyCreated = new ArrayList<>();
+		List<ItemStack> visited = new ArrayList<>();
 
 		for (Ingredient ingredient : ingredients) {
 			if (ingredient.isEmpty())
@@ -1601,21 +1445,20 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 			List<BigItemStack> valid = new ArrayList<>();
 			for (List<BigItemStack> list : summary.getItemMap()
 				.values())
-				Entries:for (BigItemStack entry : list) {
+				Entries: for (BigItemStack entry : list) {
 					if (!ingredient.test(entry.stack))
 						continue;
-					for (BigItemStack visitedStack : alreadyCreated) {
-						if (!ItemStack.isSameItemSameComponents(visitedStack.stack, entry.stack))
-							continue;
-						valid.add(visitedStack);
-						continue Entries;
-					}
 					BigItemStack asBis = new BigItemStack(entry.stack,
 						summary.getCountOf(entry.stack) + countModifier.apply(entry.stack));
-					if (asBis.count > 0) {
+					if (asBis.count > 0)
 						valid.add(asBis);
-						alreadyCreated.add(asBis);
+					for (ItemStack visitedStack : visited) {
+						if (!ItemStack.isSameItemSameComponents(visitedStack, entry.stack))
+							continue;
+						visitedStack.grow(1);
+						continue Entries;
 					}
+					visited.add(entry.stack.copyWithCount(1));
 				}
 
 			if (valid.isEmpty())
@@ -1639,7 +1482,15 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		}
 
 		// Ingredients with shared items must divide counts
-		validEntriesByIngredient = resolveIngredientAmounts(validEntriesByIngredient);
+		for (ItemStack visitedItem : visited) {
+			for (List<BigItemStack> list : validEntriesByIngredient) {
+				for (BigItemStack entry : list) {
+					if (!ItemStack.isSameItemSameComponents(entry.stack, visitedItem))
+						continue;
+					entry.count = entry.count / visitedItem.getCount();
+				}
+			}
+		}
 
 		// Determine the bottlenecking ingredient
 		int minCount = Integer.MAX_VALUE;
@@ -1684,46 +1535,6 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 		for (List<BigItemStack> list : validIngredients)
 			list.remove(chosen);
-	}
-
-	private List<List<BigItemStack>> resolveIngredientAmounts(List<List<BigItemStack>> validIngredients) {
-		List<List<BigItemStack>> resolvedIngredients = new ArrayList<>();
-		for (int i = 0; i < validIngredients.size(); i++)
-			resolvedIngredients.add(new ArrayList<>());
-
-		boolean everythingTaken = false;
-		while (!everythingTaken) {
-			everythingTaken = true;
-			Ingredients:
-			for (int i = 0; i < validIngredients.size(); i++) {
-				List<BigItemStack> list = validIngredients.get(i);
-				List<BigItemStack> resolvedList = resolvedIngredients.get(i);
-				for (BigItemStack bigItemStack : list) {
-					if (bigItemStack.count == 0)
-						continue;
-
-					bigItemStack.count -= 1;
-					everythingTaken = false;
-
-					for (BigItemStack resolvedItemStack : resolvedList) {
-						if (resolvedItemStack.stack == bigItemStack.stack) {
-							resolvedItemStack.count++;
-							continue Ingredients;
-						}
-					}
-
-					resolvedList.add(new BigItemStack(bigItemStack.stack, 1));
-					continue Ingredients;
-				}
-			}
-		}
-
-		return resolvedIngredients;
-	}
-
-	private void syncJEI() {
-		if (Mods.JEI.isLoaded() && AllConfigs.client().syncJeiSearch.get())
-			CreateJEI.runtime.getIngredientFilter().setFilterText(searchBox.getValue());
 	}
 
 }

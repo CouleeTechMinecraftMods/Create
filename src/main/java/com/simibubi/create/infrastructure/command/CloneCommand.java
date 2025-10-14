@@ -9,15 +9,14 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 
+import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Clearable;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 public class CloneCommand {
 
 	private static final Dynamic2CommandExceptionType CLONE_TOO_BIG_EXCEPTION = new Dynamic2CommandExceptionType(
-		(arg1, arg2) -> Component.translatable("commands.clone.toobig", arg1, arg2));
+		(arg1, arg2) -> Components.translatable("commands.clone.toobig", arg1, arg2));
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("clone")
@@ -47,10 +46,8 @@ public class CloneCommand {
 							BlockPosArgument.getLoadedBlockPos(ctx, "destination"), true)))))
 			.executes(ctx -> {
 				ctx.getSource()
-					.sendSuccess(() -> {
-                                return Component.literal(
-                                    "Clones all blocks as well as super glue from the specified area to the target destination");
-                            },
+					.sendSuccess(() -> Components.literal(
+						"Clones all blocks as well as super glue from the specified area to the target destination"),
 						true);
 
 				return Command.SINGLE_SUCCESS;
@@ -80,13 +77,9 @@ public class CloneCommand {
 		int gluePastes = cloneGlue(sourceArea, world, diffToTarget);
 
 		if (cloneBlocks)
-			source.sendSuccess(() -> {
-                return Component.literal("Successfully cloned " + blockPastes + " Blocks");
-            }, true);
+			source.sendSuccess(() -> Components.literal("Successfully cloned " + blockPastes + " Blocks"), true);
 
-		source.sendSuccess(() -> {
-            return Component.literal("Successfully applied glue " + gluePastes + " times");
-        }, true);
+		source.sendSuccess(() -> Components.literal("Successfully applied glue " + gluePastes + " times"), true);
 		return blockPastes + gluePastes;
 
 	}
@@ -139,11 +132,11 @@ public class CloneCommand {
 		for (StructureTemplate.StructureBlockInfo info : reverse) {
 			BlockEntity be = world.getBlockEntity(info.pos());
 			Clearable.tryClear(be);
-			world.setBlock(info.pos(), Blocks.BARRIER.defaultBlockState(), Block.UPDATE_CLIENTS);
+			world.setBlock(info.pos(), Blocks.BARRIER.defaultBlockState(), 2);
 		}
 
 		for (StructureTemplate.StructureBlockInfo info : allBlocks) {
-			if (world.setBlock(info.pos(), info.state(), Block.UPDATE_CLIENTS))
+			if (world.setBlock(info.pos(), info.state(), 2))
 				blockPastes++;
 		}
 
@@ -159,7 +152,7 @@ public class CloneCommand {
 
 			// idk why the state is set twice for a be, but its done like this in the
 			// original clone command
-			world.setBlock(info.pos(), info.state(), Block.UPDATE_CLIENTS);
+			world.setBlock(info.pos(), info.state(), 2);
 		}
 
 		for (StructureTemplate.StructureBlockInfo info : reverse) {

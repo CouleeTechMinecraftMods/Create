@@ -4,15 +4,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBehaviour;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 
 import net.createmod.catnip.data.IntAttached;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -34,10 +34,9 @@ public class FactoryGaugeDisplaySource extends ValueListDisplaySource {
 	@Nullable
 	public IntAttached<MutableComponent> createEntry(Level level, FactoryPanelPosition pos) {
 		FactoryPanelBehaviour panel = FactoryPanelBehaviour.at(level, pos);
-		if (panel == null)
-			return null;
-
 		ItemStack filter = panel.getFilter();
+		if (filter == null)
+			return null;
 
 		int demand = panel.getAmount() * (panel.upTo ? 1 : filter.getMaxStackSize());
 		String s = " ";
@@ -52,7 +51,7 @@ public class FactoryGaugeDisplaySource extends ValueListDisplaySource {
 				s = "\u25aa";
 		}
 
-		return IntAttached.with(panel.getLevelInStorage(), Component.literal(s + " ")
+		return IntAttached.with(panel.getLevelInStorage(), Components.literal(s + " ")
 			.withStyle(style -> style.withColor(panel.getIngredientStatusColor()))
 			.append(filter.getHoverName()
 				.plainCopy()

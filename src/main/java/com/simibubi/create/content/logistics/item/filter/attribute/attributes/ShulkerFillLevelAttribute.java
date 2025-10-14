@@ -15,13 +15,9 @@ import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import io.netty.buffer.ByteBuf;
-import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -33,9 +29,6 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 	public static final MapCodec<ShulkerFillLevelAttribute> CODEC = ShulkerLevels.CODEC
 			.xmap(ShulkerFillLevelAttribute::new, ShulkerFillLevelAttribute::levels)
 			.fieldOf("value");
-
-	public static final StreamCodec<ByteBuf, ShulkerFillLevelAttribute> STREAM_CODEC = ShulkerLevels.STREAM_CODEC
-		.map(ShulkerFillLevelAttribute::new, ShulkerFillLevelAttribute::levels);
 
 	@Override
 	public boolean appliesTo(ItemStack stack, Level level) {
@@ -57,7 +50,7 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 
 	@Override
 	public ItemAttributeType getType() {
-		return AllItemAttributeTypes.SHULKER_FILL_LEVEL;
+		return AllItemAttributeTypes.SHULKER_FILL_LEVEL.value();
 	}
 
 	enum ShulkerLevels implements StringRepresentable {
@@ -66,7 +59,6 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 		FULL("full", amount -> amount == Integer.MAX_VALUE);
 
 		public static final Codec<ShulkerLevels> CODEC = StringRepresentable.fromValues(ShulkerLevels::values);
-		public static final StreamCodec<ByteBuf, ShulkerLevels> STREAM_CODEC = CatnipStreamCodecBuilders.ofEnum(ShulkerLevels.class);
 
 		private final Predicate<Integer> requiredSize;
 		private final String key;
@@ -105,7 +97,7 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 
 				NonNullList<ItemStack> inventory = NonNullList.withSize(27, ItemStack.EMPTY);
 				contents.copyInto(inventory);
-				boolean isFull = inventory.stream().allMatch(itemStack -> !itemStack.isEmpty() && itemStack.getCount() == itemStack.getMaxStackSize());
+				boolean isFull = inventory.stream().allMatch(itemStack -> !itemStack.isEmpty() && itemStack.getCount() == itemStack.getOrDefault(DataComponents.MAX_STACK_SIZE, 64));
 				return requiredSize.test(isFull ? Integer.MAX_VALUE : rawSize);
 			}
 			return requiredSize.test(0);
@@ -134,11 +126,6 @@ public record ShulkerFillLevelAttribute(ShulkerLevels levels) implements ItemAtt
 		@Override
 		public MapCodec<? extends ItemAttribute> codec() {
 			return CODEC;
-		}
-
-		@Override
-		public StreamCodec<? super RegistryFriendlyByteBuf, ? extends ItemAttribute> streamCodec() {
-			return STREAM_CODEC;
 		}
 	}
 }

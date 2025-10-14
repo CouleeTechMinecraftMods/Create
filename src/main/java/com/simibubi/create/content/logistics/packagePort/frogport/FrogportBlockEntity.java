@@ -4,11 +4,7 @@ import java.util.List;
 
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllItems;
-import com.simibubi.create.api.equipment.goggles.IHaveHoveringInformation;
-import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.computercraft.AbstractComputerBehaviour;
-import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
+import com.simibubi.create.content.equipment.goggles.IHaveHoveringInformation;
 import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.box.PackageStyles;
 import com.simibubi.create.content.logistics.packagePort.PackagePortBlockEntity;
@@ -19,11 +15,10 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.foundation.item.TooltipHelper;
 
-import dan200.computercraft.api.peripheral.PeripheralCapability;
-import net.createmod.catnip.animation.LerpedFloat;
-import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.nbt.NBTHelper;
+import net.createmod.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat.Chaser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -34,15 +29,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -56,7 +48,6 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	public LerpedFloat animationProgress;
 	public LerpedFloat anticipationProgress;
 	public boolean currentlyDepositing;
-	public boolean goggles;
 
 	public boolean sendAnticipate;
 
@@ -65,12 +56,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	private boolean failedLastExport;
 	private FrogportSounds sounds;
 
-	private ItemStack deferAnimationStart;
-	private boolean deferAnimationInward;
-
 	private AdvancementBehaviour advancements;
-
-	public AbstractComputerBehaviour computerBehaviour;
 
 	public FrogportBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -80,7 +66,6 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 		manualOpenAnimationProgress = LerpedFloat.linear()
 			.startWithValue(0)
 			.chase(0, 0.35, Chaser.LINEAR);
-		goggles = false;
 	}
 
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -89,20 +74,11 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 			AllBlockEntityTypes.PACKAGE_FROGPORT.get(),
 			(be, context) -> be.itemHandler
 		);
-
-		if (Mods.COMPUTERCRAFT.isLoaded()) {
-			event.registerBlockEntity(
-				PeripheralCapability.get(),
-				AllBlockEntityTypes.PACKAGE_FROGPORT.get(),
-				(be, context) -> be.computerBehaviour.getPeripheralCapability()
-			);
-		}
 	}
 
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		behaviours.add(advancements = new AdvancementBehaviour(this, AllAdvancements.FROGPORT));
-		behaviours.add(computerBehaviour = ComputerCraftProxy.behaviour(this));
 		super.addBehaviours(behaviours);
 	}
 
@@ -153,13 +129,8 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	public void tick() {
 		super.tick();
 
-		if (deferAnimationStart != null) {
-			startAnimation(deferAnimationStart, deferAnimationInward);
-			deferAnimationStart = null;
-		}
-
 		if (anticipationProgress.getValue() == 1)
-			anticipationProgress.startWithValue(0);
+			anticipationProgress.updateChaseTarget(0);
 
 		manualOpenAnimationProgress.updateChaseTarget(openTracker.openCount > 0 ? 1 : 0);
 		boolean wasOpen = manualOpenAnimationProgress.getValue() > 0;
@@ -284,8 +255,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	}
 
 	@Override
-	protected void onOpenChange(boolean open) {
-	}
+	protected void onOpenChange(boolean open) {}
 
 	public void tryPullingFromOwnAndAdjacentInventories() {
 		if (isAnimationInProgress())
@@ -331,7 +301,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		tag.putFloat("PlacedYaw", passiveYaw);
-		if (animatedPackage != null && isAnimationInProgress()) {
+		if (animatedPackage != null) {
 			tag.put("AnimatedPackage", animatedPackage.saveOptional(registries));
 			tag.putBoolean("Deposit", currentlyDepositing);
 		}
@@ -341,8 +311,6 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 		}
 		if (failedLastExport)
 			NBTHelper.putMarker(tag, "FailedLastExport");
-		if (goggles)
-			NBTHelper.putMarker(tag, "Goggles");
 	}
 
 	@Override
@@ -350,13 +318,10 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 		super.read(tag, registries, clientPacket);
 		passiveYaw = tag.getFloat("PlacedYaw");
 		failedLastExport = tag.getBoolean("FailedLastExport");
-		goggles = tag.getBoolean("Goggles");
 		if (!clientPacket)
 			animatedPackage = null;
-		if (tag.contains("AnimatedPackage")) {
-			deferAnimationInward = tag.getBoolean("Deposit");
-			deferAnimationStart = ItemStack.parseOptional(registries, tag.getCompound("AnimatedPackage"));
-		}
+		if (tag.contains("AnimatedPackage"))
+			startAnimation(ItemStack.parseOptional(registries, tag.getCompound("AnimatedPackage")), tag.getBoolean("Deposit"));
 		if (clientPacket && tag.contains("Anticipate"))
 			anticipate();
 	}
@@ -382,30 +347,6 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	protected void onOpenedManually() {
 		if (level.isClientSide())
 			sounds.open(level, worldPosition);
-	}
-
-	@Override
-	public ItemInteractionResult use(Player player) {
-		if (player == null)
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-
-		ItemStack mainHandItem = player.getMainHandItem();
-		if (!goggles && AllItems.GOGGLES.isIn(mainHandItem)) {
-			goggles = true;
-			if (!level.isClientSide()) {
-				notifyUpdate();
-				level.playSound(null, worldPosition, SoundEvents.ARMOR_EQUIP_GOLD.value(), SoundSource.BLOCKS, 0.5f, 1.0f);
-			}
-			return ItemInteractionResult.SUCCESS;
-		}
-
-		return super.use(player);
-	}
-
-	@Override
-	public void invalidate() {
-		super.invalidate();
-		computerBehaviour.removePeripheral();
 	}
 
 }

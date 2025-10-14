@@ -1,14 +1,11 @@
 package com.simibubi.create.content.redstone.link.controller;
 
-import java.util.function.Consumer;
-
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler;
 import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
 import com.simibubi.create.foundation.item.ItemHelper;
-import com.simibubi.create.foundation.item.render.SimpleCustomRenderer;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.platform.CatnipServices;
@@ -33,7 +30,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class LinkedControllerItem extends Item implements MenuProvider {
@@ -56,7 +52,7 @@ public class LinkedControllerItem extends Item implements MenuProvider {
 				if (AllBlocks.LECTERN_CONTROLLER.has(hitState)) {
 					if (!world.isClientSide)
 						AllBlocks.LECTERN_CONTROLLER.get().withBlockEntityDo(world, pos, be ->
-							be.swapControllers(stack, player, ctx.getHand(), hitState));
+								be.swapControllers(stack, player, ctx.getHand(), hitState));
 					return InteractionResult.SUCCESS;
 				}
 			} else {
@@ -64,7 +60,7 @@ public class LinkedControllerItem extends Item implements MenuProvider {
 					if (world.isClientSide)
 						CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> this.toggleBindMode(ctx.getClickedPos()));
 					player.getCooldowns()
-						.addCooldown(this, 2);
+							.addCooldown(this, 2);
 					return InteractionResult.SUCCESS;
 				}
 
@@ -143,9 +139,4 @@ public class LinkedControllerItem extends Item implements MenuProvider {
 		return getDescription();
 	}
 
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		consumer.accept(SimpleCustomRenderer.create(this, new LinkedControllerItemRenderer()));
-	}
 }

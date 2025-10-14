@@ -5,14 +5,14 @@ import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 
-import net.minecraft.network.chat.Component;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.MutableComponent;
 
 public class AccumulatedItemCountDisplaySource extends NumericSingleLineDisplaySource {
 
 	@Override
 	protected MutableComponent provideLine(DisplayLinkContext context, DisplayTargetStats stats) {
-		return Component.literal(String.valueOf(context.sourceConfig()
+		return Components.literal(String.valueOf(context.sourceConfig()
 			.getInt("Collected")));
 	}
 

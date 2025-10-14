@@ -1,12 +1,9 @@
 package com.simibubi.create.content.logistics.tableCloth;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import org.jetbrains.annotations.Nullable;
-
-import org.jetbrains.annotations.Unmodifiable;
+import javax.annotation.Nullable;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -19,6 +16,7 @@ import io.netty.buffer.ByteBuf;
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecBuilders;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.IntAttached;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
@@ -37,24 +35,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class ShoppingListItem extends Item {
-	public record ShoppingList(@Unmodifiable List<IntAttached<BlockPos>> purchases, UUID shopOwner, UUID shopNetwork) {
-		public static final Codec<ShoppingList> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+	public record ShoppingList(List<IntAttached<BlockPos>> purchases, UUID shopOwner, UUID shopNetwork) {
+		public static Codec<ShoppingList> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.list(IntAttached.codec(BlockPos.CODEC)).fieldOf("purchases").forGetter(ShoppingList::purchases),
 			UUIDUtil.CODEC.fieldOf("shop_owner").forGetter(ShoppingList::shopOwner),
 			UUIDUtil.CODEC.fieldOf("shop_network").forGetter(ShoppingList::shopNetwork)
 		).apply(instance, ShoppingList::new));
 
-		public static final StreamCodec<ByteBuf, ShoppingList> STREAM_CODEC = StreamCodec.composite(
+		public static StreamCodec<ByteBuf, ShoppingList> STREAM_CODEC = StreamCodec.composite(
 			CatnipStreamCodecBuilders.list(IntAttached.streamCodec(BlockPos.STREAM_CODEC)), ShoppingList::purchases,
 		    UUIDUtil.STREAM_CODEC, ShoppingList::shopOwner,
 		    UUIDUtil.STREAM_CODEC, ShoppingList::shopNetwork,
 		    ShoppingList::new
 		);
 
-		public ShoppingList duplicate() {
-			return new ShoppingList(new ArrayList<>(purchases.stream()
-				.map(ia -> IntAttached.with(ia.getFirst(), ia.getSecond()))
-				.toList()), shopOwner, shopNetwork);
+		// Y value of clothPos is pixel perfect (x16)
+		public void addPurchases(BlockPos clothPos, int amount) {
+			for (IntAttached<BlockPos> entry : purchases) {
+				if (clothPos.equals(entry.getValue())) {
+					entry.setFirst(entry.getFirst() + amount);
+					return;
+				}
+			}
+			purchases.add(IntAttached.with(amount, clothPos));
 		}
 
 		public int getPurchases(BlockPos clothPos) {
@@ -74,38 +77,11 @@ public class ShoppingListItem extends Item {
 				if (!(level.getBlockEntity(entry.getValue()) instanceof TableClothBlockEntity dcbe))
 					continue;
 				input.add(dcbe.getPaymentItem(), dcbe.getPaymentAmount() * entry.getFirst());
-				for (BigItemStack stackEntry : dcbe.requestData.encodedRequest().stacks())
+				for (BigItemStack stackEntry : dcbe.requestData.encodedRequest.stacks())
 					output.add(stackEntry.stack, stackEntry.count * entry.getFirst());
 			}
 
 			return Couple.create(output, input);
-		}
-
-		public static class Mutable {
-			private final List<IntAttached<BlockPos>> purchases = new ArrayList<>();
-			private final UUID shopOwner;
-			private final UUID shopNetwork;
-
-			public Mutable(ShoppingList list) {
-				this.purchases.addAll(list.purchases);
-				this.shopOwner = list.shopOwner;
-				this.shopNetwork = list.shopNetwork;
-			}
-
-			// Y value of clothPos is pixel perfect (x16)
-			public void addPurchases(BlockPos clothPos, int amount) {
-				for (IntAttached<BlockPos> entry : purchases) {
-					if (clothPos.equals(entry.getValue())) {
-						entry.setFirst(entry.getFirst() + amount);
-						return;
-					}
-				}
-				purchases.add(IntAttached.with(amount, clothPos));
-			}
-
-			public ShoppingList toImmutable() {
-				return new ShoppingList(purchases, shopOwner, shopNetwork);
-			}
 		}
 	}
 
@@ -129,7 +105,7 @@ public class ShoppingListItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents,
-								TooltipFlag tooltipFlag) {
+		TooltipFlag tooltipFlag) {
 		ShoppingList list = getList(stack);
 
 		if (list != null) {
@@ -141,14 +117,14 @@ public class ShoppingListItem extends Item {
 					boolean cost = items == lists.getSecond();
 
 					if (cost)
-						tooltipComponents.add(Component.empty());
+						tooltipComponents.add(Components.empty());
 
 					if (entries.size() == 1) {
 						BigItemStack entry = entries.get(0);
 						(cost ? CreateLang.translate("table_cloth.total_cost") : CreateLang.text(""))
 							.style(ChatFormatting.GOLD)
 							.add(CreateLang.builder()
-								.add(entry.stack.getHoverName().plainCopy())
+								.add(entry.stack.getHoverName())
 								.text(" x")
 								.text(String.valueOf(entry.count))
 								.style(cost ? ChatFormatting.YELLOW : ChatFormatting.GRAY))
@@ -161,7 +137,7 @@ public class ShoppingListItem extends Item {
 								.addTo(tooltipComponents);
 						for (BigItemStack entry : entries) {
 							CreateLang.builder()
-								.add(entry.stack.getHoverName().plainCopy())
+								.add(entry.stack.getHoverName())
 								.text(" x")
 								.text(String.valueOf(entry.count))
 								.style(cost ? ChatFormatting.YELLOW : ChatFormatting.GRAY)
@@ -184,12 +160,12 @@ public class ShoppingListItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
 		if (pUsedHand == InteractionHand.OFF_HAND || pPlayer == null || !pPlayer.isShiftKeyDown())
-			return new InteractionResultHolder<>(InteractionResult.PASS, pPlayer.getItemInHand(pUsedHand));
+			return new InteractionResultHolder<ItemStack>(InteractionResult.PASS, pPlayer.getItemInHand(pUsedHand));
 
 		CreateLang.translate("table_cloth.shopping_list_discarded")
 			.sendStatus(pPlayer);
 		pPlayer.playSound(SoundEvents.BOOK_PAGE_TURN);
-		return new InteractionResultHolder<>(InteractionResult.SUCCESS, ItemStack.EMPTY);
+		return new InteractionResultHolder<ItemStack>(InteractionResult.SUCCESS, ItemStack.EMPTY);
 	}
 
 	@Override

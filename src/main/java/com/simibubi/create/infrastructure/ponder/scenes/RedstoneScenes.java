@@ -19,6 +19,7 @@ import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
+import net.createmod.catnip.lang.Components;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.ParrotPose;
@@ -506,10 +507,10 @@ public class RedstoneScenes {
 		scene.title("analog_lever", "Controlling signals using the Analog Lever");
 		scene.configureBasePlate(0, 0, 5);
 
-		BlockPos[] wireLocations = new BlockPos[]{util.grid().at(2, 1, 1), util.grid().at(2, 1, 0), util.grid().at(1, 1, 0),
+		BlockPos[] wireLocations = new BlockPos[] { util.grid().at(2, 1, 1), util.grid().at(2, 1, 0), util.grid().at(1, 1, 0),
 			util.grid().at(0, 1, 0), util.grid().at(0, 1, 1), util.grid().at(0, 1, 2), util.grid().at(0, 1, 3),
 			util.grid().at(0, 1, 4), util.grid().at(1, 1, 4), util.grid().at(2, 1, 4), util.grid().at(3, 1, 4),
-			util.grid().at(4, 1, 4), util.grid().at(4, 1, 3), util.grid().at(4, 1, 2), util.grid().at(4, 1, 1)};
+			util.grid().at(4, 1, 4), util.grid().at(4, 1, 3), util.grid().at(4, 1, 2), util.grid().at(4, 1, 1) };
 
 		Selection leverSelection = util.select().fromTo(2, 1, 2, 2, 2, 2);
 		Selection lamp = util.select().position(4, 1, 0);
@@ -542,7 +543,7 @@ public class RedstoneScenes {
 			final int state = i + 1;
 			scene.world().modifyBlockEntityNBT(leverSelection, AnalogLeverBlockEntity.class,
 				nbt -> nbt.putInt("State", state));
-			scene.world().modifyBlock(wireLocations[i], s -> s.setValue(power, 8 - state), false);
+			scene.world().modifyBlock(wireLocations[i], s -> s.setValue(power, 7 - state), false);
 			scene.effects().indicateRedstone(wireLocations[i]);
 		}
 		scene.idle(20);
@@ -560,14 +561,14 @@ public class RedstoneScenes {
 		for (int i = 7; i > 0; i--) {
 			scene.idle(2);
 			final int state = i - 1;
-			if (i > 4) {
-				scene.world().modifyBlockEntityNBT(leverSelection, AnalogLeverBlockEntity.class, nbt ->
-					nbt.putInt("State", state));
-				scene.effects().indicateRedstone(wireLocations[state]);
+			if (i > 3) {
+				scene.world().modifyBlockEntityNBT(leverSelection, AnalogLeverBlockEntity.class,
+					nbt -> nbt.putInt("State", state));
+				scene.effects().indicateRedstone(wireLocations[i]);
 			}
 			scene.world().modifyBlock(wireLocations[i], s -> s.setValue(power, state > 2 ? 0 : 3 - state), false);
 		}
-		scene.world().modifyBlock(wireLocations[0], s -> s.setValue(power, 4), false);
+		scene.world().modifyBlock(wireLocations[0], s -> s.setValue(power, 3), false);
 		scene.idle(20);
 
 		scene.overlay().showText(60)
@@ -587,7 +588,7 @@ public class RedstoneScenes {
 					nbt -> nbt.putInt("State", state));
 				scene.effects().indicateRedstone(wireLocations[i]);
 			}
-			scene.world().modifyBlock(wireLocations[i], s -> s.setValue(power, 16 - state), false);
+			scene.world().modifyBlock(wireLocations[i], s -> s.setValue(power, 15 - state), false);
 		}
 
 		scene.world().toggleRedstonePower(lamp);
@@ -637,7 +638,7 @@ public class RedstoneScenes {
 			.withItem(clipboard);
 		scene.idle(7);
 
-		Component component = Component.literal("CREATE");
+		Component component = Components.literal("CREATE");
 		for (int i = 0; i < 3; i++) {
 			final int index = i;
 			scene.world().modifyBlockEntityNBT(util.select().position(3 - i, 1, 3), NixieTubeBlockEntity.class, nbt -> {

@@ -1,6 +1,6 @@
 package com.simibubi.create.content.redstone.rail;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.mojang.serialization.MapCodec;
@@ -64,15 +64,15 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 
 	private static Direction getPointingTowards(BlockState state) {
 		switch (state.getValue(SHAPE)) {
-			case ASCENDING_WEST:
-			case EAST_WEST:
-				return Direction.WEST;
-			case ASCENDING_EAST:
-				return Direction.EAST;
-			case ASCENDING_SOUTH:
-				return Direction.SOUTH;
-			default:
-				return Direction.NORTH;
+		case ASCENDING_WEST:
+		case EAST_WEST:
+			return Direction.WEST;
+		case ASCENDING_EAST:
+			return Direction.EAST;
+		case ASCENDING_SOUTH:
+			return Direction.SOUTH;
+		default:
+			return Direction.NORTH;
 		}
 	}
 
@@ -112,7 +112,8 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 			.subtract(cart.position());
 		cart.setDeltaMovement(diff.x / 16f, 0, diff.z / 16f);
 
-		if (cart instanceof MinecartFurnace fme) {
+		if (cart instanceof MinecartFurnace) {
+			MinecartFurnace fme = (MinecartFurnace) cart;
 			fme.xPush = fme.zPush = 0;
 		}
 	}
@@ -147,7 +148,8 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 		Vec3 accelerationVec = Vec3.atLowerCornerOf(getAccelerationVector(state));
 		double targetSpeed = cart.getMaxSpeedWithRail() * state.getValue(POWER) / 15f;
 
-		if (cart instanceof MinecartFurnace fme) {
+		if (cart instanceof MinecartFurnace) {
+			MinecartFurnace fme = (MinecartFurnace) cart;
 			fme.xPush = accelerationVec.x;
 			fme.zPush = accelerationVec.z;
 		}
@@ -217,8 +219,8 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 		if (world.isClientSide)
 			return InteractionResult.SUCCESS;
 		BlockPos pos = context.getClickedPos();
-		for (Rotation testRotation : new Rotation[]{Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180,
-			Rotation.COUNTERCLOCKWISE_90}) {
+		for (Rotation testRotation : new Rotation[] { Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180,
+			Rotation.COUNTERCLOCKWISE_90 }) {
 			BlockState testState = rotate(state, testRotation);
 			if (isStableWith(testState, world, pos)) {
 				placeAndNotify(testState, pos, world);
@@ -232,7 +234,7 @@ public class ControllerRailBlock extends BaseRailBlock implements IWrenchable {
 	}
 
 	private void placeAndNotify(BlockState state, BlockPos pos, Level world) {
-		world.setBlock(pos, state, Block.UPDATE_ALL);
+		world.setBlock(pos, state, 3);
 		world.updateNeighborsAt(pos.below(), this);
 		if (state.getValue(SHAPE)
 			.isAscending())

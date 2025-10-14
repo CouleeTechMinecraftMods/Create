@@ -1,6 +1,6 @@
 package com.simibubi.create.content.redstone.deskBell;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
@@ -73,7 +73,7 @@ public class DeskBellBlock extends WrenchableDirectionalBlock
 		playSound(player, level, pos);
 		if (level.isClientSide)
 			return InteractionResult.SUCCESS;
-		level.setBlock(pos, state.setValue(POWERED, true), Block.UPDATE_ALL);
+		level.setBlock(pos, state.setValue(POWERED, true), 3);
 		updateNeighbours(state, level, pos);
 		withBlockEntityDo(level, pos, DeskBellBlockEntity::ding);
 		return InteractionResult.SUCCESS;
@@ -108,7 +108,7 @@ public class DeskBellBlock extends WrenchableDirectionalBlock
 	}
 
 	public void unPress(BlockState pState, Level pLevel, BlockPos pPos) {
-		pLevel.setBlock(pPos, pState.setValue(POWERED, false), Block.UPDATE_ALL);
+		pLevel.setBlock(pPos, pState.setValue(POWERED, false), 3);
 		updateNeighbours(pState, pLevel, pPos);
 	}
 

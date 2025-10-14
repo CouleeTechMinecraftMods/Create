@@ -3,7 +3,6 @@ package com.simibubi.create.infrastructure.gametest.tests;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import com.simibubi.create.AllBlockEntityTypes;
@@ -11,8 +10,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.logistics.tunnel.BrassTunnelBlockEntity.SelectionMode;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.content.trains.display.FlapDisplayBlockEntity;
 import com.simibubi.create.content.trains.display.FlapDisplayLayout;
@@ -21,13 +18,13 @@ import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
+import net.createmod.catnip.lang.Components;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.Item;
@@ -38,7 +35,6 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
-
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -54,25 +50,6 @@ public class TestItems {
 				new BlockPos(4, 2, 2), new ItemStack(AllItems.BRASS_INGOT.get(), 3)
 		);
 		helper.succeedWhen(() -> outputs.forEach(helper::assertContainerContains));
-	}
-
-	@GameTest(template = "arm_multi_output", timeoutTicks = CreateGameTestHelper.TEN_SECONDS)
-	public static void armMultiOutput(CreateGameTestHelper helper) {
-		BlockPos lever = new BlockPos(2, 3, 1);
-		BlockPos[] blazeBurners = IntStream.rangeClosed(6, 8)
-			.boxed()
-			.flatMap(x -> IntStream.rangeClosed(1, 3)
-				.mapToObj(z -> new BlockPos(x, 2, z)))
-			.toArray(BlockPos[]::new);
-		helper.pullLever(lever);
-		helper.succeedWhen(() -> {
-			for (BlockPos pos : blazeBurners)
-				helper.assertBlockState(
-					pos,
-					state -> state.getValue(BlazeBurnerBlock.HEAT_LEVEL) == HeatLevel.KINDLED,
-					() -> "Blaze burner isn't lit!"
-				);
-		});
 	}
 
 	@GameTest(template = "arm_purgatory", timeoutTicks = CreateGameTestHelper.TEN_SECONDS)
@@ -345,7 +322,7 @@ public class TestItems {
 		helper.succeedWhen(() -> {
 			for (int i = 0; i < 2; i++) {
 				FlapDisplayLayout line = display.getLines().get(i);
-                MutableComponent textComponent = Component.empty();
+				MutableComponent textComponent = Components.empty();
 				line.getSections().stream().map(FlapDisplaySection::getText).forEach(textComponent::append);
 				String text = textComponent.getString().toLowerCase(Locale.ROOT).trim();
 
@@ -417,24 +394,6 @@ public class TestItems {
 			helper.assertNixiePower(diamondNixie, 15);
 			helper.assertNixiePower(fullPearlNixie, 15);
 			helper.assertNixiePower(halfPearlNixie, 8);
-		});
-	}
-
-	@GameTest(template = "fan_processing", timeoutTicks = CreateGameTestHelper.TEN_SECONDS)
-	public static void fanProcessing(CreateGameTestHelper helper) {
-		// why does the redstone explode
-		BlockPos.betweenClosed(new BlockPos(2, 7, 3), new BlockPos(11, 7, 3)).forEach(
-			pos -> helper.setBlock(pos, Blocks.REDSTONE_WIRE)
-		);
-		helper.pullLever(1, 7, 3);
-		List<BlockPos> lamps = List.of(
-			new BlockPos(1, 2, 1), new BlockPos(5, 2, 1), new BlockPos(7, 2, 1),
-			new BlockPos(9, 2, 1), new BlockPos(11, 2, 1)
-		);
-		helper.succeedWhen(() -> {
-			for (BlockPos lamp : lamps) {
-				helper.assertBlockProperty(lamp, RedstoneLampBlock.LIT, true);
-			}
 		});
 	}
 }

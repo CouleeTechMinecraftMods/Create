@@ -2,7 +2,7 @@ package com.simibubi.create.infrastructure.debugInfo;
 
 import java.util.Objects;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import net.minecraft.world.entity.player.Player;
 

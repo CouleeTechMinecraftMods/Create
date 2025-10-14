@@ -3,13 +3,10 @@ package com.simibubi.create.content.redstone.link.controller;
 import java.util.List;
 import java.util.UUID;
 
-import com.simibubi.create.AllDataComponents;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
-import net.createmod.catnip.codecs.CatnipCodecUtils;
 import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -23,33 +20,31 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class LecternControllerBlockEntity extends SmartBlockEntity {
-	private ItemContainerContents controllerData = ItemContainerContents.EMPTY;
+
+	private ItemStack controller = ItemStack.EMPTY;
 	private UUID user;
-	private UUID prevUser;    // used only on client
-	private boolean deactivatedThisTick;    // used only on server
+	private UUID prevUser;	// used only on client
+	private boolean deactivatedThisTick;	// used only on server
 
 	public LecternControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 	}
 
 	@Override
-	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-	}
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) { }
 
 	@Override
 	protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(compound, registries, clientPacket);
-		compound.put("ControllerData", CatnipCodecUtils.encode(ItemContainerContents.CODEC, registries, controllerData).orElseThrow());
+		compound.put("Controller", controller.saveOptional(registries));
 		if (user != null)
 			compound.putUUID("User", user);
 	}
@@ -57,25 +52,21 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 	@Override
 	public void writeSafe(CompoundTag compound, HolderLookup.Provider registries) {
 		super.writeSafe(compound, registries);
-		compound.put("ControllerData", CatnipCodecUtils.encode(ItemContainerContents.CODEC, registries, controllerData).orElseThrow());
+		compound.put("Controller", controller.saveOptional(registries));
 	}
 
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-
-		controllerData = CatnipCodecUtils.decode(ItemContainerContents.CODEC, registries, compound.get("ControllerData"))
-			.orElse(ItemContainerContents.EMPTY);
+		controller = ItemStack.parseOptional(registries, compound.getCompound("Controller"));
 		user = compound.hasUUID("User") ? compound.getUUID("User") : null;
 	}
 
 	public ItemStack getController() {
-		return createLinkedController();
+		return controller;
 	}
 
-	public boolean hasUser() {
-		return user != null;
-	}
+	public boolean hasUser() { return user != null; }
 
 	public boolean isUsedBy(Player player) {
 		return hasUser() && user.equals(player.getUUID());
@@ -127,11 +118,12 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 				return;
 
 			Entity entity = ((ServerLevel) level).getEntity(user);
-			if (!(entity instanceof Player player)) {
+			if (!(entity instanceof Player)) {
 				stopUsing(null);
 				return;
 			}
 
+			Player player = (Player) entity;
 			if (!playerInRange(player, level, worldPosition) || !playerIsUsingLectern(player))
 				stopUsing(player);
 		}
@@ -147,8 +139,8 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 	}
 
 	public void setController(ItemStack newController) {
+		controller = newController;
 		if (newController != null) {
-			controllerData = newController.getOrDefault(AllDataComponents.LINKED_CONTROLLER_ITEMS, ItemContainerContents.EMPTY);
 			AllSoundEvents.CONTROLLER_PUT.playOnServer(level, worldPosition);
 		}
 	}
@@ -157,7 +149,7 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 		ItemStack newController = stack.copy();
 		stack.setCount(0);
 		if (player.getItemInHand(hand).isEmpty()) {
-			player.setItemInHand(hand, createLinkedController());
+			player.setItemInHand(hand, controller);
 		} else {
 			dropController(state);
 		}
@@ -165,18 +157,18 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 	}
 
 	public void dropController(BlockState state) {
-		Entity entity = ((ServerLevel) level).getEntity(user);
-		if (entity instanceof Player player)
-			stopUsing(player);
+		Entity playerEntity = ((ServerLevel) level).getEntity(user);
+		if (playerEntity instanceof Player)
+			stopUsing((Player) playerEntity);
 
 		Direction dir = state.getValue(LecternControllerBlock.FACING);
 		double x = worldPosition.getX() + 0.5 + 0.25 * dir.getStepX();
 		double y = worldPosition.getY() + 1;
 		double z = worldPosition.getZ() + 0.5 + 0.25 * dir.getStepZ();
-		ItemEntity itementity = new ItemEntity(level, x, y, z, createLinkedController());
+		ItemEntity itementity = new ItemEntity(level, x, y, z, controller.copy());
 		itementity.setDefaultPickUpDelay();
 		level.addFreshEntity(itementity);
-		controllerData = ItemContainerContents.EMPTY;
+		controller = null;
 	}
 
 	public static boolean playerInRange(Player player, Level world, BlockPos pos) {
@@ -185,9 +177,4 @@ public class LecternControllerBlockEntity extends SmartBlockEntity {
 		return player.distanceToSqr(Vec3.atCenterOf(pos)) < reach * reach;
 	}
 
-	private ItemStack createLinkedController() {
-		ItemStack stack = AllItems.LINKED_CONTROLLER.asStack();
-		stack.set(AllDataComponents.LINKED_CONTROLLER_ITEMS, controllerData);
-		return stack;
-	}
 }
