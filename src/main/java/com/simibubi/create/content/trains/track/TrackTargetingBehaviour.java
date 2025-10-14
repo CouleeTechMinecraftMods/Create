@@ -112,17 +112,17 @@ public class TrackTargetingBehaviour<T extends TrackEdgePoint> extends BlockEnti
 		id = nbt.contains("Id") ? nbt.getUUID("Id") : UUID.randomUUID();
 		targetTrack = NBTHelper.readBlockPos(nbt, "TargetTrack");
 		targetDirection = nbt.getBoolean("TargetDirection") ? AxisDirection.POSITIVE : AxisDirection.NEGATIVE;
-		orthogonal = nbt.getBoolean("Ortho");
+		orthogonal = nbt.getBoolean("Ortho").orElse(false);
 		if (nbt.contains("PrevAxis"))
 			prevDirection = VecHelper.readNBT(nbt.getList("PrevAxis").orElse(new net.minecraft.nbt.ListTag()));
 		if (nbt.contains("RotatedAxis"))
 			rotatedDirection = VecHelper.readNBT(nbt.getList("RotatedAxis").orElse(new net.minecraft.nbt.ListTag()));
 		if (nbt.contains("Migrate"))
-			migrationData = nbt.getCompound("Migrate");
+			migrationData = nbt.getCompound("Migrate").orElse(new CompoundTag());
 		if (clientPacket)
 			edgePoint = null;
 		if (nbt.contains("Bezier")) {
-			CompoundTag bezierNbt = nbt.getCompound("Bezier");
+			CompoundTag bezierNbt = nbt.getCompound("Bezier").orElse(new CompoundTag());
 			BlockPos key = NBTHelper.readBlockPos(bezierNbt, "Key");
 			targetBezier = new BezierTrackPointLocation(key.offset(getPos()),
 				bezierNbt.getInt("Segment"));

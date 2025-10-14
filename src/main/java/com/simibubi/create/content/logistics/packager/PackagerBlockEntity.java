@@ -574,12 +574,12 @@ public class PackagerBlockEntity extends SmartBlockEntity {
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-		redstonePowered = compound.getBoolean("Active");
-		animationInward = compound.getBoolean("AnimationInward");
-		animationTicks = compound.getInt("AnimationTicks");
-		signBasedAddress = compound.getString("SignAddress");
-		customComputerAddress = compound.getString("ComputerAddress");
-		hasCustomComputerAddress = compound.getBoolean("HasComputerAddress");
+		redstonePowered = compound.getBoolean("Active").orElse(false);
+		animationInward = compound.getBoolean("AnimationInward").orElse(false);
+		animationTicks = compound.getInt("AnimationTicks").orElse(0);
+		signBasedAddress = compound.getString("SignAddress").orElse("");
+		customComputerAddress = compound.getString("ComputerAddress").orElse("");
+		hasCustomComputerAddress = compound.getBoolean("HasComputerAddress").orElse(false);
 		heldBox = ItemStack.parseOptional(registries, compound.getCompound("HeldBox"));
 		previouslyUnwrapped = ItemStack.parseOptional(registries, compound.getCompound("InsertedBox"));
 		if (clientPacket)

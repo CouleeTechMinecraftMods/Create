@@ -61,17 +61,17 @@ public class GlobalStation extends SingleBlockEntityEdgePoint {
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
 		super.read(nbt, registries, migration, dimensions);
-		name = nbt.getString("Name");
-		assembling = nbt.getBoolean("Assembling");
+		name = nbt.getString("Name").orElse("");
+		assembling = nbt.getBoolean("Assembling").orElse(false);
 		nearestTrain = new WeakReference<>(null);
 
 		connectedPorts.clear();
 		ListTag portList = nbt.getList("Ports").orElse(new net.minecraft.nbt.ListTag());
 		NBTHelper.iterateCompoundList(portList, c -> {
 			GlobalPackagePort port = new GlobalPackagePort();
-			port.address = c.getString("Address");
+			port.address = c.getString("Address").orElse("");
 			port.offlineBuffer.deserializeNBT(registries, c.getCompound("OfflineBuffer"));
-			port.primed = c.getBoolean("Primed");
+			port.primed = c.getBoolean("Primed").orElse(false);
 			connectedPorts.put(NBTHelper.readBlockPos(c, "Pos"), port);
 		});
 	}

@@ -417,7 +417,7 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 		int prevLum = luminosity;
 
 		updateConnectivity = compound.contains("Uninitialized");
-		luminosity = compound.getInt("Luminosity");
+		luminosity = compound.getInt("Luminosity").orElse(0);
 
 		lastKnownPos = null;
 		if (compound.contains("LastKnownPos"))
@@ -428,9 +428,9 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 			controller = NBTHelper.readBlockPos(compound, "Controller");
 
 		if (isController()) {
-			window = compound.getBoolean("Window");
-			width = compound.getInt("Size");
-			height = compound.getInt("Height");
+			window = compound.getBoolean("Window").orElse(false);
+			width = compound.getInt("Size").orElse(0);
+			height = compound.getInt("Height").orElse(0);
 			tankInventory.setCapacity(getTotalTankSize() * getCapacityMultiplier());
 
 			tankInventory.readFromNBT(registries, compound.getCompound("TankContent"));

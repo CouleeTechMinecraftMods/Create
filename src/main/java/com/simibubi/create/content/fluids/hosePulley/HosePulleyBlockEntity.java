@@ -172,7 +172,7 @@ public class HosePulleyBlockEntity extends KineticBlockEntity {
 		internalTank.readFromNBT(registries, compound.getCompound("Tank"));
 		super.read(compound, registries, clientPacket);
 		if (clientPacket)
-			infinite = compound.getBoolean("Infinite");
+			infinite = compound.getBoolean("Infinite").orElse(false);
 	}
 
 	@Override

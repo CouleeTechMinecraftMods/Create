@@ -97,8 +97,8 @@ public class FilteringBehaviour extends BlockEntityBehaviour implements ValueSet
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
 		filter = FilterItemStack.of(registries, nbt.getCompound("Filter"));
-		count = nbt.getInt("FilterAmount");
-		upTo = nbt.getBoolean("UpTo");
+		count = nbt.getInt("FilterAmount").orElse(0);
+		upTo = nbt.getBoolean("UpTo").orElse(false);
 
 		// Migrate from previous behaviour
 		if (count == 0) {

@@ -110,7 +110,7 @@ public class TrainMigration {
 
 	public static TrainMigration read(CompoundTag tag, DimensionPalette dimensions) {
 		TrainMigration trainMigration = new TrainMigration();
-		trainMigration.curve = tag.getBoolean("Curve");
+		trainMigration.curve = tag.getBoolean("Curve").orElse(false);
 		trainMigration.fallback = VecHelper.readNBT(tag.getList("Fallback").orElse(new net.minecraft.nbt.ListTag()));
 		trainMigration.positionOnOldEdge = tag.getDouble("Position");
 		trainMigration.locations =

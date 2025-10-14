@@ -219,7 +219,7 @@ public abstract class Contraption {
 	}
 
 	public static Contraption fromNBT(Level world, CompoundTag nbt, boolean spawnData) {
-		String type = nbt.getString("Type");
+		String type = nbt.getString("Type").orElse("");
 		Contraption contraption = ContraptionType.fromType(type);
 		contraption.readNBT(world, nbt, spawnData);
 		contraption.world = new ContraptionWorld(world, contraption);

@@ -245,8 +245,8 @@ public class LogisticallyLinkedBehaviour extends BlockEntityBehaviour {
 		super.read(tag, registries, clientPacket);
 		if (tag.hasUUID("Freq"))
 			freqId = tag.getUUID("Freq");
-		redstonePower = tag.getInt("Power");
-		addedGlobally = tag.getBoolean("Added");
+		redstonePower = tag.getInt("Power").orElse(0);
+		addedGlobally = tag.getBoolean("Added").orElse(false);
 	}
 
 	@Override

@@ -19,9 +19,9 @@ public class FanProcessing {
 		if (entity.getPersistentData()
 			.contains("CreateData")) {
 			CompoundTag compound = entity.getPersistentData()
-				.getCompound("CreateData");
+				.getCompound("CreateData").orElse(new CompoundTag());
 			if (compound.contains("Processing")) {
-				CompoundTag processing = compound.getCompound("Processing");
+				CompoundTag processing = compound.getCompound("Processing").orElse(new CompoundTag());
 
 				if (AllFanProcessingTypes.parseLegacy(processing.getString("Type")) != type)
 					return type.canProcess(entity.getItem(), entity.level());
@@ -88,11 +88,11 @@ public class FanProcessing {
 
 		if (!nbt.contains("CreateData"))
 			nbt.put("CreateData", new CompoundTag());
-		CompoundTag createData = nbt.getCompound("CreateData");
+		CompoundTag createData = nbt.getCompound("CreateData").orElse(new CompoundTag());
 
 		if (!createData.contains("Processing"))
 			createData.put("Processing", new CompoundTag());
-		CompoundTag processing = createData.getCompound("Processing");
+		CompoundTag processing = createData.getCompound("Processing").orElse(new CompoundTag());
 
 		if (!processing.contains("Type") || AllFanProcessingTypes.parseLegacy(processing.getString("Type")) != type) {
 			ResourceLocation key = CreateBuiltInRegistries.FAN_PROCESSING_TYPE.getKey(type);

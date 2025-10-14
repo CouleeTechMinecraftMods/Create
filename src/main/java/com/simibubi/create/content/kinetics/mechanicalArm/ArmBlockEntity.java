@@ -544,13 +544,13 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 		super.read(tag, registries, clientPacket);
 		heldItem = ItemStack.parseOptional(registries, tag.getCompound("HeldItem"));
 		phase = NBTHelper.readEnum(tag, "Phase", Phase.class);
-		chasedPointIndex = tag.getInt("TargetPointIndex");
+		chasedPointIndex = tag.getInt("TargetPointIndex").orElse(0);
 		chasedPointProgress = tag.getFloat("MovementProgress");
 		interactionPointTag = tag.getList("InteractionPoints");
-		redstoneLocked = tag.getBoolean("Powered");
+		redstoneLocked = tag.getBoolean("Powered").orElse(false);
 
 		boolean hadGoggles = goggles;
-		goggles = tag.getBoolean("Goggles");
+		goggles = tag.getBoolean("Goggles").orElse(false);
 
 		if (!clientPacket)
 			return;

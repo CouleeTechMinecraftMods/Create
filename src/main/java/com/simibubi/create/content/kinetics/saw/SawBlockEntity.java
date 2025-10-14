@@ -131,7 +131,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity {
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
 		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
-		recipeIndex = compound.getInt("RecipeIndex");
+		recipeIndex = compound.getInt("RecipeIndex").orElse(0);
 		if (compound.contains("PlayEvent"))
 			playEvent = ItemStack.parseOptional(registries, compound.getCompound("PlayEvent"));
 	}

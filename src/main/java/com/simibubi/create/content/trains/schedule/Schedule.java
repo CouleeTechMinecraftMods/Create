@@ -109,9 +109,9 @@ public class Schedule {
 	public static Schedule fromTag(HolderLookup.Provider registries, CompoundTag tag) {
 		Schedule schedule = new Schedule();
 		schedule.entries = NBTHelper.readCompoundList(tag.getList("Entries").orElse(new net.minecraft.nbt.ListTag()), t -> ScheduleEntry.fromTag(registries, t));
-		schedule.cyclic = tag.getBoolean("Cyclic");
+		schedule.cyclic = tag.getBoolean("Cyclic").orElse(false);
 		if (tag.contains("Progress"))
-			schedule.savedProgress = tag.getInt("Progress");
+			schedule.savedProgress = tag.getInt("Progress").orElse(0);
 		return schedule;
 	}
 

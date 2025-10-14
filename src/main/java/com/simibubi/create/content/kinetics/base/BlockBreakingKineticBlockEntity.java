@@ -67,8 +67,8 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
 
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-		destroyProgress = compound.getInt("Progress");
-		ticksUntilNextProgress = compound.getInt("NextTick");
+		destroyProgress = compound.getInt("Progress").orElse(0);
+		ticksUntilNextProgress = compound.getInt("NextTick").orElse(0);
 		breakingPos = null;
 		if (compound.contains("Breaking"))
 			breakingPos = NBTHelper.readBlockPos(compound, "Breaking");

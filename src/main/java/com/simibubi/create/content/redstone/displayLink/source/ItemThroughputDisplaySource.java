@@ -29,14 +29,14 @@ public class ItemThroughputDisplaySource extends AccumulatedItemCountDisplaySour
 		double rate = conf.getFloat("Rate") * interval;
 
 		if (rate > 0) {
-			long previousTime = conf.getLong("LastReceived");
+			long previousTime = conf.getLong("LastReceived").orElse(0L);
 			long gameTime = context.blockEntity()
 				.getLevel()
 				.getGameTime();
 			int diff = (int) (gameTime - previousTime);
 			if (diff > 0) {
 				// Too long since last item
-				int lastAmount = conf.getInt("LastReceivedAmount");
+				int lastAmount = conf.getInt("LastReceivedAmount").orElse(0);
 				double timeBetweenStacks = lastAmount / rate;
 				if (diff > timeBetweenStacks * 2)
 					conf.putBoolean("Inactive", true);
@@ -62,7 +62,7 @@ public class ItemThroughputDisplaySource extends AccumulatedItemCountDisplaySour
 			return;
 		}
 
-		long previousTime = conf.getLong("LastReceived");
+		long previousTime = conf.getLong("LastReceived").orElse(0L);
 		ListTag rates = conf.getList("PrevRates").orElse(new net.minecraft.nbt.ListTag());
 
 		if (rates.size() != POOL_SIZE) {

@@ -24,7 +24,7 @@ public class AccumulatedItemCountDisplaySource extends NumericSingleLineDisplayS
 			return;
 
 		int collected = be.getSourceConfig()
-			.getInt("Collected");
+			.getInt("Collected").orElse(0);
 		be.getSourceConfig()
 			.putInt("Collected", collected + amount);
 		be.updateGatheredData();

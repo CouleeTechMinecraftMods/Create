@@ -623,9 +623,9 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 		boolean wasConnectedLeft = connectedLeft;
 		boolean wasConnectedRight = connectedRight;
 
-		syncedOutputActive = compound.getBoolean("SyncedOutput");
-		connectedLeft = compound.getBoolean("ConnectedLeft");
-		connectedRight = compound.getBoolean("ConnectedRight");
+		syncedOutputActive = compound.getBoolean("SyncedOutput").orElse(false);
+		connectedLeft = compound.getBoolean("ConnectedLeft").orElse(false);
+		connectedRight = compound.getBoolean("ConnectedRight").orElse(false);
 
 		stackToDistribute = ItemStack.parseOptional(registries, compound.getCompound("StackToDistribute"));
 		stackEnteredFrom =
@@ -633,9 +633,9 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 				: null;
 
 		distributionProgress = compound.getFloat("DistributionProgress");
-		previousOutputIndex = compound.getInt("PreviousIndex");
-		distributionDistanceLeft = compound.getInt("DistanceLeft");
-		distributionDistanceRight = compound.getInt("DistanceRight");
+		previousOutputIndex = compound.getInt("PreviousIndex").orElse(0);
+		distributionDistanceLeft = compound.getInt("DistanceLeft").orElse(0);
+		distributionDistanceRight = compound.getInt("DistanceRight").orElse(0);
 
 		for (boolean filtered : Iterate.trueAndFalse) {
 			distributionTargets.set(filtered, NBTHelper

@@ -95,8 +95,8 @@ public abstract class PackagePortBlockEntity extends SmartBlockEntity implements
 		inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
 		PackagePortTarget prevTarget = target;
 		target = CatnipCodecUtils.decode(PackagePortTarget.CODEC, tag.getCompound("Target")).orElse(null);
-		addressFilter = tag.getString("AddressFilter");
-		acceptsPackages = tag.getBoolean("AcceptsPackages");
+		addressFilter = tag.getString("AddressFilter").orElse("");
+		acceptsPackages = tag.getBoolean("AcceptsPackages").orElse(false);
 		if (clientPacket && prevTarget != target)
 			invalidateRenderBoundingBox();
 	}

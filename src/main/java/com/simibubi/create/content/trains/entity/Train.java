@@ -1216,8 +1216,8 @@ public class Train {
 		List<Integer> carriageSpacing = new ArrayList<>();
 		for (int i : tag.getIntArray("CarriageSpacing"))
 			carriageSpacing.add(i);
-		boolean doubleEnded = tag.getBoolean("DoubleEnded");
-		int mapColorIndex = tag.getInt("MapColorIndex");
+		boolean doubleEnded = tag.getBoolean("DoubleEnded").orElse(false);
+		int mapColorIndex = tag.getInt("MapColorIndex").orElse(0);
 
 		Train train = new Train(id, owner, graph, carriages, carriageSpacing, doubleEnded, mapColorIndex);
 
@@ -1229,10 +1229,10 @@ public class Train {
 		train.icon = TrainIconType.byId(ResourceLocation.parse(tag.getString("IconType")));
 		train.name = Component.Serializer.fromJson(tag.getString("Name"), registries);
 		train.currentStation = tag.contains("Station") ? tag.getUUID("Station") : null;
-		train.currentlyBackwards = tag.getBoolean("Backwards");
-		train.derailed = tag.getBoolean("Derailed");
-		train.updateSignalBlocks = tag.getBoolean("UpdateSignals");
-		train.fuelTicks = tag.getInt("Fuel");
+		train.currentlyBackwards = tag.getBoolean("Backwards").orElse(false);
+		train.derailed = tag.getBoolean("Derailed").orElse(false);
+		train.updateSignalBlocks = tag.getBoolean("UpdateSignals").orElse(false);
+		train.fuelTicks = tag.getInt("Fuel").orElse(0);
 
 		NBTHelper.iterateCompoundList(tag.getList("SignalBlocks").orElse(new net.minecraft.nbt.ListTag()), c -> train.occupiedSignalBlocks
 			.put(c.getUUID("Id"), c.contains("Boundary") ? c.getUUID("Boundary") : null));

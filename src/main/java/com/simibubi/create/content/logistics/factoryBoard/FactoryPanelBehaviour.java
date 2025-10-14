@@ -833,17 +833,17 @@ public class FactoryPanelBehaviour extends FilteringBehaviour implements MenuPro
 
 		active = true;
 		filter = FilterItemStack.of(registries, panelTag.getCompound("Filter"));
-		count = panelTag.getInt("FilterAmount");
-		upTo = panelTag.getBoolean("UpTo");
-		timer = panelTag.getInt("Timer");
-		lastReportedLevelInStorage = panelTag.getInt("LastLevel");
-		lastReportedPromises = panelTag.getInt("LastPromised");
-		lastReportedUnloadedLinks = panelTag.getInt("LastUnloadedLinks");
-		satisfied = panelTag.getBoolean("Satisfied");
-		promisedSatisfied = panelTag.getBoolean("PromisedSatisfied");
-		waitingForNetwork = panelTag.getBoolean("Waiting");
-		redstonePowered = panelTag.getBoolean("RedstonePowered");
-		promiseClearingInterval = panelTag.getInt("PromiseClearingInterval");
+		count = panelTag.getInt("FilterAmount").orElse(0);
+		upTo = panelTag.getBoolean("UpTo").orElse(false);
+		timer = panelTag.getInt("Timer").orElse(0);
+		lastReportedLevelInStorage = panelTag.getInt("LastLevel").orElse(0);
+		lastReportedPromises = panelTag.getInt("LastPromised").orElse(0);
+		lastReportedUnloadedLinks = panelTag.getInt("LastUnloadedLinks").orElse(0);
+		satisfied = panelTag.getBoolean("Satisfied").orElse(false);
+		promisedSatisfied = panelTag.getBoolean("PromisedSatisfied").orElse(false);
+		waitingForNetwork = panelTag.getBoolean("Waiting").orElse(false);
+		redstonePowered = panelTag.getBoolean("RedstonePowered").orElse(false);
+		promiseClearingInterval = panelTag.getInt("PromiseClearingInterval").orElse(0);
 		if (panelTag.hasUUID("Freq"))
 			network = panelTag.getUUID("Freq");
 
@@ -859,8 +859,8 @@ public class FactoryPanelBehaviour extends FilteringBehaviour implements MenuPro
 			.forEach(c -> targetedByLinks.put(c.from.pos(), c));
 
 		activeCraftingArrangement = NBTHelper.readItemList(panelTag.getList("Craft").orElse(new net.minecraft.nbt.ListTag()), registries);
-		recipeAddress = panelTag.getString("RecipeAddress");
-		recipeOutput = panelTag.getInt("RecipeOutput");
+		recipeAddress = panelTag.getString("RecipeAddress").orElse("");
+		recipeOutput = panelTag.getInt("RecipeOutput").orElse(0);
 
 		if (nbt.getBoolean("Restocker") && !clientPacket) {
 			restockerPromises = RequestPromiseQueue.read(panelTag.getCompound("Promises"), registries, () -> {

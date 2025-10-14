@@ -88,7 +88,7 @@ public class TrackNodeLocation extends Vec3i {
 			: new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z")));
 		if (dimensions != null)
 			location.dimension = dimensions.decode(tag.getInt("D"));
-		location.yOffsetPixels = tag.getInt("YO");
+		location.yOffsetPixels = tag.getInt("YO").orElse(0);
 		return location;
 	}
 

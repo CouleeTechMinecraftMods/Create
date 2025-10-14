@@ -411,7 +411,7 @@ public class BeltInventory {
 			.forEach(inbt -> items.add(TransportedItemStack.read((CompoundTag) inbt, registries)));
 		if (nbt.contains("LazyItem"))
 			lazyClientItem = TransportedItemStack.read(nbt.getCompound("LazyItem"), registries);
-		beltMovementPositive = nbt.getBoolean("PositiveOrder");
+		beltMovementPositive = nbt.getBoolean("PositiveOrder").orElse(false);
 	}
 
 	public CompoundTag write(HolderLookup.Provider registries) {

@@ -67,7 +67,7 @@ public class LogisticsNetwork {
 		});
 
 		network.owner = tag.contains("Owner") ? tag.getUUID("Owner") : null;
-		network.locked = tag.getBoolean("Locked");
+		network.locked = tag.getBoolean("Locked").orElse(false);
 
 		return network;
 	}

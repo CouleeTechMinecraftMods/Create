@@ -317,7 +317,7 @@ public class FrogportBlockEntity extends PackagePortBlockEntity implements IHave
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		passiveYaw = tag.getFloat("PlacedYaw");
-		failedLastExport = tag.getBoolean("FailedLastExport");
+		failedLastExport = tag.getBoolean("FailedLastExport").orElse(false);
 		if (!clientPacket)
 			animatedPackage = null;
 		if (tag.contains("AnimatedPackage"))

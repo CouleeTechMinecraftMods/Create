@@ -53,7 +53,7 @@ public abstract class ScheduleWaitCondition extends ScheduleDataEntry {
 		ScheduleWaitCondition condition = supplier.get();
 		// Left around for migration purposes. Data added in writeAdditional has moved into the "Data" tag
 		condition.readAdditional(registries, tag);
-		CompoundTag data = tag.getCompound("Data");
+		CompoundTag data = tag.getCompound("Data").orElse(new CompoundTag());
 		condition.readAdditional(registries, data);
 		condition.data = data;
 		return condition;

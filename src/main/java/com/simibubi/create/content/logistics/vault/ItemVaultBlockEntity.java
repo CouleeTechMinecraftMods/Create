@@ -277,8 +277,8 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 			controller = NBTHelper.readBlockPos(compound, "Controller");
 
 		if (isController()) {
-			radius = compound.getInt("Size");
-			length = compound.getInt("Length");
+			radius = compound.getInt("Size").orElse(0);
+			length = compound.getInt("Length").orElse(0);
 		}
 
 		if (!clientPacket) {

@@ -85,8 +85,8 @@ public abstract class LaunchedItem {
 
 	void readNBT(CompoundTag c, HolderLookup.Provider registries, HolderGetter<Block> holderGetter) {
 		target = NBTHelper.readBlockPos(c, "Target");
-		ticksRemaining = c.getInt("TicksLeft");
-		totalTicks = c.getInt("TotalTicks");
+		ticksRemaining = c.getInt("TicksLeft").orElse(0);
+		totalTicks = c.getInt("TotalTicks").orElse(0);
 		stack = ItemStack.parseOptional(registries, c.getCompound("Stack"));
 	}
 
@@ -121,7 +121,7 @@ public abstract class LaunchedItem {
 			super.readNBT(nbt, registries, holderGetter);
 			state = NbtUtils.readBlockState(holderGetter, nbt.getCompound("BlockState"));
 			if (nbt.contains("Data", Tag.TAG_COMPOUND)) {
-				data = nbt.getCompound("Data");
+				data = nbt.getCompound("Data").orElse(new CompoundTag());
 			}
 		}
 
@@ -150,7 +150,7 @@ public abstract class LaunchedItem {
 
 		@Override
 		void readNBT(CompoundTag nbt, HolderLookup.Provider registries, HolderGetter<Block> holderGetter) {
-			length = nbt.getInt("Length");
+			length = nbt.getInt("Length").orElse(0);
 			int[] intArray = nbt.getIntArray("Casing");
 			casings = new CasingType[length];
 			for (int i = 0; i < casings.length; i++)
@@ -230,7 +230,7 @@ public abstract class LaunchedItem {
 		void readNBT(CompoundTag nbt, HolderLookup.Provider registries, HolderGetter<Block> holderGetter) {
 			super.readNBT(nbt, registries, holderGetter);
 			if (nbt.contains("Entity"))
-				deferredTag = nbt.getCompound("Entity");
+				deferredTag = nbt.getCompound("Entity").orElse(new CompoundTag());
 		}
 
 		@Override

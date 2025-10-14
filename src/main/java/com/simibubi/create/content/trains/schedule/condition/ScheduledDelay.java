@@ -20,7 +20,7 @@ public class ScheduledDelay extends TimedWaitCondition {
 
 	@Override
 	public boolean tickCompletion(Level level, Train train, CompoundTag context) {
-		int time = context.getInt("Time");
+		int time = context.getInt("Time").orElse(0);
 		if (time >= totalWaitTicks())
 			return true;
 

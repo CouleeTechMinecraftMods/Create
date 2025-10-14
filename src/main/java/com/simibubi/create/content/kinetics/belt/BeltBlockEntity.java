@@ -226,8 +226,8 @@ public class BeltBlockEntity extends KineticBlockEntity {
 			if (!isController())
 				controller = NBTHelper.readBlockPos(compound, "Controller");
 			trackerUpdateTag = compound;
-			index = compound.getInt("Index");
-			beltLength = compound.getInt("Length");
+			index = compound.getInt("Index").orElse(0);
+			beltLength = compound.getInt("Length").orElse(0);
 		}
 
 		if (isController())
@@ -236,7 +236,7 @@ public class BeltBlockEntity extends KineticBlockEntity {
 		CasingType casingBefore = casing;
 		boolean coverBefore = covered;
 		casing = NBTHelper.readEnum(compound, "Casing", CasingType.class);
-		covered = compound.getBoolean("Covered");
+		covered = compound.getBoolean("Covered").orElse(false);
 
 		if (!clientPacket)
 			return;

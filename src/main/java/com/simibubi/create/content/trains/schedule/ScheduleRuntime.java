@@ -174,7 +174,7 @@ public class ScheduleRuntime {
 
 			CompoundTag tag = conditionContext.get(i);
 			ScheduleWaitCondition condition = list.get(progress);
-			int prevVersion = tag.getInt("StatusVersion");
+			int prevVersion = tag.getInt("StatusVersion").orElse(0);
 
 			if (condition.tickCompletion(level, train, tag)) {
 				conditionContext.set(i, new CompoundTag());
@@ -182,7 +182,7 @@ public class ScheduleRuntime {
 				displayLinkUpdateRequested |= i == 0;
 			}
 
-			displayLinkUpdateRequested |= i == 0 && prevVersion != tag.getInt("StatusVersion");
+			displayLinkUpdateRequested |= i == 0 && prevVersion != tag.getInt("StatusVersion").orElse(0);
 		}
 
 		for (Carriage carriage : train.carriages)
@@ -397,9 +397,9 @@ public class ScheduleRuntime {
 
 	public void read(HolderLookup.Provider registries, CompoundTag tag) {
 		reset();
-		paused = tag.getBoolean("Paused");
-		completed = tag.getBoolean("Completed");
-		isAutoSchedule = tag.getBoolean("AutoSchedule");
+		paused = tag.getBoolean("Paused").orElse(false);
+		completed = tag.getBoolean("Completed").orElse(false);
+		isAutoSchedule = tag.getBoolean("AutoSchedule").orElse(false);
 		currentEntry = Math.max(0, tag.getInt("CurrentEntry"));
 		if (tag.contains("Schedule"))
 			schedule = Schedule.fromTag(registries, tag.getCompound("Schedule"));

@@ -91,7 +91,7 @@ public class MechanicalBearingBlockEntity extends GeneratingKineticBlockEntity
 		}
 
 		float angleBefore = angle;
-		running = compound.getBoolean("Running");
+		running = compound.getBoolean("Running").orElse(false);
 		angle = compound.getFloat("Angle");
 		sequencedAngleLimit = compound.contains("SequencedAngleLimit") ? compound.getDouble("SequencedAngleLimit") : -1;
 		lastException = AssemblyException.read(compound, registries);

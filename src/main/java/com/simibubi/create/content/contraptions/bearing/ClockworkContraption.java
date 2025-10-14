@@ -116,7 +116,7 @@ public class ClockworkContraption extends Contraption {
 	public void readNBT(Level world, CompoundTag tag, boolean spawnData) {
 		facing = Direction.from3DDataValue(tag.getInt("facing"));
 		handType = NBTHelper.readEnum(tag, "HandType", HandType.class);
-		offset = tag.getInt("offset");
+		offset = tag.getInt("offset").orElse(0);
 		super.readNBT(world, tag, spawnData);
 	}
 

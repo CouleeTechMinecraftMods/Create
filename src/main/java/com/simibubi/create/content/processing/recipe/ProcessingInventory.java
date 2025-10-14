@@ -68,7 +68,7 @@ public class ProcessingInventory extends ItemStackHandler {
 	public void deserializeNBT(@NotNull HolderLookup.Provider registries, CompoundTag nbt) {
 		remainingTime = nbt.getFloat("ProcessingTime");
 		recipeDuration = nbt.getFloat("RecipeTime");
-		appliedRecipe = nbt.getBoolean("AppliedRecipe");
+		appliedRecipe = nbt.getBoolean("AppliedRecipe").orElse(false);
 		super.deserializeNBT(registries, nbt);
 		if (isEmpty())
 			appliedRecipe = false;

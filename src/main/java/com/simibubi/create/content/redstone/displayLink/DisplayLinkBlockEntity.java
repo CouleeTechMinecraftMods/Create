@@ -165,14 +165,14 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity {
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		targetOffset = NbtUtils.readBlockPos(tag, "TargetOffset").orElse(BlockPos.ZERO);
-		targetLine = tag.getInt("TargetLine");
+		targetLine = tag.getInt("TargetLine").orElse(0);
 
 		if (clientPacket && tag.contains("TargetType"))
 			activeTarget = AllDisplayBehaviours.getTarget(ResourceLocation.parse(tag.getString("TargetType")));
 		if (!tag.contains("Source"))
 			return;
 
-		CompoundTag data = tag.getCompound("Source");
+		CompoundTag data = tag.getCompound("Source").orElse(new CompoundTag());
 		activeSource = AllDisplayBehaviours.getSource(ResourceLocation.parse(data.getString("Id")));
 		sourceConfig = new CompoundTag();
 		if (activeSource != null)

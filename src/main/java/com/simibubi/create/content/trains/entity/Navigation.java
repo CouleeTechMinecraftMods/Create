@@ -880,8 +880,8 @@ public class Navigation {
 
 		distanceToDestination = tag.getDouble("DistanceToDestination");
 		distanceStartedAt = tag.getDouble("DistanceStartedAt");
-		destinationBehindTrain = tag.getBoolean("BehindTrain");
-		announceArrival = tag.getBoolean("AnnounceArrival");
+		destinationBehindTrain = tag.getBoolean("BehindTrain").orElse(false);
+		announceArrival = tag.getBoolean("AnnounceArrival").orElse(false);
 		currentPath.clear();
 		NBTHelper.iterateCompoundList(tag.getList("Path").orElse(new net.minecraft.nbt.ListTag()),
 			c -> currentPath.add(Couple
@@ -896,7 +896,7 @@ public class Navigation {
 		if (waitingForSignal == null)
 			return;
 		distanceToSignal = tag.getDouble("DistanceToSignal");
-		ticksWaitingForSignal = tag.getInt("TicksWaitingForSignal");
+		ticksWaitingForSignal = tag.getInt("TicksWaitingForSignal").orElse(0);
 	}
 
 	private void removeBrokenPathEntries() {

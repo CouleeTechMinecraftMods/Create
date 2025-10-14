@@ -76,7 +76,7 @@ public class ArrivalSoundQueue {
 					continue;
 				BlockState state = info.state();
 				if (state.getBlock() instanceof WhistleBlock && info.nbt() != null) {
-					int pitch = info.nbt().getInt("Pitch");
+					int pitch = info.nbt().getInt("Pitch").orElse(0);
 					WhistleSize size = state.getValue(WhistleBlock.SIZE);
 					return Pair.of(size == WhistleSize.LARGE, (size == WhistleSize.SMALL ? 12 : 0) - pitch);
 				}
@@ -98,8 +98,8 @@ public class ArrivalSoundQueue {
 	}
 
 	public void deserialize(CompoundTag tagIn) {
-		CompoundTag tag = tagIn.getCompound("SoundQueue");
-		offset = tag.getInt("Offset");
+		CompoundTag tag = tagIn.getCompound("SoundQueue").orElse(new CompoundTag());
+		offset = tag.getInt("Offset").orElse(0);
 		NBTHelper.iterateCompoundList(tag.getList("Sources").orElse(new net.minecraft.nbt.ListTag()),
 			c -> add(c.getInt("Tick"), NBTHelper.readBlockPos(c, "Pos")));
 	}
@@ -139,7 +139,7 @@ public class ArrivalSoundQueue {
 		}
 
 		if (state.getBlock() instanceof WhistleBlock && info.nbt() != null) {
-			int pitch = info.nbt().getInt("Pitch");
+			int pitch = info.nbt().getInt("Pitch").orElse(0);
 			WhistleSize size = state.getValue(WhistleBlock.SIZE);
 			float f = (float) Math.pow(2, ((size == WhistleSize.SMALL ? 12 : 0) - pitch) / 12.0);
 			playSimple(entity,

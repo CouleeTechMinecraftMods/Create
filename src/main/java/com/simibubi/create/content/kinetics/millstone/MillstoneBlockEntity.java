@@ -187,7 +187,7 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
 
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-		timer = compound.getInt("Timer");
+		timer = compound.getInt("Timer").orElse(0);
 		inputInv.deserializeNBT(registries, compound.getCompound("InputInventory"));
 		outputInv.deserializeNBT(registries, compound.getCompound("OutputInventory"));
 		super.read(compound, registries, clientPacket);

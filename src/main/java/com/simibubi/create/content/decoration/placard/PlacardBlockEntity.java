@@ -66,7 +66,7 @@ public class PlacardBlockEntity extends SmartBlockEntity {
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		int prevTicks = poweredTicks;
-		poweredTicks = tag.getInt("PoweredTicks");
+		poweredTicks = tag.getInt("PoweredTicks").orElse(0);
 		heldItem = ItemStack.parseOptional(registries, tag.getCompound("Item"));
 		super.read(tag, registries, clientPacket);
 

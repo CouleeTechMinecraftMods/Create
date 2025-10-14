@@ -114,7 +114,7 @@ public class BlueprintEntity extends HangingEntity
 		if (p_70037_1_.contains("Facing", Tag.TAG_ANY_NUMERIC)) {
 			this.direction = Direction.from3DDataValue(p_70037_1_.getByte("Facing"));
 			this.verticalOrientation = Direction.from3DDataValue(p_70037_1_.getByte("Orientation"));
-			this.size = p_70037_1_.getInt("Size");
+			this.size = p_70037_1_.getInt("Size").orElse(0);
 		} else {
 			this.direction = Direction.SOUTH;
 			this.verticalOrientation = Direction.DOWN;
@@ -489,7 +489,7 @@ public class BlueprintEntity extends HangingEntity
 		CompoundTag persistentData = getPersistentData();
 		if (!persistentData.contains("Recipes"))
 			persistentData.put("Recipes", new CompoundTag());
-		return persistentData.getCompound("Recipes");
+		return persistentData.getCompound("Recipes").orElse(new CompoundTag());
 	}
 
 	private Map<Integer, BlueprintSection> sectionCache = new HashMap<>();
@@ -518,7 +518,7 @@ public class BlueprintEntity extends HangingEntity
 			ItemStackHandler newInv = new ItemStackHandler(11);
 			CompoundTag list = getOrCreateRecipeCompound();
 			CompoundTag invNBT = list.getCompound(index + "");
-			inferredIcon = list.getBoolean("InferredIcon");
+			inferredIcon = list.getBoolean("InferredIcon").orElse(false);
 			if (!invNBT.isEmpty())
 				newInv.deserializeNBT(registryAccess(), invNBT);
 			return newInv;

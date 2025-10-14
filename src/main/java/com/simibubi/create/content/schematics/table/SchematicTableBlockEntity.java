@@ -55,7 +55,7 @@ public class SchematicTableBlockEntity extends SmartBlockEntity implements MenuP
 			return;
 		if (compound.contains("Uploading")) {
 			isUploading = true;
-			uploadingSchematic = compound.getString("Schematic");
+			uploadingSchematic = compound.getString("Schematic").orElse("");
 			uploadingProgress = compound.getFloat("Progress");
 		} else {
 			isUploading = false;

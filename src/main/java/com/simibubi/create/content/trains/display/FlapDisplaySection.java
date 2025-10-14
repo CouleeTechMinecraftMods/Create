@@ -141,7 +141,7 @@ public class FlapDisplaySection {
 
 	public static FlapDisplaySection load(CompoundTag tag) {
 		float width = tag.getFloat("Width");
-		String cycle = tag.getString("Cycle");
+		String cycle = tag.getString("Cycle").orElse("");
 		boolean singleFlap = tag.contains("SingleFlap");
 		boolean hasGap = tag.contains("Gap");
 
@@ -159,7 +159,7 @@ public class FlapDisplaySection {
 	}
 
 	public void update(CompoundTag tag) {
-		String text = tag.getString("Text");
+		String text = tag.getString("Text").orElse("");
 		if (!text.isEmpty())
 			component = Component.Serializer.fromJson(text, RegistryAccess.EMPTY);
 		if (cyclingOptions == null)

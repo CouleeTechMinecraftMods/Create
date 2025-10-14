@@ -34,7 +34,7 @@ public class TestCommandMixin {
 		CompoundTag data = be.getPersistentData();
 		if (!data.contains("CreateTestFunction", Tag.TAG_STRING))
 			return GameTestRegistry.getTestFunction(testName);
-		String name = data.getString("CreateTestFunction");
+		String name = data.getString("CreateTestFunction").orElse("");
 		CreateTestFunction function = CreateTestFunction.NAMES_TO_FUNCTIONS.get(name);
 		if (function == null)
 			throw new IllegalStateException("Structure block has CreateTestFunction attached, but test [" + name + "] doesn't exist");

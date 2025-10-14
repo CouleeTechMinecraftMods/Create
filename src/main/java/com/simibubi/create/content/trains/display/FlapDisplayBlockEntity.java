@@ -228,9 +228,9 @@ public class FlapDisplayBlockEntity extends KineticBlockEntity {
 		int prevX = xSize;
 		int prevY = ySize;
 
-		isController = tag.getBoolean("Controller");
-		xSize = tag.getInt("XSize");
-		ySize = tag.getInt("YSize");
+		isController = tag.getBoolean("Controller").orElse(false);
+		xSize = tag.getInt("XSize").orElse(0);
+		ySize = tag.getInt("YSize").orElse(0);
 
 		manualLines = new boolean[ySize * 2];
 		for (int i = 0; i < ySize * 2; i++)

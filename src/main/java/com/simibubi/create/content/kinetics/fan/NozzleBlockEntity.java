@@ -58,7 +58,7 @@ public class NozzleBlockEntity extends SmartBlockEntity {
 		if (!clientPacket)
 			return;
 		range = compound.getFloat("Range");
-		pushing = compound.getBoolean("Pushing");
+		pushing = compound.getBoolean("Pushing").orElse(false);
 	}
 
 	@Override

@@ -136,7 +136,7 @@ public class SignalEdgeGroup {
 		group.color = NBTHelper.readEnum(tag, "Color", EdgeGroupColor.class);
 		NBTHelper.iterateCompoundList(tag.getList("Connected").orElse(new net.minecraft.nbt.ListTag()),
 			nbt -> group.intersecting.put(nbt.getUUID("Key"), nbt.getUUID("Value")));
-		group.fallbackGroup = tag.getBoolean("Fallback");
+		group.fallbackGroup = tag.getBoolean("Fallback").orElse(false);
 		return group;
 	}
 

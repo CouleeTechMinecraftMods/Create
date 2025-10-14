@@ -401,7 +401,7 @@ public class MinecartController implements INBTSerializable<CompoundTag> {
 			UUID mainCartID = NBTHelper.loadUUID(NBTHelper.getINBT(nbt, "Main"));
 			UUID connectedCartID = NBTHelper.loadUUID(NBTHelper.getINBT(nbt, "Connected"));
 			float length = nbt.getFloat("Length");
-			boolean contraption = nbt.getBoolean("Contraption");
+			boolean contraption = nbt.getBoolean("Contraption").orElse(false);
 			return new CouplingData(mainCartID, connectedCartID, length, contraption);
 		}
 

@@ -70,7 +70,7 @@ public class SchematicPrinter {
 			}
 		}
 
-		printingEntityIndex = compound.getInt("EntityProgress");
+		printingEntityIndex = compound.getInt("EntityProgress").orElse(0);
 		printStage = PrintStage.valueOf(compound.getString("PrintStage"));
 		compound.getList("DeferredBlocks", 10).stream()
 			.map(p -> NBTHelper.readBlockPos((CompoundTag) p, "Pos"))

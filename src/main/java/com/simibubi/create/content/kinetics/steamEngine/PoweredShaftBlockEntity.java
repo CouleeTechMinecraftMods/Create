@@ -93,8 +93,8 @@ public class PoweredShaftBlockEntity extends GeneratingKineticBlockEntity {
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-		movementDirection = compound.getInt("Direction");
-		initialTicks = compound.getInt("Warmup");
+		movementDirection = compound.getInt("Direction").orElse(0);
+		initialTicks = compound.getInt("Warmup").orElse(0);
 		enginePos = null;
 		engineEfficiency = 0;
 

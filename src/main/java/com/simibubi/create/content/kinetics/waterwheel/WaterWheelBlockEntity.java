@@ -188,7 +188,7 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-		flowScore = compound.getInt("FlowScore");
+		flowScore = compound.getInt("FlowScore").orElse(0);
 
 		BlockState prevMaterial = material;
 		if (!compound.contains("Material"))

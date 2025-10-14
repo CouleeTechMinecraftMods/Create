@@ -54,7 +54,7 @@ public class ContraptionHandlerClient {
 		if (!data.contains("LastOverrideLimbSwingUpdate"))
 			return;
 
-		int lastOverride = data.getInt("LastOverrideLimbSwingUpdate");
+		int lastOverride = data.getInt("LastOverrideLimbSwingUpdate").orElse(0);
 		data.putInt("LastOverrideLimbSwingUpdate", lastOverride + 1);
 		if (lastOverride > 5) {
 			data.remove("LastOverrideLimbSwingUpdate");

@@ -146,7 +146,7 @@ public class LinkBehaviour extends BlockEntityBehaviour implements IRedstoneLink
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
 		long positionInTag = blockEntity.getBlockPos()
 			.asLong();
-		long positionKey = nbt.getLong("LastKnownPosition");
+		long positionKey = nbt.getLong("LastKnownPosition").orElse(0L);
 		newPosition = positionInTag != positionKey;
 
 		super.read(nbt, registries, clientPacket);

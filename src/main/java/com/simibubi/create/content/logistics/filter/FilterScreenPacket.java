@@ -65,7 +65,7 @@ public record FilterScreenPacket(Option option, @Nullable CompoundTag data) impl
 
 		if (player.containerMenu instanceof PackageFilterMenu c) {
 			if (option == Option.UPDATE_ADDRESS)
-				c.address = tag.getString("Address");
+				c.address = tag.getString("Address").orElse("");
 		}
 	}
 

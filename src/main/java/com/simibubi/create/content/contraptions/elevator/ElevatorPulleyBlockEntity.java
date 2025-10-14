@@ -151,7 +151,7 @@ public class ElevatorPulleyBlockEntity extends PulleyBlockEntity {
 		if (!clientPacket)
 			return;
 
-		clientOffsetTarget = compound.getInt("ClientTarget");
+		clientOffsetTarget = compound.getInt("ClientTarget").orElse(0);
 		if (initialOffsetReceived)
 			return;
 

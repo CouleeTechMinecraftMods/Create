@@ -41,7 +41,7 @@ public record ToolboxDisposeAllPacket(BlockPos toolboxPos) implements Serverboun
 			return;
 
 		CompoundTag compound = player.getPersistentData()
-				.getCompound("CreateToolboxData");
+				.getCompound("CreateToolboxData").orElse(new CompoundTag());
 		MutableBoolean sendData = new MutableBoolean(false);
 
 		toolbox.inventory.inLimitedMode(inventory -> {

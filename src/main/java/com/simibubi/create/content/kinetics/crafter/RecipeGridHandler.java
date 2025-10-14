@@ -210,8 +210,8 @@ public class RecipeGridHandler {
 			ListTag gridNBT = nbt.getList("Grid").orElse(new net.minecraft.nbt.ListTag());
 			gridNBT.forEach(inbt -> {
 				CompoundTag entry = (CompoundTag) inbt;
-				int x = entry.getInt("x");
-				int y = entry.getInt("y");
+				int x = entry.getInt("x").orElse(0);
+				int y = entry.getInt("y").orElse(0);
 				ItemStack stack = ItemStack.parseOptional(registries, entry.getCompound("item"));
 				items.grid.put(Pair.of(x, y), stack);
 			});

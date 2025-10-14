@@ -153,7 +153,7 @@ public class StockTickerBlockEntity extends StockCheckingBlockEntity implements 
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
-		previouslyUsedAddress = tag.getString("PreviousAddress");
+		previouslyUsedAddress = tag.getString("PreviousAddress").orElse("");
 		receivedPayments.deserializeNBT(registries, tag.getCompound("ReceivedPayments"));
 		categories = NBTHelper.readItemList(tag.getList("Categories").orElse(new net.minecraft.nbt.ListTag()), registries);
 		categories.removeIf(stack -> !stack.isEmpty() && !(stack.getItem() instanceof FilterItem));
@@ -165,7 +165,7 @@ public class StockTickerBlockEntity extends StockCheckingBlockEntity implements 
 				.toList()));
 
 		if (clientPacket)
-			activeLinks = tag.getInt("ActiveLinks");
+			activeLinks = tag.getInt("ActiveLinks").orElse(0);
 	}
 
 	public void receiveStockPacket(List<BigItemStack> stacks, boolean endOfTransmission) {

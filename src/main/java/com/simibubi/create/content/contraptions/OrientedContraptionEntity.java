@@ -160,7 +160,7 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 
 		yaw = compound.getFloat("Yaw");
 		pitch = compound.getFloat("Pitch");
-		manuallyPlaced = compound.getBoolean("Placed");
+		manuallyPlaced = compound.getBoolean("Placed").orElse(false);
 
 		if (compound.contains("ForceYaw"))
 			startAtYaw(compound.getFloat("ForceYaw"));

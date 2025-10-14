@@ -211,13 +211,13 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
 		input.read(compound.getCompound("ConnectedInput"));
 		groupedItems = GroupedItems.read(compound.getCompound("GroupedItems"), registries);
 		phase = Phase.IDLE;
-		String name = compound.getString("Phase");
+		String name = compound.getString("Phase").orElse("");
 		for (Phase phase : Phase.values())
 			if (phase.name()
 				.equals(name))
 				this.phase = phase;
-		countDown = compound.getInt("CountDown");
-		covered = compound.getBoolean("Cover");
+		countDown = compound.getInt("CountDown").orElse(0);
+		covered = compound.getBoolean("Cover").orElse(false);
 		super.read(compound, registries, clientPacket);
 		if (!clientPacket)
 			return;

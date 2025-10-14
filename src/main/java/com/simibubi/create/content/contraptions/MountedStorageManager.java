@@ -255,7 +255,7 @@ public class MountedStorageManager {
 		try {
 			NBTHelper.iterateCompoundList(nbt.getList("items").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 				BlockPos pos = NBTHelper.readBlockPos(tag, "pos");
-				CompoundTag data = tag.getCompound("storage");
+				CompoundTag data = tag.getCompound("storage").orElse(new CompoundTag());
 				// TODO - Use CatnipCodecUtils
 				MountedItemStorage.CODEC.decode(NbtOps.INSTANCE, data)
 					.resultOrPartial(err -> Create.LOGGER.error("Failed to deserialize mounted item storage: {}", err))
@@ -265,7 +265,7 @@ public class MountedStorageManager {
 
 			NBTHelper.iterateCompoundList(nbt.getList("fluids").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 				BlockPos pos = NBTHelper.readBlockPos(tag, "pos");
-				CompoundTag data = tag.getCompound("storage");
+				CompoundTag data = tag.getCompound("storage").orElse(new CompoundTag());
 				// TODO - Use CatnipCodecUtils
 				MountedFluidStorage.CODEC.decode(NbtOps.INSTANCE, data)
 					.resultOrPartial(err -> Create.LOGGER.error("Failed to deserialize mounted fluid storage: {}", err))
@@ -278,7 +278,7 @@ public class MountedStorageManager {
 			if (nbt.contains("interactable_positions")) {
 				this.interactablePositions = new HashSet<>();
 				NBTHelper.iterateCompoundList(nbt.getList("interactable_positions").orElse(new net.minecraft.nbt.ListTag()), tag -> {
-					BlockPos pos = new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
+					BlockPos pos = new BlockPos(tag.getInt("X").orElse(0), tag.getInt("Y").orElse(0), tag.getInt("Z").orElse(0));
 					this.interactablePositions.add(pos);
 				});
 			}
@@ -438,7 +438,7 @@ public class MountedStorageManager {
 	private void readLegacy(HolderLookup.Provider registries, CompoundTag nbt) {
 		NBTHelper.iterateCompoundList(nbt.getList("Storage").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 			BlockPos pos = NBTHelper.readBlockPos(tag, "Pos");
-			CompoundTag data = tag.getCompound("Data");
+			CompoundTag data = tag.getCompound("Data").orElse(new CompoundTag());
 
 			if (data.contains("Toolbox")) {
 				this.addStorage(ToolboxMountedStorage.fromLegacy(registries, data), pos);
@@ -459,7 +459,7 @@ public class MountedStorageManager {
 
 		NBTHelper.iterateCompoundList(nbt.getList("FluidStorage").orElse(new net.minecraft.nbt.ListTag()), tag -> {
 			BlockPos pos = NBTHelper.readBlockPos(tag, "Pos");
-			CompoundTag data = tag.getCompound("Data");
+			CompoundTag data = tag.getCompound("Data").orElse(new CompoundTag());
 
 			if (data.contains("Bottomless")) {
 				this.addStorage(CreativeFluidTankMountedStorage.fromLegacy(registries, data), pos);

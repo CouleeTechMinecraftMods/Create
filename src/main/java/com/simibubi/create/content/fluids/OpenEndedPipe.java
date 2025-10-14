@@ -104,7 +104,7 @@ public class OpenEndedPipe extends FlowSource {
 		OpenEndedPipe oep = new OpenEndedPipe(new BlockFace(blockEntityPos, fromNBT.getFace()));
 
 		oep.fluidHandler.readFromNBT(registries, compound);
-		oep.wasPulling = compound.getBoolean("Pulling");
+		oep.wasPulling = compound.getBoolean("Pulling").orElse(false);
 		return oep;
 	}
 

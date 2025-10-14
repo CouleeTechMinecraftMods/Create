@@ -119,7 +119,7 @@ public class ToolboxHandlerClient {
 		toolboxes.sort(Comparator.comparing(ToolboxBlockEntity::getUniqueId));
 
 		CompoundTag compound = player.getPersistentData()
-			.getCompound("CreateToolboxData");
+			.getCompound("CreateToolboxData").orElse(new CompoundTag());
 
 		String slotKey = String.valueOf(player.getInventory().selected);
 		boolean equipped = compound.contains(slotKey);
@@ -171,7 +171,7 @@ public class ToolboxHandlerClient {
 			return;
 
 		CompoundTag compound = player.getPersistentData()
-			.getCompound("CreateToolboxData");
+			.getCompound("CreateToolboxData").orElse(new CompoundTag());
 
 		if (compound.isEmpty())
 			return;

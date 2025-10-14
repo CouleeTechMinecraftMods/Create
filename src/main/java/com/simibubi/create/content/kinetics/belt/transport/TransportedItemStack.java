@@ -104,15 +104,15 @@ public class TransportedItemStack implements Comparable<TransportedItemStack> {
 		stack.prevBeltPosition = nbt.getFloat("PrevPos");
 		stack.sideOffset = nbt.getFloat("Offset");
 		stack.prevSideOffset = nbt.getFloat("PrevOffset");
-		stack.insertedAt = nbt.getInt("InSegment");
-		stack.angle = nbt.getInt("Angle");
+		stack.insertedAt = nbt.getInt("InSegment").orElse(0);
+		stack.angle = nbt.getInt("Angle").orElse(0);
 		stack.insertedFrom = Direction.from3DDataValue(nbt.getInt("InDirection"));
-		stack.locked = nbt.getBoolean("Locked");
-		stack.lockedExternally = nbt.getBoolean("LockedExternally");
+		stack.locked = nbt.getBoolean("Locked").orElse(false);
+		stack.lockedExternally = nbt.getBoolean("LockedExternally").orElse(false);
 
 		if (nbt.contains("FanProcessingType")) {
 			stack.processedBy = AllFanProcessingTypes.parseLegacy(nbt.getString("FanProcessingType"));
-			stack.processingTime = nbt.getInt("FanProcessingTime");
+			stack.processingTime = nbt.getInt("FanProcessingTime").orElse(0);
 		}
 
 		return stack;

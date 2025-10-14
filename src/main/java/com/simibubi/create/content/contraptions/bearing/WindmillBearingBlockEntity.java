@@ -94,7 +94,7 @@ public class WindmillBearingBlockEntity extends MechanicalBearingBlockEntity {
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		if (!wasMoved)
 			lastGeneratedSpeed = compound.getFloat("LastGenerated");
-		queuedReassembly = compound.getBoolean("QueueAssembly");
+		queuedReassembly = compound.getBoolean("QueueAssembly").orElse(false);
 		super.read(compound, registries, clientPacket);
 	}
 

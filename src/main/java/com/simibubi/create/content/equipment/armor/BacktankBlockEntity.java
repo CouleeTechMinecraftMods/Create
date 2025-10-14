@@ -134,9 +134,9 @@ public class BacktankBlockEntity extends KineticBlockEntity implements Nameable 
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
 		int prev = airLevel;
-		airLevel = compound.getInt("Air");
-		airLevelTimer = compound.getInt("Timer");
-		capacityEnchantLevel = compound.getInt("CapacityEnchantment");
+		airLevel = compound.getInt("Air").orElse(0);
+		airLevelTimer = compound.getInt("Timer").orElse(0);
+		capacityEnchantLevel = compound.getInt("CapacityEnchantment").orElse(0);
 
 		if (compound.contains("CustomName", 8))
 			this.customName = Component.Serializer.fromJson(compound.getString("CustomName"), registries);

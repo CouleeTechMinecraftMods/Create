@@ -32,8 +32,8 @@ public class AssemblyException extends Exception {
 		if (!compound.contains("LastException"))
 			return null;
 
-		CompoundTag nbt = compound.getCompound("LastException");
-		String string = nbt.getString("Component");
+		CompoundTag nbt = compound.getCompound("LastException").orElse(new CompoundTag());
+		String string = nbt.getString("Component").orElse("");
 		AssemblyException exception = new AssemblyException(Component.Serializer.fromJson(string, registries));
 		if (nbt.contains("Position"))
 			exception.position = BlockPos.of(nbt.getLong("Position"));

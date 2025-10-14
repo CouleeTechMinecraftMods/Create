@@ -57,7 +57,7 @@ public abstract class DisplayTarget {
 			return;
 
 		CompoundTag tag = target.getPersistentData();
-		CompoundTag compound = tag.getCompound("DisplayLink");
+		CompoundTag compound = tag.getCompound("DisplayLink").orElse(new CompoundTag());
 		compound.putLong("Line" + line, context.blockEntity()
 			.getBlockPos()
 			.asLong());
@@ -66,7 +66,7 @@ public abstract class DisplayTarget {
 
 	public boolean isReserved(int line, BlockEntity target, DisplayLinkContext context) {
 		CompoundTag tag = target.getPersistentData();
-		CompoundTag compound = tag.getCompound("DisplayLink");
+		CompoundTag compound = tag.getCompound("DisplayLink").orElse(new CompoundTag());
 
 		if (!compound.contains("Line" + line))
 			return false;

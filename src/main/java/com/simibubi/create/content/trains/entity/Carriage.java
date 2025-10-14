@@ -522,7 +522,7 @@ public class Carriage {
 
 		Carriage carriage = new Carriage(bogey1, bogey2, tag.getInt("Spacing"));
 
-		carriage.stalled = tag.getBoolean("Stalled");
+		carriage.stalled = tag.getBoolean("Stalled").orElse(false);
 		carriage.presentConductors = Couple.create(tag.getBoolean("FrontConductor"), tag.getBoolean("BackConductor"));
 		carriage.serialisedEntity = tag.getCompound("Entity")
 			.copy();
@@ -531,7 +531,7 @@ public class Carriage {
 			c -> carriage.getDimensional(dimensions.decode(c.getInt("Dim")))
 				.read(c, registries));
 
-		CompoundTag passengersTag = tag.getCompound("Passengers");
+		CompoundTag passengersTag = tag.getCompound("Passengers").orElse(new CompoundTag());
 		passengersTag.getAllKeys()
 			.forEach(key -> carriage.serialisedPassengers.put(Integer.valueOf(key.substring(4)),
 				passengersTag.getCompound(key)));
@@ -662,7 +662,7 @@ public class Carriage {
 
 		public void read(CompoundTag tag, HolderLookup.Provider registries) {
 			cutoff = tag.getFloat("Cutoff");
-			discardTicks = tag.getInt("DiscardTicks");
+			discardTicks = tag.getInt("DiscardTicks").orElse(0);
 			storage.read(tag, registries, false, null);
 			if (tag.contains("Pivot"))
 				pivot = TrackNodeLocation.read(tag.getCompound("Pivot"), null);

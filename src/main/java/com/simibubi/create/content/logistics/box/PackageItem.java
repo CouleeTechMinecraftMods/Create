@@ -231,7 +231,7 @@ public class PackageItem extends Item {
 
 		/*
 		 * Debug Fragmentation Data if (compoundnbt.contains("Fragment")) { CompoundTag
-		 * fragTag = compoundnbt.getCompound("Fragment");
+		 * fragTag = compoundnbt.getCompound("Fragment").orElse(new CompoundTag());
 		 * pTooltipComponent.add(Component.literal("Order Information (Temporary)")
 		 * .withStyle(ChatFormatting.GREEN)); pTooltipComponent.add(Components
 		 * .literal(" Link " + fragTag.getInt("LinkIndex") +

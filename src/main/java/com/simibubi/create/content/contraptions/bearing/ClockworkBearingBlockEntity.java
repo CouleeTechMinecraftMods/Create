@@ -326,7 +326,7 @@ public class ClockworkBearingBlockEntity extends KineticBlockEntity
 		float hourAngleBefore = hourAngle;
 		float minuteAngleBefore = minuteAngle;
 
-		running = compound.getBoolean("Running");
+		running = compound.getBoolean("Running").orElse(false);
 		hourAngle = compound.getFloat("HourAngle");
 		minuteAngle = compound.getFloat("MinuteAngle");
 		lastException = AssemblyException.read(compound, registries);

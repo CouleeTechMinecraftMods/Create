@@ -85,7 +85,7 @@ public class TrackObserver extends SingleBlockEntityEdgePoint {
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
 		super.read(nbt, registries, migration, dimensions);
-		activated = nbt.getInt("Activated");
+		activated = nbt.getInt("Activated").orElse(0);
 		filter = FilterItemStack.of(registries, nbt.getCompound("Filter"));
 		if (nbt.contains("TrainId"))
 			currentTrain = nbt.getUUID("TrainId");

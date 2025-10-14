@@ -88,11 +88,11 @@ public class RedstoneRequesterBlockEntity extends StockCheckingBlockEntity imple
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
-		redstonePowered = tag.getBoolean("Powered");
-		lastRequestSucceeded = tag.getBoolean("Success");
-		allowPartialRequests = tag.getBoolean("AllowPartial");
+		redstonePowered = tag.getBoolean("Powered").orElse(false);
+		lastRequestSucceeded = tag.getBoolean("Success").orElse(false);
+		allowPartialRequests = tag.getBoolean("AllowPartial").orElse(false);
 		encodedRequest = CatnipCodecUtils.decode(PackageOrder.CODEC, tag.getCompound("EncodedRequest")).orElse(PackageOrder.empty());
-		encodedTargetAdress = tag.getString("EncodedAddress");
+		encodedTargetAdress = tag.getString("EncodedAddress").orElse("");
 	}
 
 	@Override

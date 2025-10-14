@@ -15,7 +15,7 @@ public abstract class LazyTickedScheduleCondition extends ScheduleWaitCondition 
 	
 	@Override
 	public boolean tickCompletion(Level level, Train train, CompoundTag context) {
-		int time = context.getInt("Time");
+		int time = context.getInt("Time").orElse(0);
 		if (time % tickRate == 0) {
 			if (lazyTickCompletion(level, train, context))
 				return true;

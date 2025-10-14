@@ -16,7 +16,7 @@ public class CreateNBTProcessors {
 		NBTProcessors.addProcessor(BlockEntityType.LECTERN, data -> {
 			if (!data.contains("Book", Tag.TAG_COMPOUND))
 				return data;
-			CompoundTag book = data.getCompound("Book");
+			CompoundTag book = data.getCompound("Book").orElse(new CompoundTag());
 
 			// Writable books can't have click events, so they're safe to keep
 			ResourceLocation writableBookResource = BuiltInRegistries.ITEM.getKey(Items.WRITABLE_BOOK);
@@ -25,7 +25,7 @@ public class CreateNBTProcessors {
 
 			if (!book.contains("tag", Tag.TAG_COMPOUND))
 				return data;
-			CompoundTag tag = book.getCompound("tag");
+			CompoundTag tag = book.getCompound("tag").orElse(new CompoundTag());
 
 			if (!tag.contains("pages", Tag.TAG_LIST))
 				return data;
@@ -46,11 +46,11 @@ public class CreateNBTProcessors {
 	public static CompoundTag clipboardProcessor(CompoundTag data) {
 		if (!data.contains("Item", Tag.TAG_COMPOUND))
 			return data;
-		CompoundTag item = data.getCompound("Item");
+		CompoundTag item = data.getCompound("Item").orElse(new CompoundTag());
 
 		if (!item.contains("components", Tag.TAG_COMPOUND))
 			return data;
-		CompoundTag itemComponents = item.getCompound("components");
+		CompoundTag itemComponents = item.getCompound("components").orElse(new CompoundTag());
 
 		if (!itemComponent.contains("create:clipboard_pages", Tag.TAG_LIST))
 			return data;

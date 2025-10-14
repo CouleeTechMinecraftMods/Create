@@ -357,7 +357,7 @@ public class FunnelBlockEntity extends SmartBlockEntity implements IHaveHovering
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-		extractionCooldown = compound.getInt("TransferCooldown");
+		extractionCooldown = compound.getInt("TransferCooldown").orElse(0);
 
 		if (clientPacket)
 			CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> VisualizationHelper.queueUpdate(this));

@@ -476,7 +476,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 	protected void readAdditional(CompoundTag compound, boolean spawnPacket) {
 		super.readAdditional(compound, spawnPacket);
 		trainId = compound.getUUID("TrainId");
-		carriageIndex = compound.getInt("CarriageIndex");
+		carriageIndex = compound.getInt("CarriageIndex").orElse(0);
 		if (spawnPacket) {
 			xOld = getX();
 			yOld = getY();

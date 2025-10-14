@@ -374,8 +374,8 @@ public class DeployerBlockEntity extends KineticBlockEntity {
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		state = NBTHelper.readEnum(compound, "State", State.class);
 		mode = NBTHelper.readEnum(compound, "Mode", Mode.class);
-		timer = compound.getInt("Timer");
-		redstoneLocked = compound.getBoolean("Powered");
+		timer = compound.getInt("Timer").orElse(0);
+		redstoneLocked = compound.getBoolean("Powered").orElse(false);
 		if (compound.contains("Owner"))
 			owner = compound.getUUID("Owner");
 
@@ -388,7 +388,7 @@ public class DeployerBlockEntity extends KineticBlockEntity {
 
 		if (!clientPacket)
 			return;
-		fistBump = compound.getBoolean("Fistbump");
+		fistBump = compound.getBoolean("Fistbump").orElse(false);
 		reach = compound.getFloat("Reach");
 		if (compound.contains("Particle")) {
 			ItemStack particleStack = ItemStack.parseOptional(registries, compound.getCompound("Particle"));

@@ -54,7 +54,7 @@ public abstract class ScheduleInstruction extends ScheduleDataEntry {
 		ScheduleInstruction scheduleDestination = supplier.get();
 		// Left around for migration purposes. Data added in writeAdditional has moved into the "Data" tag
 		scheduleDestination.readAdditional(registries, tag);
-		CompoundTag data = tag.getCompound("Data");
+		CompoundTag data = tag.getCompound("Data").orElse(new CompoundTag());
 		scheduleDestination.readAdditional(registries, data);
 		scheduleDestination.data = data;
 		return scheduleDestination;

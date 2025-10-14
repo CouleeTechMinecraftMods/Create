@@ -183,7 +183,7 @@ public class DeployerMovementBehaviour implements MovementBehaviour {
 
 		Pair<BlockPos, Float> blockBreakingProgress = player.blockBreakingProgress;
 		if (blockBreakingProgress != null) {
-			int timer = context.data.getInt("Timer");
+			int timer = context.data.getInt("Timer").orElse(0);
 			if (timer < 20) {
 				timer++;
 				context.data.putInt("Timer", timer);

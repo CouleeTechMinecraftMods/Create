@@ -42,7 +42,7 @@ public class FlapDisplayLayout {
 
 	public void read(CompoundTag tag) {
 		String prevKey = layoutKey;
-		layoutKey = tag.getString("Key");
+		layoutKey = tag.getString("Key").orElse("");
 		ListTag sectionsTag = tag.getList("Sections").orElse(new net.minecraft.nbt.ListTag());
 
 		if (!prevKey.equals(layoutKey)) {
