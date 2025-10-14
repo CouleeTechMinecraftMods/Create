@@ -120,6 +120,7 @@ configurations {
 }
 
 repositories {
+    mavenLocal() // For locally built Flywheel and Registrate
     maven { url = "https://maven.createmod.net" } // Ponder, Flywheel
     maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate
     maven { url = "https://maven.blamejared.com" } // JEI, Vazkii's Mods
@@ -153,21 +154,23 @@ dependencies {
     })
     runtimeOnly("dev.engine-room.vanillin:vanillin-neoforge-$minecraft_version:$vanillin_version")
 
-    if (ponderInWorkspace) {
-        jarJar(implementation(project(":ponder:Common")))
-        jarJar(implementation(project(":ponder:NeoForge")))
-    } else {
-        jarJar(implementation("net.createmod.ponder:Ponder-NeoForge-$minecraft_version:$ponder_version"))
-    }
+    // TODO: Ponder not yet available for 1.21.5, temporarily disabled
+    // if (ponderInWorkspace) {
+    //     jarJar(implementation(project(":ponder:Common")))
+    //     jarJar(implementation(project(":ponder:NeoForge")))
+    // } else {
+    //     jarJar(implementation("net.createmod.ponder:Ponder-NeoForge-$minecraft_version:$ponder_version"))
+    // }
 
+    // TODO: Optional dependencies not yet available for 1.21.5
     //compileOnly("mezz.jei:jei-minecraft_version-common-api:$jei_version")
     //compileOnly("mezz.jei:jei-minecraft_version-neoforge-api:$jei_version")
-    implementation("mezz.jei:jei-$minecraft_version-neoforge:$jei_version")
+    // implementation("mezz.jei:jei-$minecraft_version-neoforge:$jei_version")
 
-    compileOnly("top.theillusivec4.curios:curios-neoforge:$curios_version+$minecraft_version:api")
-    runtimeOnly("top.theillusivec4.curios:curios-neoforge:$curios_version+$minecraft_version")
+    // compileOnly("top.theillusivec4.curios:curios-neoforge:$curios_version+$minecraft_version:api")
+    // runtimeOnly("top.theillusivec4.curios:curios-neoforge:$curios_version+$minecraft_version")
 
-    compileOnly("maven.modrinth:sodium:mc$minecraft_version-$sodium_version-neoforge")
+    // compileOnly("maven.modrinth:sodium:mc$minecraft_version-$sodium_version-neoforge")
 
     if (cc_tweaked_enable.toBoolean()) {
         compileOnly("cc.tweaked:cc-tweaked-$minecraft_version-core-api:$cc_tweaked_version")
@@ -245,7 +248,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
         "mod_license"           : mod_license,
         "neo_version"           : neo_version,
         "minecraft_version"     : minecraft_version,
-        "ponder_version"        : ponder_version,
+        // "ponder_version"        : ponder_version, // Ponder disabled for 1.21.5
         "flywheel_version_range": flywheel_version_range,
     ]
     inputs.properties(replaceProperties)
