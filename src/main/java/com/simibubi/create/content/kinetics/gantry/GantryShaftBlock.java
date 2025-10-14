@@ -92,7 +92,6 @@ public class GantryShaftBlock extends DirectionalKineticBlock implements IBE<Gan
 		return RenderShape.ENTITYBLOCK_ANIMATED;
 	}
 
-	@Override
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor world,
 		BlockPos pos, BlockPos neighbourPos) {
 		Direction facing = state.getValue(FACING);
@@ -186,7 +185,6 @@ public class GantryShaftBlock extends DirectionalKineticBlock implements IBE<Gan
 		}
 	}
 
-	@Override
 	public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos,
 		boolean p_220069_6_) {
 		if (state.getBlock() != this)

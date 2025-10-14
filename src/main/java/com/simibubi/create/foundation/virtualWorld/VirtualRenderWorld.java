@@ -284,12 +284,10 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return chunkSource;
 	}
 
-	@Override
 	public int getMinBuildHeight() {
 		return minBuildHeight;
 	}
 
-	@Override
 	public int getHeight() {
 		return height;
 	}
@@ -334,7 +332,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return level.getScoreboard();
 	}
 
-	@Override
 	public RecipeManager getRecipeManager() {
 		return level.getRecipeManager();
 	}
@@ -406,7 +403,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 	public void sendBlockUpdated(BlockPos pos, BlockState oldState, BlockState newState, int flags) {
 	}
 
-	@Override
 	public void playSeededSound(Player player, double x, double y, double z, Holder<SoundEvent> soundEvent,
 			SoundSource soundSource, float volume, float pitch, long seed) {
 	}
@@ -437,7 +433,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return null;
 	}
 
-	@Override
 	public void setMapData(MapId mapId, MapItemSavedData mapItemSavedData) {}
 
 	@NotNull
@@ -445,7 +440,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 		return new MapId(0);
 	}
 
-	@Override
 	public void levelEvent(@Nullable Player player, int type, BlockPos pos, int data) {
 	}
 
@@ -469,22 +463,18 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 
 	// Intentionally copied from LevelHeightAccessor. Lithium overrides these methods so we need to, too.
 
-	@Override
 	public int getMaxBuildHeight() {
 		return this.getMinBuildHeight() + this.getHeight();
 	}
 
-	@Override
 	public int getSectionsCount() {
 		return this.getMaxSection() - this.getMinSection();
 	}
 
-	@Override
 	public int getMinSection() {
 		return SectionPos.blockToSectionCoord(this.getMinBuildHeight());
 	}
 
-	@Override
 	public int getMaxSection() {
 		return SectionPos.blockToSectionCoord(this.getMaxBuildHeight() - 1) + 1;
 	}

@@ -706,7 +706,6 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 
 	protected abstract StructureTransform makeStructureTransform();
 
-	@Override
 	public void kill() {
 		ejectPassengers();
 		super.kill();

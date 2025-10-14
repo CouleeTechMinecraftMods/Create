@@ -66,7 +66,6 @@ public class VirtualChunk extends ChunkAccess {
 //		});
 	}
 
-	@Override
 	@Nullable
 	public BlockState setBlockState(BlockPos pos, BlockState state, boolean isMoving) {
 		return null;
@@ -142,15 +141,12 @@ public class VirtualChunk extends ChunkAccess {
 		return Collections.emptyMap();
 	}
 
-	@Override
 	public void setAllReferences(Map<Structure, LongSet> structureReferencesMap) {
 	}
 
-	@Override
 	public void setUnsaved(boolean unsaved) {
 	}
 
-	@Override
 	public boolean isUnsaved() {
 		return false;
 	}
@@ -202,7 +198,6 @@ public class VirtualChunk extends ChunkAccess {
 		return BlackholeTickAccess.emptyContainer();
 	}
 
-	@Override
 	public TicksToSave getTicksForSerialization() {
 		throw new UnsupportedOperationException();
 	}

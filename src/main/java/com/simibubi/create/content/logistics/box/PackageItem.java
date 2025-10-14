@@ -220,7 +220,6 @@ public class PackageItem extends Item {
 		return newInv;
 	}
 
-	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext tooltipContext, List<Component> tooltipComponents,
 								TooltipFlag tooltipFlag) {
 		super.appendHoverText(stack, tooltipContext, tooltipComponents, tooltipFlag);
@@ -367,7 +366,6 @@ public class PackageItem extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
-	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
 		if (player.isShiftKeyDown())
 			return open(world, player, hand);
@@ -376,7 +374,6 @@ public class PackageItem extends Item {
 		return InteractionResultHolder.success(itemstack);
 	}
 
-	@Override
 	public void releaseUsing(ItemStack stack, Level world, LivingEntity entity, int ticks) {
 		if (!(entity instanceof Player player))
 			return;
