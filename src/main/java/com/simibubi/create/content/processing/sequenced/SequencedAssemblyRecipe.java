@@ -177,7 +177,7 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeWrapper> {
 		if (!input.has(AllDataComponents.SEQUENCED_ASSEMBLY))
 			return 0;
 		//noinspection DataFlowIssue
-		return input.get(AllDataComponents.SEQUENCED_ASSEMBLY).step();
+		return input.get(AllDataComponents.SEQUENCED_ASSEMBLY).getUnitVec3i();
 	}
 
 	@Override

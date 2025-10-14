@@ -9,10 +9,10 @@ import net.minecraft.world.item.Item;
 
 public class ModelLocationUtils {
     public static ResourceLocation getModelLocation(Item item) {
-        return new ResourceLocation("stub");
+        return ResourceLocation.fromNamespaceAndPath("minecraft", "stub");
     }
 
     public static ResourceLocation getModelLocation(Item item, String suffix) {
-        return new ResourceLocation("stub");
+        return ResourceLocation.fromNamespaceAndPath("minecraft", "stub");
     }
 }

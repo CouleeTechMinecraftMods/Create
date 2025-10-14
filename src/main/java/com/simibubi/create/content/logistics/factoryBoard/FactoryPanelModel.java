@@ -86,7 +86,7 @@ public class FactoryPanelModel extends BakedModelWrapperWithData {
 			int[] transformedVertices = Arrays.copyOf(vertices, vertices.length);
 
 			Vec3 quadNormal = Vec3.atLowerCornerOf(bakedQuad.getDirection()
-				.getNormal());
+				.getUnitVec3i());
 			quadNormal = VecHelper.rotate(quadNormal, 180, Axis.Y);
 			quadNormal = VecHelper.rotate(quadNormal, xRot + 90, Axis.X);
 			quadNormal = VecHelper.rotate(quadNormal, yRot, Axis.Y);

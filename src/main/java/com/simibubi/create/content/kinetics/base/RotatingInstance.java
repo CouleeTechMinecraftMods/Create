@@ -104,7 +104,7 @@ public class RotatingInstance extends ColoredLitOverlayInstance {
 
 	public RotatingInstance setRotationAxis(Direction.Axis axis) {
 		Direction orientation = Direction.get(Direction.AxisDirection.POSITIVE, axis);
-		return setRotationAxis(orientation.step());
+		return setRotationAxis(orientation.getUnitVec3i());
 	}
 
 	public RotatingInstance setRotationAxis(Vector3f axis) {

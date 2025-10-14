@@ -69,7 +69,7 @@ public class DeployerBlock extends DirectionalAxisKineticBlock implements IBE<De
 	@Override
 	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
 		Vec3 normal = Vec3.atLowerCornerOf(state.getValue(FACING)
-			.getNormal());
+			.getUnitVec3i());
 		Vec3 location = context.getClickLocation()
 			.subtract(Vec3.atCenterOf(context.getClickedPos())
 				.subtract(normal.scale(.5)))
@@ -112,7 +112,7 @@ public class DeployerBlock extends DirectionalAxisKineticBlock implements IBE<De
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		Vec3 normal = Vec3.atLowerCornerOf(state.getValue(FACING)
-			.getNormal());
+			.getUnitVec3i());
 		Vec3 location = hitResult.getLocation()
 			.subtract(Vec3.atCenterOf(pos)
 				.subtract(normal.scale(.5)))

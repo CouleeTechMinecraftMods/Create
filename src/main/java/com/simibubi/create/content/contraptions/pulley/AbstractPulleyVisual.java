@@ -47,7 +47,7 @@ public abstract class AbstractPulleyVisual<T extends KineticBlockEntity> extends
 		super(dispatcher, blockEntity, partialTick);
 
 		rotatingAbout = Direction.get(Direction.AxisDirection.POSITIVE, rotationAxis());
-		rotationAxis = Axis.of(rotatingAbout.step());
+		rotationAxis = Axis.of(rotatingAbout.getUnitVec3i());
 
 		float blockStateAngle = AngleHelper.horizontalAngle(rotatingAbout);
 		Quaternionfc rotation = new Quaternionf().rotationY(Mth.DEG_TO_RAD * blockStateAngle);

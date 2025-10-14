@@ -62,7 +62,7 @@ public class StabilizedBearingMovementBehaviour implements MovementBehaviour {
 		float angle = getCounterRotationAngle(context, facing, renderPartialTicks) * facing.getAxisDirection()
 			.getStep();
 
-		Quaternionf rotation = Axis.of(facing.step())
+		Quaternionf rotation = Axis.of(facing.getUnitVec3i())
 			.rotationDegrees(angle);
 
 		rotation.mul(orientation);

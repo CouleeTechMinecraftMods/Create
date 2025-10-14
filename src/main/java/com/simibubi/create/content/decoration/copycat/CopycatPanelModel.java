@@ -60,7 +60,7 @@ public class CopycatPanelModel extends CopycatModel {
 
 		List<BakedQuad> quads = new ArrayList<>();
 
-		Vec3 normal = Vec3.atLowerCornerOf(facing.getNormal());
+		Vec3 normal = Vec3.atLowerCornerOf(facing.getUnitVec3i());
 		Vec3 normalScaled14 = normal.scale(14 / 16f);
 
 		// 2 Pieces

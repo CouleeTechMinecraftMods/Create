@@ -35,7 +35,7 @@ public class StabilizedBearingVisual extends ActorVisual {
 		BlockState blockState = movementContext.state;
 
 		facing = blockState.getValue(BlockStateProperties.FACING);
-		rotationAxis = Axis.of(Direction.get(Direction.AxisDirection.POSITIVE, facing.getAxis()).step());
+		rotationAxis = Axis.of(Direction.get(Direction.AxisDirection.POSITIVE, facing.getAxis()).getUnitVec3i());
 
 		blockOrientation = BearingVisual.getBlockStateOrientation(facing);
 

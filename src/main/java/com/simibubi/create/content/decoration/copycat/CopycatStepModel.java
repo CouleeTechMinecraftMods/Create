@@ -46,7 +46,7 @@ public class CopycatStepModel extends CopycatModel {
 
 		List<BakedQuad> quads = new ArrayList<>();
 
-		Vec3 normal = Vec3.atLowerCornerOf(facing.getNormal());
+		Vec3 normal = Vec3.atLowerCornerOf(facing.getUnitVec3i());
 		Vec3 normalScaled2 = normal.scale(.5);
 		Vec3 normalScaledN3 = normal.scale(-.75);
 		AABB bb = CUBE_AABB.contract(-normal.x * .75, .75, -normal.z * .75);

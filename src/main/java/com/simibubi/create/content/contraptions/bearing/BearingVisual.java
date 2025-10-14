@@ -31,7 +31,7 @@ public class BearingVisual<B extends KineticBlockEntity & IBearingBlockEntity> e
 		super(context, blockEntity, partialTick, Direction.SOUTH, blockEntity.getBlockState().getValue(BlockStateProperties.FACING).getOpposite(), Models.partial(AllPartialModels.SHAFT_HALF));
 
 		Direction facing = blockState.getValue(BlockStateProperties.FACING);
-		rotationAxis = Axis.of(Direction.get(Direction.AxisDirection.POSITIVE, rotationAxis()).step());
+		rotationAxis = Axis.of(Direction.get(Direction.AxisDirection.POSITIVE, rotationAxis()).getUnitVec3i());
 
 		blockOrientation = getBlockStateOrientation(facing);
 
