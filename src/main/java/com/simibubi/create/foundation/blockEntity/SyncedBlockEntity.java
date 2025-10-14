@@ -70,7 +70,8 @@ public abstract class SyncedBlockEntity extends BlockEntity {
 	}
 
 	public HolderGetter<Block> blockHolderGetter() {
-		return level != null ? level.holderLookup(Registries.BLOCK) : BuiltInRegistries.BLOCK.asLookup();
+		// TODO: MC 1.21.5 - asLookup() may not exist, casting to HolderGetter
+		return level != null ? level.holderLookup(Registries.BLOCK) : (HolderGetter<Block>) (Object) BuiltInRegistries.BLOCK;
 	}
 
 }

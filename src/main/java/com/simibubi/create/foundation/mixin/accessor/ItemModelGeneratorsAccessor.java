@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.ItemModelGenerators.TrimModelData;
+import net.minecraft.data.models.TrimModelData;
 
 @Mixin(ItemModelGenerators.class)
 public interface ItemModelGeneratorsAccessor {

@@ -785,11 +785,11 @@ public abstract class Contraption {
 
 		seatMapping.clear();
 		NBTHelper.iterateCompoundList(nbt.getList("Passengers").orElse(new net.minecraft.nbt.ListTag()),
-			c -> seatMapping.put(c.getUUID("Id").orElse(null), c.getInt("Seat").orElse(0)));
+			c -> seatMapping.put(c.contains("Id") ? c.getUUID("Id").orElse(null) : null, c.getInt("Seat").orElse(0)));
 
 		stabilizedSubContraptions.clear();
 		NBTHelper.iterateCompoundList(nbt.getList("SubContraptions").orElse(new net.minecraft.nbt.ListTag()),
-			c -> stabilizedSubContraptions.put(c.getUUID("Id").orElse(null), BlockFace.fromNBT(c.getCompound("Location").orElse(new CompoundTag()))));
+			c -> stabilizedSubContraptions.put(c.contains("Id") ? c.getUUID("Id").orElse(null) : null, BlockFace.fromNBT(c.getCompound("Location").orElse(new CompoundTag()))));
 
 		interactors.clear();
 		NBTHelper.iterateCompoundList(nbt.getList("Interactors").orElse(new net.minecraft.nbt.ListTag()), c -> {
@@ -873,7 +873,7 @@ public abstract class Contraption {
 		}));
 		nbt.put("Passengers", NBTHelper.writeCompoundList(getSeatMapping().entrySet(), e -> {
 			CompoundTag tag = new CompoundTag();
-			tag.putUUID(e.getKey());
+			tag.putUUID("Id", e.getKey());
 			tag.putInt("Seat", e.getValue());
 			return tag;
 		}));
@@ -1054,13 +1054,13 @@ public abstract class Contraption {
 															 HashMapPalette<BlockState> palette) {
 		return new StructureBlockInfo(BlockPos.of(blockListEntry.getLong("Pos").orElse(0L)),
 			Objects.requireNonNull(palette.valueFor(blockListEntry.getInt("State").orElse(0))),
-			blockListEntry.contains("Data") ? blockListEntry.getCompound("Data") : null);
+			blockListEntry.contains("Data") ? blockListEntry.getCompound("Data").orElse(null) : null);
 	}
 
 	private static StructureBlockInfo legacyReadStructureBlockInfo(CompoundTag blockListEntry, HolderGetter<Block> holderGetter) {
 		return new StructureBlockInfo(NBTHelper.readBlockPos(blockListEntry, "Pos"),
 			NbtUtils.readBlockState(holderGetter, blockListEntry.getCompound("Block").orElse(new CompoundTag())),
-			blockListEntry.contains("Data") ? blockListEntry.getCompound("Data") : null);
+			blockListEntry.contains("Data") ? blockListEntry.getCompound("Data").orElse(null) : null);
 	}
 
 	public void removeBlocksFromWorld(Level world, BlockPos offset) {

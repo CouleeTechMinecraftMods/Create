@@ -17,8 +17,9 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-// TODO: BakedModel split into BlockStateModel/ItemModel in MC 1.21.5
+// MC 1.21.5: BakedModel split into BlockStateModel/ItemModel
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -98,7 +99,7 @@ public class ContraptionRenderInfo {
 		for (BlockPos pos : blocks.positions()) {
 			BlockState state = blocks.lookup().apply(pos);
 			if (state.getRenderShape() == RenderShape.MODEL) {
-				BakedModel model = dispatcher.getBlockModel(state);
+				BlockStateModel model = dispatcher.getBlockModel(state);
 				ModelData modelData = model.getModelData(renderWorld, pos, state, renderWorld.getModelData(pos));
 				long randomSeed = state.getSeed(pos);
 				random.setSeed(randomSeed);

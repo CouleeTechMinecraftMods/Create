@@ -49,7 +49,10 @@ public class AllDisplayBehaviours {
 		return behaviour;
 	}
 
-	public static void assignBlock(DisplayBehaviour behaviour, ResourceLocation block) {
+	public static void assignBlock(DisplayBehaviour behaviour, ResourceLocation blockId) {
+		Block block = BuiltInRegistries.BLOCK.get(blockId).map(holder -> holder.value()).orElse(null);
+		if (block == null) return;
+
 		if (behaviour instanceof DisplaySource source) {
 			List<DisplaySource> sources = SOURCES_BY_BLOCK.get(block);
 			if (sources == null) {
@@ -63,7 +66,10 @@ public class AllDisplayBehaviours {
 		}
 	}
 
-	public static void assignBlockEntity(DisplayBehaviour behaviour, ResourceLocation beType) {
+	public static void assignBlockEntity(DisplayBehaviour behaviour, ResourceLocation beTypeId) {
+		BlockEntityType<?> beType = BuiltInRegistries.BLOCK_ENTITY_TYPE.get(beTypeId).map(holder -> holder.value()).orElse(null);
+		if (beType == null) return;
+
 		if (behaviour instanceof DisplaySource source) {
 			List<DisplaySource> sources = SOURCES_BY_BLOCK_ENTITY.get(beType);
 			if (sources == null) {

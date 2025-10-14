@@ -7,7 +7,7 @@ import net.minecraft.world.InteractionResult;
 public enum ItemInteractionResult {
     SUCCESS(InteractionResult.SUCCESS),
     CONSUME(InteractionResult.CONSUME),
-    CONSUME_PARTIAL(InteractionResult.CONSUME_PARTIAL),
+    CONSUME_PARTIAL(InteractionResult.CONSUME), // TODO: MC 1.21.5 - CONSUME_PARTIAL may not exist, using CONSUME
     PASS_TO_DEFAULT_BLOCK_INTERACTION(InteractionResult.PASS),
     SKIP_DEFAULT_BLOCK_INTERACTION(InteractionResult.FAIL),
     FAIL(InteractionResult.FAIL);

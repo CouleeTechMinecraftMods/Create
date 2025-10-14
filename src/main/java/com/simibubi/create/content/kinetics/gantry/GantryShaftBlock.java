@@ -89,7 +89,8 @@ public class GantryShaftBlock extends DirectionalKineticBlock implements IBE<Gan
 
 	@Override
 	public RenderShape getRenderShape(BlockState state) {
-		return RenderShape.ENTITYBLOCK_ANIMATED;
+		// TODO: MC 1.21.5 - ENTITYBLOCK_ANIMATED may not exist, using MODEL
+		return RenderShape.MODEL;
 	}
 
 	public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor world,

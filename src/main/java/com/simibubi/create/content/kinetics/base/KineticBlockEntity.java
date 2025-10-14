@@ -250,8 +250,11 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		sequenceContext = SequenceContext.fromNBT(compound.getCompound("Sequence").orElse(new CompoundTag()));
 
 		source = null;
-		if (compound.contains("Source"))
-			source = NbtUtils.readBlockPos(compound.getCompound("Source").orElse(new CompoundTag())).orElse(null);
+		if (compound.contains("Source")) {
+			CompoundTag sourceTag = compound.getCompound("Source").orElse(null);
+			if (sourceTag != null)
+				source = NbtUtils.readBlockPos(sourceTag).orElse(null);
+		}
 
 		if (compound.contains("Network")) {
 			CompoundTag networkTag = compound.getCompound("Network").orElse(new CompoundTag());
