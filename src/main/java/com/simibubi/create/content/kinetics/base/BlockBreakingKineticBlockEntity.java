@@ -61,7 +61,7 @@ public abstract class BlockBreakingKineticBlockEntity extends KineticBlockEntity
 		compound.putInt("Progress", destroyProgress);
 		compound.putInt("NextTick", ticksUntilNextProgress);
 		if (breakingPos != null)
-			compound.put("Breaking", NbtUtils.writeBlockPos(breakingPos));
+			compound.put("Breaking", NBTHelper.writeBlockPos(breakingPos));
 		super.write(compound, registries, clientPacket);
 	}
 

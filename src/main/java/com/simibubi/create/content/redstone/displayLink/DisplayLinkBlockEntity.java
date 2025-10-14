@@ -151,7 +151,7 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity {
 	}
 
 	private void writeGatheredData(CompoundTag tag) {
-		tag.put("TargetOffset", NbtUtils.writeBlockPos(targetOffset));
+		tag.put("TargetOffset", NBTHelper.writeBlockPos(targetOffset));
 		tag.putInt("TargetLine", targetLine);
 
 		if (activeSource != null) {

@@ -388,7 +388,7 @@ public class BlockHelper {
 					kbe.warnOfMovement();
 				if (blockEntity instanceof IMultiBlockEntityContainer imbe)
 					if (!imbe.isController())
-						data.put("Controller", NbtUtils.writeBlockPos(imbe.getController()));
+						data.put("Controller", NBTHelper.writeBlockPos(imbe.getController()));
 				blockEntity.loadWithComponents(data, world.registryAccess());
 			}
 		}

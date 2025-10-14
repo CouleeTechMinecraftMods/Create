@@ -43,7 +43,7 @@ public class LogisticsNetwork {
 
 		tag.put("Links", NBTHelper.writeCompoundList(totalLinks, p -> {
 			CompoundTag nbt = new CompoundTag();
-			nbt.put("Pos", NbtUtils.writeBlockPos(p.pos()));
+			nbt.put("Pos", NBTHelper.writeBlockPos(p.pos()));
 			if (p.dimension() != Level.OVERWORLD)
 				NBTHelper.writeResourceLocation(nbt, "Dim", p.dimension().location());
 			return nbt;

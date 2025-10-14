@@ -1,8 +1,12 @@
 package com.simibubi.create.foundation.utility;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Helper class for handling CompoundTag Optional API changes in MC 1.21.5
@@ -66,6 +70,60 @@ public class NBTHelper {
 	 */
 	public static Optional<CompoundTag> getCompoundOptional(CompoundTag tag, String key) {
 		return tag.getCompound(key);
+	}
+
+	/**
+	 * Wrapper for NbtUtils.writeBlockPos() to return a CompoundTag
+	 * In MC 1.21.5, this method signature has changed.
+	 */
+	public static CompoundTag writeBlockPos(BlockPos pos) {
+		return NbtUtils.writeBlockPos(pos);
+	}
+
+	/**
+	 * Wrapper for creating a UUID tag from a UUID
+	 * In MC 1.21.5, this method signature has changed.
+	 */
+	public static CompoundTag createUUID(UUID uuid) {
+		CompoundTag tag = new CompoundTag();
+		tag.putUUID(uuid);
+		return tag;
+	}
+
+	/**
+	 * Wrapper for loading a UUID from an NBT tag
+	 * In MC 1.21.5, this method signature has changed.
+	 */
+	public static UUID loadUUID(Tag tag) {
+		if (tag instanceof CompoundTag compoundTag) {
+			return compoundTag.getUUID().orElse(null);
+		}
+		return null;
+	}
+
+	/**
+	 * Gets an NBT tag from a CompoundTag
+	 */
+	public static Tag getINBT(CompoundTag tag, String key) {
+		return tag.get(key).orElse(null);
+	}
+
+	/**
+	 * Writes a BlockPos to a CompoundTag with the given key
+	 * This is the old 2-parameter API that puts the result directly into the tag
+	 */
+	public static void writeBlockPos(CompoundTag tag, String key, BlockPos pos) {
+		tag.put(key, NbtUtils.writeBlockPos(pos));
+	}
+
+	/**
+	 * Reads a BlockPos from a CompoundTag with the given key
+	 */
+	public static BlockPos readBlockPos(CompoundTag tag, String key) {
+		if (tag.contains(key)) {
+			return NbtUtils.readBlockPos(tag.getCompound(key).orElse(new CompoundTag())).orElse(null);
+		}
+		return null;
 	}
 
 }

@@ -317,11 +317,11 @@ public class PulleyBlockEntity extends LinearActuatorBlockEntity implements Thre
 		super.write(compound, registries, clientPacket);
 
 		if (mirrorParent != null)
-			compound.put("MirrorParent", NbtUtils.writeBlockPos(mirrorParent));
+			compound.put("MirrorParent", NBTHelper.writeBlockPos(mirrorParent));
 		if (mirrorChildren != null)
 			compound.put("MirrorChildren", NBTHelper.writeCompoundList(mirrorChildren, p -> {
 				CompoundTag tag = new CompoundTag();
-				tag.put("Pos", NbtUtils.writeBlockPos(p));
+				tag.put("Pos", NBTHelper.writeBlockPos(p));
 				return tag;
 			}));
 	}

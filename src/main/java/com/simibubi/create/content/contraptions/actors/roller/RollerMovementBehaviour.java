@@ -149,8 +149,8 @@ public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {
 			return;
 		}
 
-		context.data.put("ReferencePos", NbtUtils.writeBlockPos(pos));
-		context.data.put("BreakingPos", NbtUtils.writeBlockPos(argMax));
+		context.data.put("ReferencePos", NBTHelper.writeBlockPos(pos));
+		context.data.put("BreakingPos", NBTHelper.writeBlockPos(argMax));
 		context.stall = true;
 	}
 
@@ -385,7 +385,7 @@ public class RollerMovementBehaviour extends BlockBreakingMovementBehaviour {
 
 		if (paveResult == PaveResult.SUCCESS) {
 			context.data.putInt("WaitingTicks", 2);
-			context.data.put("LastPos", NbtUtils.writeBlockPos(pos));
+			context.data.put("LastPos", NBTHelper.writeBlockPos(pos));
 			context.stall = true;
 		}
 	}

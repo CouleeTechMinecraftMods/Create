@@ -211,7 +211,7 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			compound.putBoolean("NeedsSpeedUpdate", true);
 
 		if (hasSource())
-			NBTHelper.writeBlockPos(compound, "Source", source);
+			compound.put("Source", NbtUtils.writeBlockPos(source));
 
 		if (hasNetwork()) {
 			CompoundTag networkTag = new CompoundTag();
@@ -251,7 +251,7 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		source = null;
 		if (compound.contains("Source"))
-			source = NBTHelper.readBlockPos(compound, "Source");
+			source = NbtUtils.readBlockPos(compound.getCompound("Source").orElse(new CompoundTag())).orElse(null);
 
 		if (compound.contains("Network")) {
 			CompoundTag networkTag = compound.getCompound("Network").orElse(new CompoundTag());

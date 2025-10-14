@@ -79,15 +79,15 @@ public class SchematicPrinter {
 
 	public void write(CompoundTag compound) {
 		if (currentPos != null)
-			compound.put("CurrentPos", NbtUtils.writeBlockPos(currentPos));
+			compound.put("CurrentPos", NBTHelper.writeBlockPos(currentPos));
 		if (schematicAnchor != null)
-			compound.put("Anchor", NbtUtils.writeBlockPos(schematicAnchor));
+			compound.put("Anchor", NBTHelper.writeBlockPos(schematicAnchor));
 		compound.putInt("EntityProgress", printingEntityIndex);
 		compound.putString("PrintStage", printStage.name());
 		ListTag tagDeferredBlocks = new ListTag();
 		for (BlockPos p : deferredBlocks) {
 			CompoundTag tag = new CompoundTag();
-			tag.put("Pos", NbtUtils.writeBlockPos(p));
+			tag.put("Pos", NBTHelper.writeBlockPos(p));
 			tagDeferredBlocks.add(tag);
 		}
 		compound.put("DeferredBlocks", tagDeferredBlocks);
