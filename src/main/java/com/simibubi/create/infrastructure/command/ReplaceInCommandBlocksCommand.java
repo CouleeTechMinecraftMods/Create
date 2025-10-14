@@ -5,7 +5,8 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -59,10 +60,10 @@ public class ReplaceInCommandBlocksCommand {
 			});
 		int intValue = blocks.intValue();
 		if (intValue == 0) {
-			source.sendSuccess(() -> Components.literal("Couldn't find \"" + toReplace + "\" anywhere."), true);
+			source.sendSuccess(() -> Component.literal("Couldn't find \"" + toReplace + "\" anywhere."), true);
 			return;
 		}
-		source.sendSuccess(() -> Components.literal("Replaced occurrences in " + intValue + " blocks."), true);
+		source.sendSuccess(() -> Component.literal("Replaced occurrences in " + intValue + " blocks."), true);
 	}
 
 }

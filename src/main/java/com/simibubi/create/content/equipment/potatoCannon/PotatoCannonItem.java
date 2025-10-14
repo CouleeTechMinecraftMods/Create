@@ -43,7 +43,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -193,10 +193,10 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 		String _reload = "potato_cannon.ammo.reload_ticks";
 		String _knockback = "potato_cannon.ammo.knockback";
 
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 		tooltip.add(Component.translatable(ammoStack.getDescriptionId()).append(Component.literal(":"))
 			.withStyle(ChatFormatting.GRAY));
-		MutableComponent spacing = CommonComponents.space();
+		MutableComponent spacing = CommonComponent.space();
 		ChatFormatting green = ChatFormatting.GREEN;
 		ChatFormatting darkGreen = ChatFormatting.DARK_GREEN;
 
@@ -276,8 +276,8 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 	}
 
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack) {
-		return UseAnim.NONE;
+	public ItemUseAnimation getUseAnimation(ItemStack stack) {
+		return ItemUseAnimation.NONE;
 	}
 
 	@Override

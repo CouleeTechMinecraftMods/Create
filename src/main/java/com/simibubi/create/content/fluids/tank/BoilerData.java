@@ -210,7 +210,7 @@ public class BoilerData {
 		double totalSU = getEngineEfficiency(boilerSize) * 16 * Math.max(boilerLevel, attachedEngines)
 			* BlockStressValues.getCapacity(AllBlocks.STEAM_ENGINE.get());
 
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 
 		if (attachedEngines > 0 && maxHeatForSize > 0 && maxHeatForWater == 0 && (passiveHeat ? 1 : activeHeat) > 0) {
 			CreateLang.translate("boiler.water_input_rate")

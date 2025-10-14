@@ -14,7 +14,8 @@ import com.simibubi.create.content.trains.display.FlapDisplayLayout;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 
 import net.createmod.catnip.nbt.NBTProcessors;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.api.distmarker.Dist;
@@ -22,9 +23,9 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public abstract class DisplaySource extends DisplayBehaviour {
 
-	public static final List<MutableComponent> EMPTY = ImmutableList.of(Components.empty());
-	public static final MutableComponent EMPTY_LINE = Components.empty();
-	public static final MutableComponent WHITESPACE = Components.literal(" ");
+	public static final List<MutableComponent> EMPTY = ImmutableList.of(Component.empty());
+	public static final MutableComponent EMPTY_LINE = Component.empty();
+	public static final MutableComponent WHITESPACE = Component.literal(" ");
 
 	public abstract List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats);
 
@@ -65,7 +66,7 @@ public abstract class DisplaySource extends DisplayBehaviour {
 	}
 
 	public Component getName() {
-		return Components.translatable(id.getNamespace() + ".display_source." + getTranslationKey());
+		return Component.translatable(id.getNamespace() + ".display_source." + getTranslationKey());
 	}
 
 	public void loadFlapDisplayLayout(DisplayLinkContext context, FlapDisplayBlockEntity flapDisplay, FlapDisplayLayout layout, int lineIndex) {

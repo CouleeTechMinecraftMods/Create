@@ -3,7 +3,8 @@ package com.simibubi.create.infrastructure.command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.simibubi.create.CreateClient;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.createmod.catnip.platform.CatnipServices;
 import net.createmod.ponder.PonderClient;
 import net.minecraft.commands.CommandSourceStack;
@@ -20,7 +21,7 @@ public class ClearBufferCacheCommand {
 			.executes(ctx -> {
 				CatnipServices.PLATFORM.executeOnClientOnly(() -> ClearBufferCacheCommand::execute);
 				ctx.getSource()
-					.sendSuccess(() -> Components.literal("Cleared rendering buffers."), true);
+					.sendSuccess(() -> Component.literal("Cleared rendering buffers."), true);
 				return 1;
 			});
 	}

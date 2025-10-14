@@ -1,7 +1,7 @@
 package com.simibubi.create.foundation.data;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -16,7 +16,7 @@ public abstract class SpecialBlockStateGen {
 		return new Property<?>[0];
 	}
 
-	public final <T extends Block> void generate(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov) {
+	public final <T extends Block> void generate(DataGenContext<Block, T> ctx, RegistrateBlockModelGenerator prov) {
 		prov.getVariantBuilder(ctx.getEntry())
 			.forAllStatesExcept(state -> {
 				return ConfiguredModel.builder()
@@ -39,6 +39,6 @@ public abstract class SpecialBlockStateGen {
 	protected abstract int getYRotation(BlockState state);
 
 	public abstract <T extends Block> ModelFile getModel(DataGenContext<Block, T> ctx,
-		RegistrateBlockstateProvider prov, BlockState state);
+		RegistrateBlockModelGenerator prov, BlockState state);
 
 }

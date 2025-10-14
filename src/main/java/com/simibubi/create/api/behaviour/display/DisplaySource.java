@@ -43,7 +43,7 @@ public abstract class DisplaySource {
 
 	public static final List<MutableComponent> EMPTY = ImmutableList.of(Component.empty());
 	public static final MutableComponent EMPTY_LINE = Component.empty();
-	public static final MutableComponent WHITESPACE = CommonComponents.space();
+	public static final MutableComponent WHITESPACE = CommonComponent.space();
 
 	public abstract List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats);
 

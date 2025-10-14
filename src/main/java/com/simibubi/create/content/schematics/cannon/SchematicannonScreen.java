@@ -94,17 +94,17 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 		playButton.withCallback(() -> {
 			sendOptionUpdate(Option.PLAY, true);
 		});
-		playIndicator = new Indicator(x + 75, y + 79, CommonComponents.EMPTY);
+		playIndicator = new Indicator(x + 75, y + 79, CommonComponent.EMPTY);
 		pauseButton = new IconButton(x + 93, y + 85, AllIcons.I_PAUSE);
 		pauseButton.withCallback(() -> {
 			sendOptionUpdate(Option.PAUSE, true);
 		});
-		pauseIndicator = new Indicator(x + 93, y + 79, CommonComponents.EMPTY);
+		pauseIndicator = new Indicator(x + 93, y + 79, CommonComponent.EMPTY);
 		resetButton = new IconButton(x + 111, y + 85, AllIcons.I_STOP);
 		resetButton.withCallback(() -> {
 			sendOptionUpdate(Option.STOP, true);
 		});
-		resetIndicator = new Indicator(x + 111, y + 79, CommonComponents.EMPTY);
+		resetIndicator = new Indicator(x + 111, y + 79, CommonComponent.EMPTY);
 		resetIndicator.state = State.RED;
 		addRenderableWidgets(playButton, playIndicator, pauseButton, pauseIndicator, resetButton,
 			resetIndicator);
@@ -121,7 +121,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 		});
 		showSettingsButton.setToolTip(CreateLang.translateDirect(_showSettings));
 		addRenderableWidget(showSettingsButton);
-		showSettingsIndicator = new Indicator(x + 9, y + 111, CommonComponents.EMPTY);
+		showSettingsIndicator = new Indicator(x + 9, y + 111, CommonComponent.EMPTY);
 //		addRenderableWidget(showSettingsIndicator);
 
 		extraAreas = ImmutableList.of(new Rect2i(x + BG_TOP.getWidth(), y + BG_TOP.getHeight() + BG_BOTTOM.getHeight() - 62, 84, 92));
@@ -150,7 +150,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 			CreateLang.translateDirect("gui.schematicannon.option.replaceWithEmpty"));
 
 		for (int i = 0; i < 4; i++) {
-			replaceLevelIndicators.add(new Indicator(x + 33 + i * 18, y + 111, CommonComponents.EMPTY));
+			replaceLevelIndicators.add(new Indicator(x + 33 + i * 18, y + 111, CommonComponent.EMPTY));
 			IconButton replaceLevelButton = new IconButton(x + 33 + i * 18, y + 111, icons.get(i));
 			int replaceMode = i;
 			replaceLevelButton.withCallback(() -> {
@@ -169,7 +169,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 			sendOptionUpdate(Option.SKIP_MISSING, !menu.contentHolder.skipMissing);
 		});
 		skipMissingButton.setToolTip(CreateLang.translateDirect("gui.schematicannon.option.skipMissing"));
-		skipMissingIndicator = new Indicator(x + 111, y + 111, CommonComponents.EMPTY);
+		skipMissingIndicator = new Indicator(x + 111, y + 111, CommonComponent.EMPTY);
 		Collections.addAll(placementSettingWidgets, skipMissingButton);
 
 		skipBlockEntitiesButton = new IconButton(x + 135, y + 111, AllIcons.I_SKIP_BLOCK_ENTITIES);
@@ -177,7 +177,7 @@ public class SchematicannonScreen extends AbstractSimiContainerScreen<Schematica
 			sendOptionUpdate(Option.SKIP_BLOCK_ENTITIES, !menu.contentHolder.replaceBlockEntities);
 		});
 		skipBlockEntitiesButton.setToolTip(CreateLang.translateDirect("gui.schematicannon.option.skipBlockEntities"));
-		skipBlockEntitiesIndicator = new Indicator(x + 129, y + 111, CommonComponents.EMPTY);
+		skipBlockEntitiesIndicator = new Indicator(x + 129, y + 111, CommonComponent.EMPTY);
 		Collections.addAll(placementSettingWidgets, skipBlockEntitiesButton);
 
 		addRenderableWidgets(placementSettingWidgets);

@@ -19,7 +19,8 @@ import com.simibubi.create.foundation.utility.FluidFormatter;
 
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.IntAttached;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;

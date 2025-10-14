@@ -3,7 +3,8 @@ package com.simibubi.create.infrastructure.command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
 import net.createmod.catnip.platform.CatnipServices;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,7 @@ public class FixLightingCommand {
 
 				ctx.getSource()
 					.sendSuccess(() ->
-						Components.literal("NeoForge's experimental block rendering pipeline is now enabled."), true);
+						Component.literal("NeoForge's experimental block rendering pipeline is now enabled."), true);
 
 				return 1;
 			});

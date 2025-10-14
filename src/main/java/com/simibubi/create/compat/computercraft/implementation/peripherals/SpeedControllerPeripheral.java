@@ -5,7 +5,8 @@ import org.jetbrains.annotations.NotNull;
 import com.simibubi.create.content.kinetics.speedController.SpeedControllerBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 
-import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
 
 public class SpeedControllerPeripheral extends SyncedPeripheral<SpeedControllerBlockEntity> {
 

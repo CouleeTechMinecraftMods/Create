@@ -154,13 +154,13 @@ dependencies {
     })
     runtimeOnly("dev.engine-room.vanillin:vanillin-neoforge-$minecraft_version:$vanillin_version")
 
-    // TODO: Ponder not yet available for 1.21.5, temporarily disabled
-    // if (ponderInWorkspace) {
-    //     jarJar(implementation(project(":ponder:Common")))
-    //     jarJar(implementation(project(":ponder:NeoForge")))
-    // } else {
-    //     jarJar(implementation("net.createmod.ponder:Ponder-NeoForge-$minecraft_version:$ponder_version"))
-    // }
+    // Ponder now available for 1.21.5 from Maven Local
+    if (ponderInWorkspace) {
+        jarJar(implementation(project(":ponder:Common")))
+        jarJar(implementation(project(":ponder:NeoForge")))
+    } else {
+        jarJar(implementation("net.createmod.ponder:Ponder-NeoForge-$minecraft_version:1.0.0"))
+    }
 
     // TODO: Optional dependencies not yet available for 1.21.5
     //compileOnly("mezz.jei:jei-minecraft_version-common-api:$jei_version")
@@ -248,7 +248,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
         "mod_license"           : mod_license,
         "neo_version"           : neo_version,
         "minecraft_version"     : minecraft_version,
-        // "ponder_version"        : ponder_version, // Ponder disabled for 1.21.5
+        "ponder_version"        : "1.0.0", // Ponder enabled for 1.21.5
         "flywheel_version_range": flywheel_version_range,
     ]
     inputs.properties(replaceProperties)

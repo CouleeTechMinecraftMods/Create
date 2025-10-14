@@ -47,7 +47,8 @@ import net.createmod.catnip.data.Iterate;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.animation.LerpedFloat.Chaser;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.ChatFormatting;
@@ -545,7 +546,7 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		}
 
 		if (itemsToOrder.size() > 8)
-			graphics.drawString(font, Components.literal("[+" + (itemsToOrder.size() - 8) + "]"), x + windowWidth - 40,
+			graphics.drawString(font, Component.literal("[+" + (itemsToOrder.size() - 8) + "]"), x + windowWidth - 40,
 				orderY + 21, 0xF8F8EC);
 
 		boolean justSent = itemsToOrder.isEmpty() && successTicks > 0;

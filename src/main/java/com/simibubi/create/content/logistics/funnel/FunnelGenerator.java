@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics.funnel;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.SpecialBlockStateGen;
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
@@ -38,7 +38,7 @@ public class FunnelGenerator extends SpecialBlockStateGen {
 	}
 
 	@Override
-	public <T extends Block> ModelFile getModel(DataGenContext<Block, T> c, RegistrateBlockstateProvider p,
+	public <T extends Block> ModelFile getModel(DataGenContext<Block, T> c, RegistrateBlockModelGenerator p,
 		BlockState s) {
 		String prefix = "block/funnel/";
 		String powered = s.getValue(FunnelBlock.POWERED) ? "_powered" : "_unpowered";

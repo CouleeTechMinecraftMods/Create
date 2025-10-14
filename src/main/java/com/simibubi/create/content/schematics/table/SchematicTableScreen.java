@@ -73,8 +73,8 @@ public class SchematicTableScreen extends AbstractSimiContainerScreen<SchematicT
 		int x = leftPos;
 		int y = topPos + 2;
 
-		schematicsLabel = new Label(x + 51, y + 26, CommonComponents.EMPTY).withShadow();
-		schematicsLabel.text = CommonComponents.EMPTY;
+		schematicsLabel = new Label(x + 51, y + 26, CommonComponent.EMPTY).withShadow();
+		schematicsLabel.text = CommonComponent.EMPTY;
 		if (!availableSchematics.isEmpty()) {
 			schematicsArea =
 				new SelectionScrollInput(x + 45, y + 21, 139, 18).forOptions(availableSchematics)
@@ -116,7 +116,7 @@ public class SchematicTableScreen extends AbstractSimiContainerScreen<SchematicT
 				addRenderableWidget(schematicsArea);
 			} else {
 				schematicsArea = null;
-				schematicsLabel.text = CommonComponents.EMPTY;
+				schematicsLabel.text = CommonComponent.EMPTY;
 			}
 		});
 		refreshButton.setToolTip(refresh);

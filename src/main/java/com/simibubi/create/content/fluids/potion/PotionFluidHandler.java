@@ -135,7 +135,7 @@ public class PotionFluidHandler {
 			tooltipAdder.accept(NO_EFFECT);
 
 		if (!list.isEmpty()) {
-			tooltipAdder.accept(CommonComponents.EMPTY);
+			tooltipAdder.accept(CommonComponent.EMPTY);
 			tooltipAdder.accept((Component.translatable("potion.whenDrank")).withStyle(ChatFormatting.DARK_PURPLE));
 
 			for (Pair<Holder<Attribute>, AttributeModifier> pair : list) {

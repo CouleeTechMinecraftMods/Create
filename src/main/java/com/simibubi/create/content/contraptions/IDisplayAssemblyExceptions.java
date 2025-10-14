@@ -19,7 +19,7 @@ public interface IDisplayAssemblyExceptions {
 			return false;
 
 		if (!tooltip.isEmpty())
-			tooltip.add(CommonComponents.EMPTY);
+			tooltip.add(CommonComponent.EMPTY);
 
 		CreateLang.translate("gui.assembly.exception").style(ChatFormatting.GOLD)
 			.forGoggles(tooltip);

@@ -113,7 +113,7 @@ public class GoggleOverlayRenderer {
 
 		if (hasHoveringInformation) {
 			if (!tooltip.isEmpty())
-				tooltip.add(CommonComponents.EMPTY);
+				tooltip.add(CommonComponent.EMPTY);
 			IHaveHoveringInformation hte = (IHaveHoveringInformation) be;
 			hoverAddedInformation = hte.addToTooltip(tooltip, isShifting);
 
@@ -160,7 +160,7 @@ public class GoggleOverlayRenderer {
 				return;
 			}
 			if (!tooltip.isEmpty())
-				tooltip.add(CommonComponents.EMPTY);
+				tooltip.add(CommonComponent.EMPTY);
 
 			CreateLang.translate("gui.goggles.pole_length")
 				.text(" " + poles)

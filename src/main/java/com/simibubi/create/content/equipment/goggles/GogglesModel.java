@@ -2,6 +2,7 @@ package com.simibubi.create.content.equipment.goggles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllPartialModels;
+// TODO: BakedModel split into BlockStateModel/ItemModel in MC 1.21.5
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;

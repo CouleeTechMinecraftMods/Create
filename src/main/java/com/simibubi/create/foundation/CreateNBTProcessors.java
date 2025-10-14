@@ -52,9 +52,9 @@ public class CreateNBTProcessors {
 			return data;
 		CompoundTag itemComponents = item.getCompound("components");
 
-		if (!itemComponents.contains("create:clipboard_pages", Tag.TAG_LIST))
+		if (!itemComponent.contains("create:clipboard_pages", Tag.TAG_LIST))
 			return data;
-		ListTag pages = itemComponents.getList("create:clipboard_pages", Tag.TAG_LIST);
+		ListTag pages = itemComponent.getList("create:clipboard_pages", Tag.TAG_LIST);
 
 		for (Tag page : pages) {
 			if (!(page instanceof ListTag entries))

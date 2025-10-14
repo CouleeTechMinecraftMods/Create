@@ -101,7 +101,7 @@ public class BacktankUtil {
 		player.connection.send(new ClientboundSetSubtitleTextPacket(
 			Component.literal("\u26A0 ").withStyle(depleted ? ChatFormatting.RED : ChatFormatting.GOLD)
 				.append(component.withStyle(ChatFormatting.GRAY))));
-		player.connection.send(new ClientboundSetTitleTextPacket(CommonComponents.EMPTY));
+		player.connection.send(new ClientboundSetTitleTextPacket(CommonComponent.EMPTY));
 	}
 
 	public static int maxAir(ItemStack backtank) {

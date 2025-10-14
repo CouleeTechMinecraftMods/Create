@@ -114,7 +114,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> im
 		confirmButton.withCallback(() -> minecraft.player.closeContainer());
 		addRenderableWidget(confirmButton);
 
-		cyclicIndicator = new Indicator(leftPos + 21, topPos + 196, CommonComponents.EMPTY);
+		cyclicIndicator = new Indicator(leftPos + 21, topPos + 196, CommonComponent.EMPTY);
 		cyclicIndicator.state = schedule.cyclic ? State.ON : State.OFF;
 
 		List<Component> tip = new ArrayList<>();
@@ -179,7 +179,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> im
 		resetProgress.visible = false;
 
 		scrollInput = new SelectionScrollInput(leftPos + 56, topPos + 65, 143, 16);
-		scrollInputLabel = new Label(leftPos + 59, topPos + 69, CommonComponents.EMPTY).withShadow();
+		scrollInputLabel = new Label(leftPos + 59, topPos + 69, CommonComponent.EMPTY).withShadow();
 		editorConfirm = new IconButton(leftPos + 56 + 168, topPos + 65 + 22, AllIcons.I_CONFIRM);
 		if (allowDeletion)
 			editorDelete = new IconButton(leftPos + 56 - 45, topPos + 65 + 22, AllIcons.I_TRASH);
@@ -652,7 +652,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> im
 		if (editingCondition != null || editingDestination != null)
 			return false;
 
-		Component empty = CommonComponents.EMPTY;
+		Component empty = CommonComponent.EMPTY;
 
 		int mx = (int) mouseX;
 		int my = (int) mouseY;

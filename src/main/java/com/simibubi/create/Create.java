@@ -88,7 +88,7 @@ public class Create {
 	 * </br
 	 * If you were using this instance to register a callback listener use {@link CreateRegistrateRegistrationCallback#register} instead.
 	 */
-	private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(ID)
+	public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(ID)
 		.defaultCreativeTab((ResourceKey<CreativeModeTab>) null)
 		.setTooltipModifierFactory(item ->
 			new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)

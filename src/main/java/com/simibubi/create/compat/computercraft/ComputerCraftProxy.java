@@ -3,20 +3,23 @@ package com.simibubi.create.compat.computercraft;
 import java.util.function.Function;
 
 import com.simibubi.create.compat.Mods;
-import com.simibubi.create.compat.computercraft.implementation.ComputerBehaviour;
+// TODO: MC 1.21.5 - ComputerCraft implementation missing
+// import com.simibubi.create.compat.computercraft.implementation.ComputerBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
 public class ComputerCraftProxy {
 
 	public static void register() {
 		fallbackFactory = FallbackComputerBehaviour::new;
-		Mods.COMPUTERCRAFT.executeIfInstalled(() -> ComputerCraftProxy::registerWithDependency);
+		// TODO: MC 1.21.5 - ComputerCraft disabled for now
+		// Mods.COMPUTERCRAFT.executeIfInstalled(() -> ComputerCraftProxy::registerWithDependency);
 	}
 
 	private static void registerWithDependency() {
 		/* Comment if computercraft.implementation is not in the source set */
-		 computerFactory = ComputerBehaviour::new;
-		ComputerBehaviour.registerItemDetailProviders();
+		// TODO: MC 1.21.5 - ComputerCraft disabled for now
+		// computerFactory = ComputerBehaviour::new;
+		// ComputerBehaviour.registerItemDetailProviders();
 	}
 
 	private static Function<SmartBlockEntity, ? extends AbstractComputerBehaviour> fallbackFactory;

@@ -9,11 +9,12 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.core.Direction;
 
 public abstract class DirectionalKineticBlock extends KineticBlock {
 
-	public static final DirectionProperty FACING = BlockStateProperties.FACING;
+	public static final Property<Direction> FACING = BlockStateProperties.FACING;
 
 	public DirectionalKineticBlock(Properties properties) {
 		super(properties);

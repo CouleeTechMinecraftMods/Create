@@ -10,11 +10,16 @@ import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 
-import dan200.computercraft.api.lua.IArguments;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.LuaFunction;
-import dan200.computercraft.api.lua.LuaValues;
-import dan200.computercraft.api.lua.ObjectLuaTable;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.IArguments;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaValues;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.ObjectLuaTable;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;

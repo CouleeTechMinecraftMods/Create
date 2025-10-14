@@ -9,7 +9,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -29,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 public class CloneCommand {
 
 	private static final Dynamic2CommandExceptionType CLONE_TOO_BIG_EXCEPTION = new Dynamic2CommandExceptionType(
-		(arg1, arg2) -> Components.translatable("commands.clone.toobig", arg1, arg2));
+		(arg1, arg2) -> Component.translatable("commands.clone.toobig", arg1, arg2));
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("clone")
@@ -46,7 +47,7 @@ public class CloneCommand {
 							BlockPosArgument.getLoadedBlockPos(ctx, "destination"), true)))))
 			.executes(ctx -> {
 				ctx.getSource()
-					.sendSuccess(() -> Components.literal(
+					.sendSuccess(() -> Component.literal(
 						"Clones all blocks as well as super glue from the specified area to the target destination"),
 						true);
 
@@ -77,9 +78,9 @@ public class CloneCommand {
 		int gluePastes = cloneGlue(sourceArea, world, diffToTarget);
 
 		if (cloneBlocks)
-			source.sendSuccess(() -> Components.literal("Successfully cloned " + blockPastes + " Blocks"), true);
+			source.sendSuccess(() -> Component.literal("Successfully cloned " + blockPastes + " Blocks"), true);
 
-		source.sendSuccess(() -> Components.literal("Successfully applied glue " + gluePastes + " times"), true);
+		source.sendSuccess(() -> Component.literal("Successfully applied glue " + gluePastes + " times"), true);
 		return blockPastes + gluePastes;
 
 	}

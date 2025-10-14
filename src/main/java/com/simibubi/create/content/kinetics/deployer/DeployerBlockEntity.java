@@ -515,7 +515,7 @@ public class DeployerBlockEntity extends KineticBlockEntity {
 
 		float stressAtBase = calculateStressApplied();
 		if (StressImpact.isEnabled() && !Mth.equal(stressAtBase, 0)) {
-			tooltip.add(CommonComponents.EMPTY);
+			tooltip.add(CommonComponent.EMPTY);
 			addStressImpactStats(tooltip, stressAtBase);
 		}
 

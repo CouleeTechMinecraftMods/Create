@@ -13,10 +13,14 @@ import com.simibubi.create.content.logistics.stockTicker.PackageOrder;
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts.CraftingEntry;
 
-import dan200.computercraft.api.detail.VanillaDetailRegistries;
-import dan200.computercraft.api.lua.IArguments;
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.detail.VanillaDetailRegistries;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.IArguments;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

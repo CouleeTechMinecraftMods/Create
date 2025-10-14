@@ -10,8 +10,10 @@ import com.simibubi.create.compat.computercraft.implementation.ComputerBehaviour
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import net.createmod.catnip.platform.CatnipServices;
 
-import dan200.computercraft.api.peripheral.IComputerAccess;
-import dan200.computercraft.api.peripheral.IPeripheral;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.peripheral.IComputerAccess;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.peripheral.IPeripheral;
 
 public abstract class SyncedPeripheral<T extends SmartBlockEntity> implements IPeripheral {
 

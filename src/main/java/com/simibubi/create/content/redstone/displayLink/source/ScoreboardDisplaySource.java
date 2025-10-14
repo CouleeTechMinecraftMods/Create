@@ -8,7 +8,8 @@ import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.data.IntAttached;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -40,7 +41,7 @@ public class ScoreboardDisplaySource extends ValueListDisplaySource {
 		return sLevel.getScoreboard()
 			.listPlayerScores(objective)
 			.stream()
-			.map(score -> IntAttached.with(score.value(), Components.literal(score.owner())
+			.map(score -> IntAttached.with(score.value(), Component.literal(score.owner())
 				.copy()))
 			.sorted(IntAttached.comparator())
 			.limit(maxRows);

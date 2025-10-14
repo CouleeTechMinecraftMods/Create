@@ -358,7 +358,7 @@ public class ScheduleRuntime {
 		int size = schedule.entries.size();
 		if (index >= size) {
 			if (!schedule.cyclic) {
-				return new TrainDeparturePrediction(train, time, CommonComponents.space(), destination);
+				return new TrainDeparturePrediction(train, time, CommonComponent.space(), destination);
 			}
 			index %= size;
 		}

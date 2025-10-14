@@ -211,7 +211,7 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			compound.putBoolean("NeedsSpeedUpdate", true);
 
 		if (hasSource())
-			compound.put("Source", NbtUtils.writeBlockPos(source));
+			NBTHelper.writeBlockPos(compound, "Source", source);
 
 		if (hasNetwork()) {
 			CompoundTag networkTag = new CompoundTag();
@@ -246,21 +246,21 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 			return;
 		}
 
-		speed = compound.getFloat("Speed");
-		sequenceContext = SequenceContext.fromNBT(compound.getCompound("Sequence"));
+		speed = compound.getFloat("Speed").orElse(0.0f);
+		sequenceContext = SequenceContext.fromNBT(compound.getCompound("Sequence").orElse(new CompoundTag()));
 
 		source = null;
 		if (compound.contains("Source"))
 			source = NBTHelper.readBlockPos(compound, "Source");
 
 		if (compound.contains("Network")) {
-			CompoundTag networkTag = compound.getCompound("Network");
-			network = networkTag.getLong("Id");
-			stress = networkTag.getFloat("Stress");
-			capacity = networkTag.getFloat("Capacity");
-			networkSize = networkTag.getInt("Size");
-			lastStressApplied = networkTag.getFloat("AddedStress");
-			lastCapacityProvided = networkTag.getFloat("AddedCapacity");
+			CompoundTag networkTag = compound.getCompound("Network").orElse(new CompoundTag());
+			network = networkTag.getLong("Id").orElse(null);
+			stress = networkTag.getFloat("Stress").orElse(0.0f);
+			capacity = networkTag.getFloat("Capacity").orElse(0.0f);
+			networkSize = networkTag.getInt("Size").orElse(0);
+			lastStressApplied = networkTag.getFloat("AddedStress").orElse(0.0f);
+			lastCapacityProvided = networkTag.getFloat("AddedCapacity").orElse(0.0f);
 			overStressed = capacity < stress && StressImpact.isEnabled();
 		}
 

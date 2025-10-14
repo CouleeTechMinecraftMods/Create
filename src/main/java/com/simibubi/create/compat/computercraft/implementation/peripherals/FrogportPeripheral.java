@@ -7,8 +7,10 @@ import org.jetbrains.annotations.NotNull;
 import com.simibubi.create.compat.computercraft.implementation.ComputerUtil;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
 
 public class FrogportPeripheral extends SyncedPeripheral<FrogportBlockEntity> {
 

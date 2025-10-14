@@ -9,9 +9,12 @@ import com.simibubi.create.compat.computercraft.implementation.ComputerUtil;
 import com.simibubi.create.compat.computercraft.implementation.luaObjects.PackageLuaObject;
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.LuaFunction;
-import dan200.computercraft.api.peripheral.IComputerAccess;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.peripheral.IComputerAccess;
 import net.minecraft.world.item.ItemStack;
 
 public class PackagerPeripheral extends SyncedPeripheral<PackagerBlockEntity> {

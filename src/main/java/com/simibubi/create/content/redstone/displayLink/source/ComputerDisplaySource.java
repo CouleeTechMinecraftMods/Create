@@ -6,7 +6,8 @@ import java.util.List;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.MutableComponent;
@@ -19,7 +20,7 @@ public class ComputerDisplaySource extends DisplaySource {
 		ListTag tag = context.sourceConfig().getList("ComputerSourceList", Tag.TAG_STRING);
 
 		for (int i = 0; i < tag.size(); i++) {
-			components.add(Components.literal(tag.getString(i)));
+			components.add(Component.literal(tag.getString(i)));
 		}
 
 		return components;

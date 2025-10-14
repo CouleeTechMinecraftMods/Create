@@ -1,5 +1,6 @@
 package com.simibubi.create.foundation.model;
 
+// TODO: BakedModel split into BlockStateModel/ItemModel in MC 1.21.5
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndTintGetter;

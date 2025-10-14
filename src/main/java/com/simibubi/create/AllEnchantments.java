@@ -40,7 +40,7 @@ public class AllEnchantments {
 								EquipmentSlotGroup.MAINHAND
 						)
 				).withEffect(
-						EnchantmentEffectComponents.AMMO_USE,
+						EnchantmentEffectComponent.AMMO_USE,
 						new SetValue(LevelBasedValue.perLevel(0.0F, 33.3333333333F)),
 						MatchTool.toolMatches(
 								ItemPredicate.Builder.item().of() // TODO - Fix potato recovery

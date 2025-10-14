@@ -32,7 +32,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -157,7 +158,7 @@ public class StructureTransform {
 	/**
 	 * Vanilla does not support block state rotation around axes other than Y. Add
 	 * specific cases here for vanilla block states so that they can react to rotations
-	 * around horizontal axes. For Create blocks, implement ITransformableBlock.
+	 * around horizontal axes. For Create blocks, implement TransformableBlock.
 	 */
 	public BlockState apply(BlockState state) {
 		Block block = state.getBlock();
@@ -183,7 +184,7 @@ public class StructureTransform {
 		}
 
 		if (block instanceof FaceAttachedHorizontalDirectionalBlock) {
-			DirectionProperty facingProperty = FaceAttachedHorizontalDirectionalBlock.FACING;
+			Property<Direction> facingProperty = FaceAttachedHorizontalDirectionalBlock.FACING;
 			EnumProperty<AttachFace> faceProperty = FaceAttachedHorizontalDirectionalBlock.FACE;
 			Direction stateFacing = state.getValue(facingProperty);
 			AttachFace stateFace = state.getValue(faceProperty);

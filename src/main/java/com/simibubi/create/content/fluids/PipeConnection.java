@@ -240,23 +240,23 @@ public class PipeConnection {
 	}
 
 	public void deserializeNBT(CompoundTag tag, HolderLookup.Provider registries, BlockPos blockEntityPos, boolean clientPacket) {
-		CompoundTag connectionData = tag.getCompound(side.getName());
+		CompoundTag connectionData = tag.getCompound(side.getName()).orElse(new CompoundTag());
 
 		if (connectionData.contains("Pressure")) {
 			ListTag pressureData = connectionData.getList("Pressure", Tag.TAG_FLOAT);
-			pressure = Couple.create(pressureData.getFloat(0), pressureData.getFloat(1));
+			pressure = Couple.create(pressureData.getFloat(0).orElse(0.0f), pressureData.getFloat(1).orElse(0.0f));
 		} else
 			pressure.replace(f -> 0f);
 
 		source = Optional.empty();
 		if (connectionData.contains("OpenEnd"))
-			source = Optional.of(OpenEndedPipe.fromNBT(connectionData.getCompound("OpenEnd"), registries, blockEntityPos));
+			source = Optional.of(OpenEndedPipe.fromNBT(connectionData.getCompound("OpenEnd").orElse(new CompoundTag()), registries, blockEntityPos));
 
 		if (connectionData.contains("Flow")) {
-			CompoundTag flowData = connectionData.getCompound("Flow");
+			CompoundTag flowData = connectionData.getCompound("Flow").orElse(new CompoundTag());
 
-			FluidStack fluid = FluidStack.parseOptional(registries, flowData.getCompound("Fluid"));
-			boolean inbound = flowData.getBoolean("In");
+			FluidStack fluid = FluidStack.parseOptional(registries, flowData.getCompound("Fluid").orElse(new CompoundTag()));
+			boolean inbound = flowData.getBoolean("In").orElse(false);
 			if (flow.isEmpty()) {
 				flow = Optional.of(new Flow(inbound, fluid));
 				if (clientPacket)
@@ -269,7 +269,7 @@ public class PipeConnection {
 			flow.complete = !flowData.contains("Progress");
 
 			if (!flow.complete)
-				flow.progress.readNBT(flowData.getCompound("Progress"), clientPacket);
+				flow.progress.readNBT(flowData.getCompound("Progress").orElse(new CompoundTag()), clientPacket);
 			else {
 				if (flow.progress.getValue() == 0)
 					flow.progress.startWithValue(1);

@@ -4,7 +4,8 @@ import java.util.Map;
 
 import com.simibubi.create.content.logistics.BigItemStack;
 
-import dan200.computercraft.api.detail.VanillaDetailRegistries;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.detail.VanillaDetailRegistries;
 
 public class LuaBigItemStack implements LuaComparable {
 	private final BigItemStack stack;

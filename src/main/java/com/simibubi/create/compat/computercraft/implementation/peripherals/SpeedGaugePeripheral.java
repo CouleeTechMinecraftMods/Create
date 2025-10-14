@@ -4,7 +4,8 @@ import org.jetbrains.annotations.NotNull;
 
 import com.simibubi.create.content.kinetics.gauge.SpeedGaugeBlockEntity;
 
-import dan200.computercraft.api.lua.LuaFunction;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaFunction;
 
 public class SpeedGaugePeripheral extends SyncedPeripheral<SpeedGaugeBlockEntity> {
 

@@ -6,7 +6,8 @@ import com.simibubi.create.content.redstone.smartObserver.SmartObserverBlockEnti
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.InvManipulationBehaviour;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -37,7 +38,7 @@ public class ItemCountDisplaySource extends NumericSingleLineDisplaySource {
 			collected += stack.getCount();
 		}
 
-		return Components.literal(String.valueOf(collected));
+		return Component.literal(String.valueOf(collected));
 	}
 
 	@Override

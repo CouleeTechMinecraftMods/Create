@@ -696,7 +696,7 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 	private void cleanUpApproachStationMessage(Player player) {
 		if (!stationMessage)
 			return;
-		player.displayClientMessage(CommonComponents.EMPTY, true);
+		player.displayClientMessage(CommonComponent.EMPTY, true);
 		stationMessage = false;
 	}
 

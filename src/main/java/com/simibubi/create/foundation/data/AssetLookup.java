@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.data;
 import java.util.function.Function;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
@@ -24,7 +24,7 @@ public class AssetLookup {
 	 * <br>
 	 * Adding "powered", "vertical" will look for /block_powered_vertical.json
 	 */
-	public static ModelFile partialBaseModel(DataGenContext<?, ?> ctx, RegistrateBlockstateProvider prov,
+	public static ModelFile partialBaseModel(DataGenContext<?, ?> ctx, RegistrateBlockModelGenerator prov,
 		String... suffix) {
 		String string = "/block";
 		for (String suf : suffix)
@@ -38,7 +38,7 @@ public class AssetLookup {
 	/**
 	 * Custom block model from models/block/x.json
 	 */
-	public static ModelFile standardModel(DataGenContext<?, ?> ctx, RegistrateBlockstateProvider prov) {
+	public static ModelFile standardModel(DataGenContext<?, ?> ctx, RegistrateBlockModelGenerator prov) {
 		return prov.models()
 			.getExistingFile(prov.modLoc("block/" + ctx.getName()));
 	}
@@ -79,20 +79,20 @@ public class AssetLookup {
 	}
 
 	public static Function<BlockState, ModelFile> forPowered(DataGenContext<?, ?> ctx,
-		RegistrateBlockstateProvider prov) {
+		RegistrateBlockModelGenerator prov) {
 		return state -> state.getValue(BlockStateProperties.POWERED) ? partialBaseModel(ctx, prov, "powered")
 			: partialBaseModel(ctx, prov);
 	}
 
 	public static Function<BlockState, ModelFile> forPowered(DataGenContext<?, ?> ctx,
-		RegistrateBlockstateProvider prov, String path) {
+		RegistrateBlockModelGenerator prov, String path) {
 		return state -> prov.models()
 			.getExistingFile(
 				prov.modLoc("block/" + path + (state.getValue(BlockStateProperties.POWERED) ? "_powered" : "")));
 	}
 
 	public static Function<BlockState, ModelFile> withIndicator(DataGenContext<?, ?> ctx,
-		RegistrateBlockstateProvider prov, Function<BlockState, ModelFile> baseModelFunc, IntegerProperty property) {
+		RegistrateBlockModelGenerator prov, Function<BlockState, ModelFile> baseModelFunc, IntegerProperty property) {
 		return state -> {
 			ResourceLocation baseModel = baseModelFunc.apply(state)
 				.getLocation();

@@ -17,4 +17,9 @@ public class AllInteractionBehaviours {
 		MovingInteractionBehaviour.REGISTRY.registerProvider(SimpleRegistry.Provider.forBlockTag(BlockTags.WOODEN_TRAPDOORS, new TrapdoorMovingInteraction()));
 		MovingInteractionBehaviour.REGISTRY.registerProvider(SimpleRegistry.Provider.forBlockTag(BlockTags.FENCE_GATES, new TrapdoorMovingInteraction()));
 	}
+
+	// TODO: MC 1.21.5 Migration Stub
+	public static Object interactionBehaviour(Object obj) {
+		return null;
+	}
 }

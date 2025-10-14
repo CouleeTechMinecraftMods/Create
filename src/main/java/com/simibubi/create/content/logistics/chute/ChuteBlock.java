@@ -17,7 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -33,7 +33,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
@@ -43,7 +44,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedBlock {
 
 	public static final Property<Shape> SHAPE = EnumProperty.create("shape", Shape.class);
-	public static final DirectionProperty FACING = BlockStateProperties.FACING_HOPPER;
+	public static final Property<Direction> FACING = BlockStateProperties.FACING_HOPPER;
 
 	public ChuteBlock(Properties p_i48440_1_) {
 		super(p_i48440_1_);

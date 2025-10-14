@@ -35,7 +35,7 @@ public class StationMarker {
 		BlockPos source = NBTHelper.readBlockPos(tag, "source");
 		BlockPos target = NBTHelper.readBlockPos(tag, "target");
 		Component name = Component.Serializer.fromJson(tag.getString("name"), registries);
-		if (name == null) name = CommonComponents.EMPTY;
+		if (name == null) name = CommonComponent.EMPTY;
 
 		return new StationMarker(source, target, name);
 	}

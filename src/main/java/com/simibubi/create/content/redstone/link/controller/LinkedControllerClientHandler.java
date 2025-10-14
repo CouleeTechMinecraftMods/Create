@@ -21,7 +21,8 @@ import com.simibubi.create.foundation.utility.ControlsUtil;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.lang.FontHelper.Palette;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.createmod.catnip.outliner.Outliner;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
@@ -225,7 +226,7 @@ public class LinkedControllerClientHandler {
 
 		PoseStack poseStack = guiGraphics.pose();
 		poseStack.pushPose();
-		Screen tooltipScreen = new Screen(Components.immutableEmpty()) {
+		Screen tooltipScreen = new Screen(Component.immutableEmpty()) {
 		};
 		tooltipScreen.init(mc, width1, height1);
 

@@ -8,7 +8,8 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
 import net.createmod.catnip.math.Pointing;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.WorldSectionElement;
@@ -137,7 +138,7 @@ public class DisplayScenes {
 
 		scene.world().hideSection(depot, Direction.SOUTH);
 		scene.idle(5);
-		scene.world().setDisplayBoardText(board, 1, Components.immutableEmpty());
+		scene.world().setDisplayBoardText(board, 1, Component.immutableEmpty());
 		scene.world().flashDisplayLink(linkPos);
 		scene.idle(5);
 		ElementLink<WorldSectionElement> dirtElement = scene.world().showIndependentSection(dirt, Direction.SOUTH);
@@ -158,7 +159,7 @@ public class DisplayScenes {
 		scene.world().moveSection(stressElement, util.vector().of(0, -2, 0), 0);
 		scene.idle(10);
 		scene.world().setDisplayBoardText(board, 1,
-										  Components.literal(1024 + " ").append(CreateLang.translateDirect("generic.unit.stress")));
+										  Component.literal(1024 + " ").append(CreateLang.translateDirect("generic.unit.stress")));
 		scene.world().flashDisplayLink(linkPos);
 		scene.idle(40);
 		scene.world().hideIndependentSection(stressElement, Direction.SOUTH);
@@ -168,8 +169,8 @@ public class DisplayScenes {
 		scene.world().moveSection(chestElement, util.vector().of(0, -3, 0), 0);
 		scene.idle(10);
 		scene.world().setDisplayBoardText(board, 1,
-										  Components.literal(418 + " ").append(new ItemStack(Items.DEEPSLATE).getHoverName()));
-		scene.world().setDisplayBoardText(board, 2, Components.literal(14 + " ").append(AllBlocks.COGWHEEL.asStack()
+										  Component.literal(418 + " ").append(new ItemStack(Items.DEEPSLATE).getHoverName()));
+		scene.world().setDisplayBoardText(board, 2, Component.literal(14 + " ").append(AllBlocks.COGWHEEL.asStack()
 			.getHoverName()));
 		scene.world().flashDisplayLink(linkPos);
 		scene.idle(40);
@@ -187,8 +188,8 @@ public class DisplayScenes {
 		scene.world().moveSection(cuckooElement, util.vector().of(0, -1, 0), 0);
 		scene.idle(10);
 		scene.world().setDisplayBoardText(board, 1,
-										  Components.literal("6:00 ").append(CreateLang.translateDirect("generic.daytime.pm")));
-		scene.world().setDisplayBoardText(board, 2, Components.immutableEmpty());
+										  Component.literal("6:00 ").append(CreateLang.translateDirect("generic.daytime.pm")));
+		scene.world().setDisplayBoardText(board, 2, Component.immutableEmpty());
 		scene.world().flashDisplayLink(linkPos);
 		scene.idle(90);
 
@@ -287,7 +288,7 @@ public class DisplayScenes {
 		scene.overlay().showControls(target, Pointing.RIGHT, 40).withItem(clipboard)
 			.rightClick();
 		scene.idle(6);
-		scene.world().setDisplayBoardText(board, 0, Components.literal("Create"));
+		scene.world().setDisplayBoardText(board, 0, Component.literal("Create"));
 		scene.idle(25);
 
 		scene.overlay().showText(50)
@@ -356,7 +357,7 @@ public class DisplayScenes {
 
 		scene.overlay().showControls(target, Pointing.RIGHT, 40).rightClick();
 		scene.idle(6);
-		scene.world().setDisplayBoardText(board, 0, Components.immutableEmpty());
+		scene.world().setDisplayBoardText(board, 0, Component.immutableEmpty());
 		scene.idle(25);
 
 		scene.overlay().showText(70)
@@ -449,7 +450,7 @@ public class DisplayScenes {
 		scene.world().moveSection(redstoneBlock, util.vector().of(-1, 0, 1), 0);
 		scene.idle(10);
 		scene.world().flashDisplayLink(linkPos);
-		scene.world().setDisplayBoardText(board, 1, Components.immutableEmpty());
+		scene.world().setDisplayBoardText(board, 1, Component.immutableEmpty());
 		scene.idle(25);
 
 		scene.overlay().showOutlineWithText(depot, 80)

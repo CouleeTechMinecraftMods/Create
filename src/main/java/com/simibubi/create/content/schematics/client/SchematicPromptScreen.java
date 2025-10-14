@@ -42,7 +42,7 @@ public class SchematicPromptScreen extends AbstractSimiScreen {
 		int x = guiLeft;
 		int y = guiTop + 2;
 
-		nameField = new EditBox(font, x + 49, y + 26, 131, 10, CommonComponents.EMPTY);
+		nameField = new EditBox(font, x + 49, y + 26, 131, 10, CommonComponent.EMPTY);
 		nameField.setTextColor(-1);
 		nameField.setTextColorUneditable(-1);
 		nameField.setBordered(false);

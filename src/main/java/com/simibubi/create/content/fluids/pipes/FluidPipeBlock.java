@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemInteractionResult;
 
 import org.jetbrains.annotations.NotNull;
 

@@ -31,19 +31,19 @@ public class GoggleConfigScreen extends AbstractSimiScreen {
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay2")
 				.withStyle(ChatFormatting.GRAY)));
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay3")));
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay4")));
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay5")
 				.withStyle(ChatFormatting.GRAY)));
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay6")
 				.withStyle(ChatFormatting.GRAY)));
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 		tooltip.add(componentSpacing.plainCopy()
 			.append(CreateLang.translateDirect("gui.config.overlay7")));
 		tooltip.add(componentSpacing.plainCopy()

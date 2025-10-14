@@ -76,7 +76,7 @@ public class EdgeInteractionRenderer {
 				.scale(.469))
 			.add(VecHelper.CENTER_OF_ORIGIN);
 
-		ValueBox box = new ValueBox(CommonComponents.EMPTY, bb, pos).passive(!hit)
+		ValueBox box = new ValueBox(CommonComponent.EMPTY, bb, pos).passive(!hit)
 			.transform(new EdgeValueBoxTransform(offset))
 			.wideOutline();
 		Outliner.getInstance().showOutline("edge", box)

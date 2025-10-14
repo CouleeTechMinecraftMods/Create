@@ -54,7 +54,7 @@ public class KineticStats implements TooltipModifier {
 		List<Component> kineticStats = getKineticStats(block, context.getEntity());
 		if (!kineticStats.isEmpty()) {
 			List<Component> tooltip = context.getToolTip();
-			tooltip.add(CommonComponents.EMPTY);
+			tooltip.add(CommonComponent.EMPTY);
 			tooltip.addAll(kineticStats);
 		}
 	}

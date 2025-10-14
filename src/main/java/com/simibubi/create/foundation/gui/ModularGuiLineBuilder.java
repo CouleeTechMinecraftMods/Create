@@ -52,7 +52,7 @@ public class ModularGuiLineBuilder {
 	}
 
 	private <T extends ScrollInput> void addScrollInput(T input, BiConsumer<T, Label> inputTransform, String dataKey) {
-		Label label = new Label(input.getX() + 5, y, CommonComponents.EMPTY);
+		Label label = new Label(input.getX() + 5, y, CommonComponent.EMPTY);
 		label.withShadow();
 		inputTransform.accept(input, label);
 		input.writingTo(label);
@@ -76,7 +76,7 @@ public class ModularGuiLineBuilder {
 
 	public ModularGuiLineBuilder addTextInput(int x, int width, BiConsumer<EditBox, TooltipArea> inputTransform,
 											  String dataKey) {
-		EditBox input = new EditBox(font, x + this.x + 5, y, width - 9, 8, CommonComponents.EMPTY);
+		EditBox input = new EditBox(font, x + this.x + 5, y, width - 9, 8, CommonComponent.EMPTY);
 		input.setBordered(false);
 		input.setTextColor(0xffffff);
 		input.setFocused(false);

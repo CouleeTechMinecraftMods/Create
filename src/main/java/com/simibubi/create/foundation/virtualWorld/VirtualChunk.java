@@ -36,6 +36,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.ticks.BlackholeTickAccess;
 import net.minecraft.world.ticks.TickContainerAccess;
+import net.minecraft.world.ticks.TicksToSave;
 
 public class VirtualChunk extends ChunkAccess {
 	public final VirtualRenderWorld world;

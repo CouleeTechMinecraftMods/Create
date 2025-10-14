@@ -13,9 +13,12 @@ import java.util.Set;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import dan200.computercraft.api.lua.LuaException;
-import dan200.computercraft.api.lua.LuaTable;
-import dan200.computercraft.api.lua.LuaValues;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaTable;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaValues;
 
 public class CreateLuaTable implements LuaTable<Object, Object> {
 

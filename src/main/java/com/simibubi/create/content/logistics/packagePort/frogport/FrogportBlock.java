@@ -1,6 +1,6 @@
 package com.simibubi.create.content.logistics.packagePort.frogport;
 
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.ItemInteractionResult;
 
 import org.jetbrains.annotations.Nullable;
 

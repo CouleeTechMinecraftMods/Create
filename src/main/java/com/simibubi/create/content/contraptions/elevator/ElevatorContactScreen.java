@@ -107,7 +107,7 @@ public class ElevatorContactScreen extends AbstractSimiScreen {
 	}
 
 	private EditBox editBox(int x, int width, int chars) {
-		EditBox editBox = new EditBox(font, guiLeft + x, guiTop + 30, width, 10, CommonComponents.EMPTY);
+		EditBox editBox = new EditBox(font, guiLeft + x, guiTop + 30, width, 10, CommonComponent.EMPTY);
 		editBox.setTextColor(-1);
 		editBox.setTextColorUneditable(-1);
 		editBox.setBordered(false);

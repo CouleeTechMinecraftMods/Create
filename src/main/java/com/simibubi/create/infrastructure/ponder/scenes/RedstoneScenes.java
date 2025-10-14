@@ -19,7 +19,8 @@ import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
 import net.createmod.catnip.math.Pointing;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.ParrotPose;
@@ -638,7 +639,7 @@ public class RedstoneScenes {
 			.withItem(clipboard);
 		scene.idle(7);
 
-		Component component = Components.literal("CREATE");
+		Component component = Component.literal("CREATE");
 		for (int i = 0; i < 3; i++) {
 			final int index = i;
 			scene.world().modifyBlockEntityNBT(util.select().position(3 - i, 1, 3), NixieTubeBlockEntity.class, nbt -> {

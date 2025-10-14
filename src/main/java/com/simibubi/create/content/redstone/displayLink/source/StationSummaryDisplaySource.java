@@ -18,7 +18,8 @@ import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
@@ -28,12 +29,12 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 public class StationSummaryDisplaySource extends DisplaySource {
 
-	protected static final MutableComponent UNPREDICTABLE = Components.literal(" ~ ");
+	protected static final MutableComponent UNPREDICTABLE = Component.literal(" ~ ");
 
 	protected static final List<MutableComponent> EMPTY_ENTRY_4 =
-		ImmutableList.of(WHITESPACE, Components.literal(" . "), WHITESPACE, WHITESPACE);
+		ImmutableList.of(WHITESPACE, Component.literal(" . "), WHITESPACE, WHITESPACE);
 	protected static final List<MutableComponent> EMPTY_ENTRY_5 =
-		ImmutableList.of(WHITESPACE, Components.literal(" . "), WHITESPACE, WHITESPACE, WHITESPACE);
+		ImmutableList.of(WHITESPACE, Component.literal(" . "), WHITESPACE, WHITESPACE, WHITESPACE);
 
 	@Override
 	public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
@@ -67,7 +68,7 @@ public class StationSummaryDisplaySource extends DisplaySource {
 						min++;
 						sec = 0;
 					}
-					lines.add(min > 0 ? Components.literal(String.valueOf(min)) : WHITESPACE);
+					lines.add(min > 0 ? Component.literal(String.valueOf(min)) : WHITESPACE);
 					lines.add(min > 0 ? CreateLang.translateDirect("display_source.station_summary.minutes")
 						: CreateLang.translateDirect("display_source.station_summary.seconds", sec));
 				}
@@ -86,7 +87,7 @@ public class StationSummaryDisplaySource extends DisplaySource {
 						platform = platform.replace(string, "");
 				platform = platform.replace("*", "?");
 
-				lines.add(Components.literal(platform.trim()));
+				lines.add(Component.literal(platform.trim()));
 				list.add(lines);
 			});
 

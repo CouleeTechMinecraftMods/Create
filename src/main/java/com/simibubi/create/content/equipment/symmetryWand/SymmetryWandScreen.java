@@ -65,9 +65,9 @@ public class SymmetryWandScreen extends AbstractSimiScreen {
 		int x = guiLeft;
 		int y = guiTop;
 
-		labelType = new Label(x + 51, y + 28, CommonComponents.EMPTY).colored(0xFFFFFFFF)
+		labelType = new Label(x + 51, y + 28, CommonComponent.EMPTY).colored(0xFFFFFFFF)
 			.withShadow();
-		labelAlign = new Label(x + 51, y + 50, CommonComponents.EMPTY).colored(0xFFFFFFFF)
+		labelAlign = new Label(x + 51, y + 50, CommonComponent.EMPTY).colored(0xFFFFFFFF)
 			.withShadow();
 
 		int state =

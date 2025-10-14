@@ -80,7 +80,7 @@ public class FilterItem extends Item implements MenuProvider, SupportsItemCopyin
 		List<Component> makeSummary = makeSummary(stack);
 		if (makeSummary.isEmpty())
 			return;
-		tooltip.add(CommonComponents.SPACE);
+		tooltip.add(CommonComponent.SPACE);
 		tooltip.addAll(makeSummary);
 	}
 

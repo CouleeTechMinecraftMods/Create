@@ -33,8 +33,10 @@ import com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity;
 import com.simibubi.create.content.trains.station.StationBlockEntity;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
-import dan200.computercraft.api.detail.VanillaDetailRegistries;
-import dan200.computercraft.api.peripheral.IPeripheral;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.detail.VanillaDetailRegistries;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.peripheral.IPeripheral;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ComputerBehaviour extends AbstractComputerBehaviour {

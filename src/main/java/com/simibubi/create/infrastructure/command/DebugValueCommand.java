@@ -3,7 +3,8 @@ package com.simibubi.create.infrastructure.command;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
@@ -17,7 +18,7 @@ public class DebugValueCommand {
 			.then(Commands.argument("value", FloatArgumentType.floatArg())
 					.executes((ctx) -> {
 						value = FloatArgumentType.getFloat(ctx, "value");
-						ctx.getSource().sendSuccess(() -> Components.literal("Set value to: "+value), true);
+						ctx.getSource().sendSuccess(() -> Component.literal("Set value to: "+value), true);
 						return 1;
 					}));
 

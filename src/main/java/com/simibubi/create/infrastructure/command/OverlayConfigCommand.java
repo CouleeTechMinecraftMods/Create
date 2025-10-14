@@ -4,7 +4,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 
 import net.createmod.catnip.platform.CatnipServices;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,7 +21,7 @@ public class OverlayConfigCommand {
 
 						CatnipServices.NETWORK.simpleActionToClient(player, "overlayReset", "");
 
-						ctx.getSource().sendSuccess(() -> Components.literal("Create Goggle Overlay has been reset to default position"), true);
+						ctx.getSource().sendSuccess(() -> Component.literal("Create Goggle Overlay has been reset to default position"), true);
 
 						return Command.SINGLE_SUCCESS;
 					})

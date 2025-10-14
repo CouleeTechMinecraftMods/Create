@@ -12,8 +12,10 @@ import com.simibubi.create.compat.computercraft.implementation.luaObjects.LuaCom
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 
-import dan200.computercraft.api.detail.VanillaDetailRegistries;
-import dan200.computercraft.api.lua.LuaException;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.detail.VanillaDetailRegistries;
+// TODO: ComputerCraft optional dependency
+// import dan200.computercraft.api.lua.LuaException;
 import net.createmod.catnip.data.Glob;
 
 import net.neoforged.neoforge.items.IItemHandler;

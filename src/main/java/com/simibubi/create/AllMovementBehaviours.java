@@ -16,4 +16,9 @@ public class AllMovementBehaviours {
 		MovementBehaviour.REGISTRY.register(Blocks.DISPENSER, new DispenserMovementBehaviour());
 		MovementBehaviour.REGISTRY.register(Blocks.DROPPER, new DropperMovementBehaviour());
 	}
+
+	// TODO: MC 1.21.5 Migration Stub
+	public static Object movementBehaviour(Object obj) {
+		return null;
+	}
 }

@@ -121,10 +121,10 @@ public abstract class PortableStorageInterfaceBlockEntity extends SmartBlockEnti
 	@Override
 	protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(compound, registries, clientPacket);
-		transferTimer = compound.getInt("Timer");
-		distance = compound.getFloat("Distance");
+		transferTimer = compound.getInt("Timer").orElse(0);
+		distance = compound.getFloat("Distance").orElse(0.0f);
 		boolean poweredPreviously = powered;
-		powered = compound.getBoolean("Powered");
+		powered = compound.getBoolean("Powered").orElse(false);
 		if (clientPacket && powered != poweredPreviously && !powered)
 			notifyContraptions();
 	}

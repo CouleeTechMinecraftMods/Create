@@ -4,7 +4,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
-import dan200.computercraft.api.peripheral.IPeripheral;
+// import dan200.computercraft.api.peripheral.IPeripheral;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
@@ -21,7 +21,7 @@ public class AbstractComputerBehaviour extends BlockEntityBehaviour {
 
 	@Override
 	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-		hasAttachedComputer = nbt.getBoolean("HasAttachedComputer");
+		hasAttachedComputer = nbt.getBoolean("HasAttachedComputer").orElse(false);
 		super.read(nbt, registries, clientPacket);
 	}
 
@@ -31,7 +31,8 @@ public class AbstractComputerBehaviour extends BlockEntityBehaviour {
 		super.write(nbt, registries, clientPacket);
 	}
 
-	public IPeripheral getPeripheralCapability() {
+	public Object getPeripheralCapability() {
+		// TODO: Restore IPeripheral when ComputerCraft is available
 		return null;
 	}
 

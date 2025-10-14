@@ -145,7 +145,7 @@ public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Comp
 			}
 
 			if (!behaviours.isEmpty()) {
-				linesOnShift.add(CommonComponents.EMPTY);
+				linesOnShift.add(CommonComponent.EMPTY);
 			}
 
 			for (Pair<String, String> behaviourPair : behaviours) {
@@ -202,7 +202,7 @@ public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Comp
 					}
 
 					if (shift || ctrl)
-						list.add(hasDescription && hasControls ? 2 : 1, CommonComponents.EMPTY);
+						list.add(hasDescription && hasControls ? 2 : 1, CommonComponent.EMPTY);
 				}
 			}
 

@@ -243,7 +243,7 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeWrapper> {
 		int step = sequencedAssemblyRecipe.getStep(stack);
 		int total = length * sequencedAssemblyRecipe.loops;
 		List<Component> tooltip = event.getToolTip();
-		tooltip.add(CommonComponents.EMPTY);
+		tooltip.add(CommonComponent.EMPTY);
 		tooltip.add(CreateLang.translateDirect("recipe.sequenced_assembly")
 			.withStyle(ChatFormatting.GRAY));
 		tooltip.add(CreateLang.translateDirect("recipe.assembly.progress", step, total)

@@ -9,7 +9,8 @@ import com.simibubi.create.content.contraptions.IDisplayAssemblyExceptions;
 
 import net.createmod.catnip.platform.CatnipServices;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -57,7 +58,7 @@ public class HighlightCommand {
 
 	private static void sendMissMessage(CommandSourceStack source) {
 		source.sendSuccess(() ->
-			Components.literal("Try looking at a Block that has failed to assemble a Contraption and try again."),
+			Component.literal("Try looking at a Block that has failed to assemble a Contraption and try again."),
 			true);
 	}
 
@@ -90,7 +91,7 @@ public class HighlightCommand {
 		}
 
 		if (!exception.hasPosition()) {
-			source.sendSuccess(() -> Components.literal("Can't highlight a specific position for this issue"), true);
+			source.sendSuccess(() -> Component.literal("Can't highlight a specific position for this issue"), true);
 			return Command.SINGLE_SUCCESS;
 		}
 

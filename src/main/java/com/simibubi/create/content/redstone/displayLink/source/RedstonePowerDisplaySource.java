@@ -4,7 +4,8 @@ import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
 import com.simibubi.create.foundation.utility.CreateLang;
 
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -20,7 +21,7 @@ public class RedstonePowerDisplaySource extends PercentOrProgressBarDisplaySourc
 
 	@Override
 	protected MutableComponent formatNumeric(DisplayLinkContext context, Float currentLevel) {
-		return Components.literal(String.valueOf((int) (currentLevel * 15)));
+		return Component.literal(String.valueOf((int) (currentLevel * 15)));
 	}
 
 	@Override

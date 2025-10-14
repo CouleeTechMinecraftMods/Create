@@ -79,4 +79,11 @@ public class RedstoneRequesterMenu extends GhostItemMenu<RedstoneRequesterBlockE
 		contentHolder.sendData();
 	}
 
+	// TODO: MC 1.21.5 Migration Stub - add proper implementation
+	public static class SorterProofSlot extends SlotItemHandler {
+		public SorterProofSlot(ItemStackHandler itemHandler, int index, int xPosition, int yPosition) {
+			super(itemHandler, index, xPosition, yPosition);
+		}
+	}
+
 }

@@ -15,7 +15,8 @@ import com.simibubi.create.content.contraptions.minecart.capability.CapabilityMi
 import com.simibubi.create.content.contraptions.minecart.capability.MinecartController;
 
 import net.createmod.catnip.data.Iterate;
-import net.createmod.catnip.lang.Components;
+// TODO MC 1.21.5: Components removed from Catnip
+// import net.createmod.catnip.lang.Components;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -26,11 +27,11 @@ import net.minecraft.world.entity.vehicle.AbstractMinecart;
 public class CouplingCommand {
 
 	public static final SimpleCommandExceptionType ONLY_MINECARTS_ALLOWED =
-		new SimpleCommandExceptionType(Components.literal("Only Minecarts can be coupled"));
+		new SimpleCommandExceptionType(Component.literal("Only Minecarts can be coupled"));
 	public static final SimpleCommandExceptionType SAME_DIMENSION =
-		new SimpleCommandExceptionType(Components.literal("Minecarts have to be in the same Dimension"));
+		new SimpleCommandExceptionType(Component.literal("Minecarts have to be in the same Dimension"));
 	public static final DynamicCommandExceptionType TWO_CARTS =
-		new DynamicCommandExceptionType(a -> Components.literal(
+		new DynamicCommandExceptionType(a -> Component.literal(
 			"Your selector targeted " + a + " entities. You can only couple 2 Minecarts at a time."));
 
 	public static ArgumentBuilder<CommandSourceStack, ?> register() {
@@ -104,7 +105,7 @@ public class CouplingCommand {
 							MinecartController cart1Capability = cart1.getData(AllAttachmentTypes.MINECART_CONTROLLER);
 							if (cart1Capability == MinecartController.empty()) {
 								ctx.getSource()
-									.sendSuccess(() -> Components.literal("Minecart has no Couplings Attached"), true);
+									.sendSuccess(() -> Component.literal("Minecart has no Couplings Attached"), true);
 								return 0;
 							}
 
@@ -112,7 +113,7 @@ public class CouplingCommand {
 								+ (cart1Capability.isLeadingCoupling() ? 1 : 0);
 							if (cart1Couplings == 0) {
 								ctx.getSource()
-									.sendSuccess(() -> Components.literal("Minecart has no Couplings Attached"), true);
+									.sendSuccess(() -> Component.literal("Minecart has no Couplings Attached"), true);
 								return 0;
 							}
 
@@ -135,7 +136,7 @@ public class CouplingCommand {
 							}
 
 							ctx.getSource()
-								.sendSuccess(() -> Components.literal("The specified Carts are not coupled"), true);
+								.sendSuccess(() -> Component.literal("The specified Carts are not coupled"), true);
 
 							return 0;
 						}))))
@@ -149,7 +150,7 @@ public class CouplingCommand {
 						MinecartController capability = cart.getData(AllAttachmentTypes.MINECART_CONTROLLER);
 						if (capability == MinecartController.empty()) {
 							ctx.getSource()
-								.sendSuccess(() -> Components.literal("Minecart has no Couplings Attached"), true);
+								.sendSuccess(() -> Component.literal("Minecart has no Couplings Attached"), true);
 							return 0;
 						}
 
@@ -157,7 +158,7 @@ public class CouplingCommand {
 							(capability.isConnectedToCoupling() ? 1 : 0) + (capability.isLeadingCoupling() ? 1 : 0);
 						if (couplings == 0) {
 							ctx.getSource()
-								.sendSuccess(() -> Components.literal("Minecart has no Couplings Attached"), true);
+								.sendSuccess(() -> Component.literal("Minecart has no Couplings Attached"), true);
 							return 0;
 						}
 
@@ -165,7 +166,7 @@ public class CouplingCommand {
 
 						ctx.getSource()
 							.sendSuccess(() ->
-								Components.literal("Removed " + couplings + " couplings from the Minecart"), true);
+								Component.literal("Removed " + couplings + " couplings from the Minecart"), true);
 
 						return couplings;
 					})));

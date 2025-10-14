@@ -150,7 +150,7 @@ public class FlapDisplayBlockEntity extends KineticBlockEntity {
 		FlapDisplaySection flapDisplaySection = sections.get(0);
 		if (componentText == null) {
 			manualLines[lineIndex] = false;
-			flapDisplaySection.setText(CommonComponents.EMPTY);
+			flapDisplaySection.setText(CommonComponent.EMPTY);
 			notifyUpdate();
 			return;
 		}
