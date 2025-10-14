@@ -644,8 +644,8 @@ public abstract class AbstractContraptionEntity extends Entity implements IEntit
 		if (compound.isEmpty())
 			return;
 
-		initialized = compound.getBoolean("Initialized").orElse(false);
-		contraption = Contraption.fromNBT(level(), compound.getCompound("Contraption").orElse(new CompoundTag()), spawnData);
+		initialized = compound.getBoolean("Initialized");
+		contraption = Contraption.fromNBT(level(), compound.getCompound("Contraption"), spawnData);
 		contraption.entity = this;
 		entityData.set(STALLED, compound.getBoolean("Stalled"));
 	}
