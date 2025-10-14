@@ -80,7 +80,7 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel {
 	}
 
 	public VirtualRenderWorld(Level level, Vec3i biomeOffset) {
-		this(level, level.getMinBuildHeight(), level.getHeight(), biomeOffset);
+		this(level, level.getMinY(), level.getHeight(), biomeOffset);
 	}
 
 	public VirtualRenderWorld(Level level, int minBuildHeight, int height, Vec3i biomeOffset) {
