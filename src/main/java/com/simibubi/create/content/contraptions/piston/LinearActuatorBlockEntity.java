@@ -239,11 +239,11 @@ public abstract class LinearActuatorBlockEntity extends KineticBlockEntity
 		boolean forceMovement = compound.contains("ForceMovement");
 		float offsetBefore = offset;
 
-		running = compound.getBoolean("Running");
-		waitingForSpeedChange = compound.getBoolean("Waiting");
-		offset = compound.getFloat("Offset");
+		running = compound.getBoolean("Running").orElse(false);
+		waitingForSpeedChange = compound.getBoolean("Waiting").orElse(false);
+		offset = compound.getFloat("Offset").orElse(0.0f);
 		sequencedOffsetLimit =
-			compound.contains("SequencedOffsetLimit") ? compound.getDouble("SequencedOffsetLimit") : -1;
+			compound.contains("SequencedOffsetLimit") ? compound.getDouble("SequencedOffsetLimit").orElse(-1.0) : -1;
 		lastException = AssemblyException.read(compound, registries);
 		super.read(compound, registries, clientPacket);
 

@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -221,7 +222,7 @@ public class SequencedGearshiftBlockEntity extends SplitShaftBlockEntity {
 		currentInstructionProgress = compound.getFloat("InstructionProgress").orElse(0.0f);
 		poweredPreviously = compound.getBoolean("PrevPowered").orElse(false);
 		timer = compound.getInt("Timer").orElse(0);
-		instructions = Instruction.deserializeAll(compound.getList("Instructions", Tag.TAG_COMPOUND));
+		instructions = Instruction.deserializeAll(compound.getList("Instructions").orElse(new ListTag()));
 		super.read(compound, registries, clientPacket);
 	}
 
