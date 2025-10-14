@@ -84,7 +84,7 @@ public class ControlledContraptionEntity extends AbstractContraptionEntity {
 			controllerPos = NBTHelper.readBlockPos(compound, "ControllerRelative").offset(blockPosition());
 		if (compound.contains("Axis"))
 			rotationAxis = NBTHelper.readEnum(compound, "Axis", Axis.class);
-		angle = compound.getFloat("Angle");
+		angle = compound.getFloat("Angle").orElse(0F);
 	}
 
 	@Override

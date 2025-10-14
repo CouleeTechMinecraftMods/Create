@@ -751,7 +751,7 @@ public abstract class Contraption {
 					.forEach(part -> {
 						CompoundTag cPart = (CompoundTag) part;
 						BlockPos partPos = cPart.contains("Pos") ? NBTHelper.readBlockPos(cPart, "Pos")
-							: new BlockPos(cPart.getInt("X"), cPart.getInt("Y"), cPart.getInt("Z"));
+							: new BlockPos(cPart.getInt("X").orElse(0), cPart.getInt("Y").orElse(0), cPart.getInt("Z").orElse(0));
 						StructureBlockInfo partInfo = this.blocks.get(partPos);
 						capturedMultiblocks.put(controllerPos, partInfo);
 					});
@@ -781,7 +781,7 @@ public abstract class Contraption {
 		seats.clear();
 		NBTHelper.iterateCompoundList(nbt.getList("Seats").orElse(new net.minecraft.nbt.ListTag()),
 			c -> seats.add(c.contains("Pos") ? NBTHelper.readBlockPos(c, "Pos")
-				: new BlockPos(c.getInt("X"), c.getInt("Y"), c.getInt("Z"))));
+				: new BlockPos(c.getInt("X").orElse(0), c.getInt("Y").orElse(0), c.getInt("Z").orElse(0))));
 
 		seatMapping.clear();
 		NBTHelper.iterateCompoundList(nbt.getList("Passengers").orElse(new net.minecraft.nbt.ListTag()),
