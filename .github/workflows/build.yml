@@ -7,3 +7,41 @@ jobs:
     with:
       java-version: 21
       run-gametests: true
+
+  upload-artifacts:
+    needs: build
+    runs-on: ubuntu-latest
+    if: success()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: create-mod-artifacts-${{ github.sha }}
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload full build directory (for debugging)
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-output-debug-${{ github.sha }}
+          path: build/
+          retention-days: 7
